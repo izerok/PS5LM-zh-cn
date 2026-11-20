@@ -97,6 +97,16 @@ jobs:
               exit 0
             fi
             echo "第 $attempt 次构建失败，清掉下载缓存后重试" >&2
+            # test-native-build.sh 会把 patches/ 打到 third_party/llama.cpp（与
+            # ftpsrv）的工作树上；已打的补丁靠 `git apply --reverse --check` 跳过，
+            # 但 0005 的上下文被后来的 0007 改过、0011 的被 0012 改过，反向检查失败、
+            # 重打会直接 abort。重试前把两个子模块的工作树复位回钉版提交，未跟踪的
+            # 构建产物也清掉（tools/ui/dist 之类，否则下一步的 title-check 会拒掉
+            # 这次检出）。checkout 只动工作树，不动子模块钉住的提交。
+            git -C "$GITHUB_WORKSPACE/third_party/llama.cpp" checkout -- . || true
+            git -C "$GITHUB_WORKSPACE/third_party/llama.cpp" clean -fd || true
+            git -C "$GITHUB_WORKSPACE/third_party/ftpsrv" checkout -- . || true
+            git -C "$GITHUB_WORKSPACE/third_party/ftpsrv" clean -fd || true
             rm -rf "$GITHUB_WORKSPACE/.deps/native-ci-src/PS5_Vulkan/.deps/native" \
                    "$GITHUB_WORKSPACE/.deps/native-ci-src"
           done

@@ -202,7 +202,7 @@ index 41decfde6..1f5e30725 100644
 +    kq_mask_dev = false;
 +
 +    const char * env = getenv("LLAMA_KQ_MASK_HOST");
-+    if ((env && atoi(env) != 0) || hparams.no_alloc || layers.empty()) {
++    if ((env && atoi(env) != 0) || model.no_alloc() || layers.empty()) {
 +        return;
 +    }
 +

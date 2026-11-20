@@ -15,7 +15,7 @@ diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
  }
  
 +void llama_kv_cache::init_attn_rot_dev() {
-+    if (hparams.no_alloc || (!n_rot_k && !n_rot_v) || layers.empty()) {
++    if (model.no_alloc() || (!n_rot_k && !n_rot_v) || layers.empty()) {
 +        return;
 +    }
 +
