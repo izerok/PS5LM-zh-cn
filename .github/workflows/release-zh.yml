@@ -61,13 +61,17 @@ jobs:
           git submodule update --init --depth 1
 
       - name: node/npm（构建网页 UI 用）
+        # :8081 那一页是 llama.cpp 的 tools/ui，CMake 在 LLAMA_BUILD_UI=ON 时用 npm 构建它。
+        # b11972 的 UI 依赖 chromatic@18.12.2 要求 node >= 22；trixie 自带的 node 20
+        # 会让 npm ci 报 EBADENGINE，CMake 只警告、继续编出没有页面的 server，
+        # 到打包检查 manifest.webmanifest 时才失败。上游 CI 自己也用 node 24，
+        # 这里跟上游保持一致（SHA 钉住，跟上面 checkout 的写法一样）。
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+
+      - name: 确认 node/npm 版本
         run: |
-          # :8081 那一页是 llama.cpp 的 tools/ui，CMake 在 LLAMA_BUILD_UI=ON 时
-          # 用 npm 构建它。trixie 自带 node 20，够 SvelteKit 用。
-          node --version || {
-            apt-get update
-            apt-get install -y --no-install-recommends nodejs npm
-          }
           node --version
           npm --version
 
