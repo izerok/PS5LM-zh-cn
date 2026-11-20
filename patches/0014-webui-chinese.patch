@@ -1,5 +1,5 @@
 diff --git a/tools/ui/src/app.html b/tools/ui/src/app.html
-index ef2787a..aecc980 100644
+index ef2787ad1..aecc980fe 100644
 --- a/tools/ui/src/app.html
 +++ b/tools/ui/src/app.html
 @@ -1,5 +1,5 @@
@@ -10,7 +10,7 @@ index ef2787a..aecc980 100644
  		<meta charset="utf-8" />
  
 diff --git a/tools/ui/src/lib/components/app/actions/ActionIconCopyToClipboard.svelte b/tools/ui/src/lib/components/app/actions/ActionIconCopyToClipboard.svelte
-index f4dc669..8d247cb 100644
+index f4dc66939..8d247cb50 100644
 --- a/tools/ui/src/lib/components/app/actions/ActionIconCopyToClipboard.svelte
 +++ b/tools/ui/src/lib/components/app/actions/ActionIconCopyToClipboard.svelte
 @@ -4,7 +4,7 @@
@@ -23,7 +23,7 @@ index f4dc669..8d247cb 100644
  	export let text: string;
  </script>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpPrompt.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpPrompt.svelte
-index 2fee5cf..3aaabb3 100644
+index 2fee5cf40..3aaabb391 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpPrompt.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpPrompt.svelte
 @@ -35,7 +35,7 @@
@@ -36,7 +36,7 @@ index 2fee5cf..3aaabb3 100644
  	{/if}
  </div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpResource.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpResource.svelte
-index 80ef25b..4ddd96b 100644
+index 80ef25bbc..4ddd96b9b 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpResource.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemMcpResource.svelte
 @@ -63,7 +63,7 @@
@@ -49,7 +49,7 @@ index 80ef25b..4ddd96b 100644
  			{/if}
  		</button>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailFile.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailFile.svelte
-index 409a3a0..c6c88e7 100644
+index 409a3a0f4..c6c88e7de 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailFile.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailFile.svelte
 @@ -70,7 +70,7 @@
@@ -71,7 +71,7 @@ index 409a3a0..c6c88e7 100644
  {/snippet}
  
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailImage.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailImage.svelte
-index 79a8f11..8af7af1 100644
+index 79a8f115b..8af7af105 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailImage.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsList/ChatAttachmentsListItem/ChatAttachmentsListItemThumbnailImage.svelte
 @@ -58,7 +58,7 @@
@@ -84,7 +84,7 @@ index 79a8f11..8af7af1 100644
  		</div>
  	{/if}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreview.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreview.svelte
-index efcf197..22c3506 100644
+index efcf1975c..22c350690 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreview.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreview.svelte
 @@ -102,7 +102,7 @@
@@ -97,7 +97,7 @@ index efcf197..22c3506 100644
  	let isAudio = $derived(
  		currentItem ? isAudioFile(currentItem.attachment, currentItem.uploadedFile) : false
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemAudio.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemAudio.svelte
-index 90392c9..fe1728c 100644
+index 90392c957..fe1728cca 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemAudio.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemAudio.svelte
 @@ -14,11 +14,9 @@
@@ -115,7 +115,7 @@ index 90392c9..fe1728c 100644
  
  		<p class="text-sm text-white/50">{currentItem?.name || 'Audio'}</p>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemPdf.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemPdf.svelte
-index 6b7fad6..f046987 100644
+index 6b7fad627..f04698706 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemPdf.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemPdf.svelte
 @@ -69,10 +69,10 @@
@@ -195,7 +195,7 @@ index 6b7fad6..f046987 100644
  	</div>
  {/if}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemUnavailable.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemUnavailable.svelte
-index d3002a9..a234442 100644
+index d3002a939..a23444266 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemUnavailable.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemUnavailable.svelte
 @@ -12,6 +12,6 @@
@@ -207,7 +207,7 @@ index d3002a9..a234442 100644
  	</div>
  </div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemVideo.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemVideo.svelte
-index ed3da14..ecd13d5 100644
+index ed3da1403..ecd13d5e4 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemVideo.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewCurrentItem/ChatAttachmentsPreviewCurrentItemVideo.svelte
 @@ -15,11 +15,9 @@
@@ -225,7 +225,7 @@ index ed3da14..ecd13d5 100644
  
  		<p class="text-sm text-white/50">{currentItem?.name || 'Video'}</p>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewNavButtons.svelte b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewNavButtons.svelte
-index 9b01570..4942fdf 100644
+index 9b0157030..4942fdff2 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewNavButtons.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatAttachments/ChatAttachmentsPreview/ChatAttachmentsPreviewNavButtons.svelte
 @@ -13,7 +13,7 @@
@@ -247,7 +247,7 @@ index 9b01570..4942fdf 100644
  		onclick={onNext}
  		size="icon"
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatForm.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatForm.svelte
-index 397ddc3..9217720 100644
+index 639577134..e780dc19a 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatForm.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatForm.svelte
 @@ -101,7 +101,7 @@
@@ -259,7 +259,7 @@ index 397ddc3..9217720 100644
  		showAddButton = true,
  		showModelSelector = true,
  		uploadedFiles = $bindable([]),
-@@ -520,7 +520,7 @@
+@@ -519,7 +519,7 @@
  
  	async function handleMicClick() {
  		if (!audioRecorder || !recordingSupported) {
@@ -268,7 +268,7 @@ index 397ddc3..9217720 100644
  
  			return;
  		}
-@@ -534,14 +534,14 @@
+@@ -533,14 +533,14 @@
  
  				onFilesAdd?.([audioFile]);
  			} catch (error) {
@@ -286,7 +286,7 @@ index 397ddc3..9217720 100644
  		}
  	}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddToolsSubmenu.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddToolsSubmenu.svelte
-index fa40339..44f31a2 100644
+index fa40339be..44f31a251 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddToolsSubmenu.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddToolsSubmenu.svelte
 @@ -24,19 +24,13 @@
@@ -336,7 +336,7 @@ index fa40339..44f31a2 100644
  		{:else}
  			<div class="max-h-80 overflow-y-auto p-2 pr-1">
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionReasoning.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionReasoning.svelte
-index 29de5ec..c083dea 100644
+index 9571045c5..8e2af0d80 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionReasoning.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionReasoning.svelte
 @@ -19,7 +19,7 @@
@@ -372,11 +372,11 @@ index 29de5ec..c083dea 100644
  					{...props}
 -					aria-label="Reasoning effort"
 +					aria-label="推理强度"
- 					class="h-auto gap-1 rounded-sm bg-transparent! backdrop-blur-none! {isDefault
+ 					class="-mr-px h-6 min-w-6 gap-1 rounded-sm bg-transparent backdrop-blur-none! {isDefault
  						? 'px-1'
- 						: 'px-1.75!'} py-1 text-xs hover:bg-transparent!"
+ 						: 'px-1.75!'} py-0 text-xs hover:bg-muted-foreground/15 data-[state=open]:bg-muted-foreground/15"
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionRecord.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionRecord.svelte
-index 7c305ac..dcfed56 100644
+index 7c305acbe..dcfed56ec 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionRecord.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionRecord.svelte
 @@ -34,7 +34,7 @@
@@ -398,7 +398,7 @@ index 7c305ac..dcfed56 100644
  		{/if}
  	</Tooltip.Root>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionSubmit.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionSubmit.svelte
-index 5eaee01..fe6bab8 100644
+index 5eaee0117..fe6bab8d3 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionSubmit.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionSubmit.svelte
 @@ -26,7 +26,7 @@
@@ -411,7 +411,7 @@ index 5eaee01..fe6bab8 100644
  		<ArrowUp class="h-12 w-12" />
  	</Button>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte
-index d789251..df79dd1 100644
+index d78925141..df79dd1f3 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte
 @@ -62,7 +62,7 @@
@@ -447,7 +447,7 @@ index d789251..df79dd1 100644
  			<Square
  				class="h-8 w-8 fill-muted-foreground stroke-muted-foreground group-hover:fill-destructive group-hover:stroke-destructive hover:fill-destructive hover:stroke-destructive"
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ChatFormContextGauge.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ChatFormContextGauge.svelte
-index cb3d07e..4c799a3 100644
+index cb3d07e11..4c799a38f 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ChatFormContextGauge.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ChatFormContextGauge.svelte
 @@ -42,7 +42,7 @@
@@ -460,7 +460,7 @@ index cb3d07e..4c799a3 100644
  	data-context-gauge-trigger
  	onclick={gaugeTriggerClick}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeDetails.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeDetails.svelte
-index 34cf3d0..0e92623 100644
+index 34cf3d0bc..0e9262394 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeDetails.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeDetails.svelte
 @@ -33,21 +33,19 @@
@@ -541,7 +541,7 @@ index 34cf3d0..0e92623 100644
  				/>
  			</div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeLoadModel.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeLoadModel.svelte
-index 4edc727..a5a21af 100644
+index 4edc72773..a5a21af96 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeLoadModel.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugeLoadModel.svelte
 @@ -13,14 +13,14 @@
@@ -563,10 +563,10 @@ index 4edc727..a5a21af 100644
  	</div>
  {/if}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugePopup.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugePopup.svelte
-index de3d2f4..5b301cb 100644
+index 8a2cb3c00..214081f9e 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugePopup.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormContextGauge/ContextGaugePopup.svelte
-@@ -89,7 +89,7 @@
+@@ -130,7 +130,7 @@
  			</span>
  		</div>
  	{:else}
@@ -575,7 +575,7 @@ index de3d2f4..5b301cb 100644
  	{/if}
  
  	{#if gauge.hasAnyUsage}
-@@ -112,11 +112,9 @@
+@@ -153,11 +153,9 @@
  	<Drawer.Root bind:open={gaugePopup.open}>
  		<Drawer.Content>
  			<Drawer.Header>
@@ -589,9 +589,9 @@ index de3d2f4..5b301cb 100644
  			</Drawer.Header>
  
  			<div class="flex flex-col gap-2 px-4 pb-4 max-md:gap-3.5">
-@@ -137,7 +135,7 @@
+@@ -180,7 +178,7 @@
  	>
- 		<div class="flex flex-col gap-2">
+ 		<div class="flex flex-col gap-2 px-2 py-1.5">
  			<div class="flex items-center gap-2">
 -				<span class="font-medium">Context</span>
 +				<span class="font-medium">上下文</span>
@@ -599,7 +599,7 @@ index de3d2f4..5b301cb 100644
  				<span class="text-muted-foreground">·</span>
  
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectory.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectory.svelte
-index ecd1698..3460a4f 100644
+index ecd169846..3460a4f96 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectory.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectory.svelte
 @@ -71,8 +71,8 @@
@@ -652,7 +652,7 @@ index ecd1698..3460a4f 100644
  					>
  				</span>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryChip.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryChip.svelte
-index 5a7b054..82588db 100644
+index 5a7b054ce..82588dbf9 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryChip.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryChip.svelte
 @@ -57,14 +57,14 @@
@@ -673,7 +673,7 @@ index 5a7b054..82588db 100644
  		</div>
  	{/if}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryResultsList.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryResultsList.svelte
-index db86a4b..5debbb5 100644
+index db86a4ba4..5debbb5a6 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryResultsList.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryResultsList.svelte
 @@ -38,11 +38,11 @@
@@ -691,7 +691,7 @@ index db86a4b..5debbb5 100644
  		{#each results as path, index (path)}
  			<button
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInput.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInput.svelte
-index 4a2cc38..7ed20c3 100644
+index 4a2cc386a..7ed20c3cb 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInput.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInput.svelte
 @@ -19,7 +19,7 @@
@@ -704,7 +704,7 @@ index 4a2cc38..7ed20c3 100644
  		value = $bindable('')
  	}: Props = $props();
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputBasic.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputBasic.svelte
-index 0cd4516..6f311c4 100644
+index 0cd4516d8..6f311c476 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputBasic.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputBasic.svelte
 @@ -19,7 +19,7 @@
@@ -717,7 +717,7 @@ index 0cd4516..6f311c4 100644
  	}: Props = $props();
  
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputRich.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputRich.svelte
-index 70251ea..7c3e128 100644
+index 70251ea0c..7c3e12829 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputRich.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormInput/ChatFormInputRich.svelte
 @@ -41,7 +41,7 @@
@@ -730,7 +730,7 @@ index 70251ea..7c3e128 100644
  	}: Props = $props();
  
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPicker/ChatFormPickerPopover.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPicker/ChatFormPickerPopover.svelte
-index 2d91ceb..6fb9b38 100644
+index 2d91ceb54..6fb9b3875 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPicker/ChatFormPickerPopover.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPicker/ChatFormPickerPopover.svelte
 @@ -17,7 +17,7 @@
@@ -743,7 +743,7 @@ index 2d91ceb..6fb9b38 100644
  </script>
  
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerCommand.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerCommand.svelte
-index e3ff9d7..ba5d071 100644
+index e3ff9d780..ba5d07118 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerCommand.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerCommand.svelte
 @@ -98,10 +98,10 @@
@@ -760,7 +760,7 @@ index e3ff9d7..ba5d071 100644
  		itemKey={(command) => command.name}
  		items={filteredCommands}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPickerMcpPrompts.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPickerMcpPrompts.svelte
-index f6a3ee1..7ef9060 100644
+index f6a3ee134..7ef90604d 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPickerMcpPrompts.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPickerMcpPrompts.svelte
 @@ -143,7 +143,7 @@
@@ -797,7 +797,7 @@ index f6a3ee1..7ef9060 100644
  			{showSearchInput}
  		>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPromptPickerArgumentForm.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPromptPickerArgumentForm.svelte
-index e0eed66..9b4422b 100644
+index e0eed6600..9b4422b22 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPromptPickerArgumentForm.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMcpPrompts/ChatFormPromptPickerArgumentForm.svelte
 @@ -67,8 +67,8 @@
@@ -812,7 +812,7 @@ index e0eed66..9b4422b 100644
  	</div>
  </form>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMention.svelte b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMention.svelte
-index d09a3d3..d33e166 100644
+index d09a3d3cb..d33e166c6 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMention.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerMention.svelte
 @@ -133,10 +133,10 @@
@@ -838,10 +838,10 @@ index d09a3d3..d33e166 100644
  
  	<Popover.Content
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageAssistant/ChatMessageAssistant.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageAssistant/ChatMessageAssistant.svelte
-index dac55ca..3bf387a 100644
+index ff23acf3c..f705d698e 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageAssistant/ChatMessageAssistant.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageAssistant/ChatMessageAssistant.svelte
-@@ -133,7 +133,7 @@
+@@ -162,7 +162,7 @@
  	style:--last-user-message-height={lastUserMessageHeight > 0
  		? `${lastUserMessageHeight}px`
  		: undefined}
@@ -851,7 +851,7 @@ index dac55ca..3bf387a 100644
  	role="group"
  >
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageCwdChange.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageCwdChange.svelte
-index 6d8d045..0b4bb2c 100644
+index 6d8d045dc..0b4bb2ca9 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageCwdChange.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageCwdChange.svelte
 @@ -20,11 +20,11 @@
@@ -869,7 +869,7 @@ index 6d8d045..0b4bb2c 100644
  			<span class="font-mono text-foreground/90 text-sm break-all" title={info.path}>
  				{info.display}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageMcpPrompt/ChatMessageMcpPrompt.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageMcpPrompt/ChatMessageMcpPrompt.svelte
-index 1163c8a..1781227 100644
+index 68ea17a37..0965a2730 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageMcpPrompt/ChatMessageMcpPrompt.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageMcpPrompt/ChatMessageMcpPrompt.svelte
 @@ -21,7 +21,7 @@
@@ -882,7 +882,7 @@ index 1163c8a..1781227 100644
  	role="group"
  >
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageSystem/ChatMessageSystem.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageSystem/ChatMessageSystem.svelte
-index 7f4db94..e37eb5e 100644
+index 0c5d8fd7c..0e9cdd04f 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageSystem/ChatMessageSystem.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageSystem/ChatMessageSystem.svelte
 @@ -76,7 +76,7 @@
@@ -949,7 +949,7 @@ index 7f4db94..e37eb5e 100644
  						{/if}
  					</Card>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockDefault.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockDefault.svelte
-index 4ca71b1..85074c6 100644
+index 4ca71b139..85074c651 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockDefault.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockDefault.svelte
 @@ -38,7 +38,7 @@
@@ -1027,7 +1027,7 @@ index 4ca71b1..85074c6 100644
  		{/if}
  	{/snippet}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockEditFile.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockEditFile.svelte
-index f781cce..4c6130f 100644
+index f781cce49..4c6130f75 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockEditFile.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockEditFile.svelte
 @@ -32,7 +32,7 @@
@@ -1054,7 +1054,7 @@ index f781cce..4c6130f 100644
  	{/snippet}
  </ToolCallBlock>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockExecShellCommand.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockExecShellCommand.svelte
-index de72054..0eeb1f2 100644
+index de7205443..0eeb1f2f8 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockExecShellCommand.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockExecShellCommand.svelte
 @@ -245,9 +245,7 @@
@@ -1078,7 +1078,7 @@ index de72054..0eeb1f2 100644
  							<span class="exit-sep">&middot;</span>
  
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockFileGlobSearch.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockFileGlobSearch.svelte
-index e1e9e10..94e4e6a 100644
+index e1e9e1048..94e4e6af6 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockFileGlobSearch.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockFileGlobSearch.svelte
 @@ -23,7 +23,7 @@
@@ -1120,7 +1120,7 @@ index e1e9e10..94e4e6a 100644
  		{/if}
  	{/snippet}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetDatetime.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetDatetime.svelte
-index 60ab141..8d29642 100644
+index 60ab14160..8d2964284 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetDatetime.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetDatetime.svelte
 @@ -46,19 +46,19 @@
@@ -1148,7 +1148,7 @@ index 60ab141..8d29642 100644
  	{/if}
  </div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetInfo.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetInfo.svelte
-index 225d9de..6c1fd5f 100644
+index 225d9def9..6c1fd5fe9 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetInfo.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGetInfo.svelte
 @@ -55,7 +55,7 @@
@@ -1172,7 +1172,7 @@ index 225d9de..6c1fd5f 100644
  	{/snippet}
  </ToolCallBlock>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGrepSearch.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGrepSearch.svelte
-index 9b57692..841becd 100644
+index 9b5769247..841becd6b 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGrepSearch.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockGrepSearch.svelte
 @@ -22,7 +22,7 @@
@@ -1218,7 +1218,7 @@ index 9b57692..841becd 100644
  		{/if}
  	{/snippet}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadFile.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadFile.svelte
-index 1134c8c..384547b 100644
+index 1134c8c0f..384547b86 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadFile.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadFile.svelte
 @@ -20,7 +20,7 @@
@@ -1242,7 +1242,7 @@ index 1134c8c..384547b 100644
  	{/snippet}
  </ToolCallBlock>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadMedia.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadMedia.svelte
-index 0948bf6..781087b 100644
+index 0948bf623..781087bc6 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadMedia.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockReadMedia.svelte
 @@ -46,7 +46,7 @@
@@ -1287,7 +1287,7 @@ index 0948bf6..781087b 100644
  	{/snippet}
  </ToolCallBlock>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockRunJavascript.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockRunJavascript.svelte
-index 1a96578..f63120d 100644
+index 1a9657816..f63120daf 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockRunJavascript.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockRunJavascript.svelte
 @@ -24,7 +24,7 @@
@@ -1318,10 +1318,10 @@ index 1a96578..f63120d 100644
  		{/if}
  	{/snippet}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockSearchResults.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockSearchResults.svelte
-index 5a1681e..a18ce01 100644
+index 1f6f8df68..82c98a2c6 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockSearchResults.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockSearchResults.svelte
-@@ -170,9 +170,9 @@
+@@ -165,9 +165,9 @@
  		<div class="text-muted-foreground/70 flex items-center gap-2 py-1 text-xs italic">
  			<Loader2 class="h-3 w-3 animate-spin" />
  
@@ -1334,7 +1334,7 @@ index 5a1681e..a18ce01 100644
  	{/if}
  </CollapsibleContentBlock>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockWriteFile.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockWriteFile.svelte
-index f3f6760..5beb19b 100644
+index f3f676017..5beb19bc5 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockWriteFile.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlockWriteFile.svelte
 @@ -29,7 +29,7 @@
@@ -1361,10 +1361,10 @@ index f3f6760..5beb19b 100644
  	{/snippet}
  </ToolCallBlock>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUser.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUser.svelte
-index 8be39f8..5401474 100644
+index c2baf67a8..335eba0f6 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUser.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUser.svelte
-@@ -61,7 +61,7 @@
+@@ -65,7 +65,7 @@
  </script>
  
  <div
@@ -1374,7 +1374,7 @@ index 8be39f8..5401474 100644
  	role="group"
  >
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUserPending.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUserPending.svelte
-index 40b299a..96e18d8 100644
+index 40b299a83..96e18d8e6 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUserPending.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageUser/ChatMessageUserPending.svelte
 @@ -29,7 +29,7 @@
@@ -1402,7 +1402,7 @@ index 40b299a..96e18d8 100644
  				</div>
  			</div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardContinueRequest.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardContinueRequest.svelte
-index f79d260..934e48e 100644
+index f79d2604b..934e48e20 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardContinueRequest.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardContinueRequest.svelte
 @@ -16,15 +16,13 @@
@@ -1424,7 +1424,7 @@ index f79d260..934e48e 100644
  	{/snippet}
  </ChatMessageActionCard>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte
-index d6d56dd..d2366b2 100644
+index d6d56dde4..d2366b2c2 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte
 @@ -32,14 +32,12 @@
@@ -1474,10 +1474,10 @@ index d6d56dd..d2366b2 100644
  	{/snippet}
  </ChatMessageActionCard>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIcons.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIcons.svelte
-index 68ec5c8..4221566 100644
+index 041841d34..5659ad621 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIcons.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIcons.svelte
-@@ -77,29 +77,29 @@
+@@ -74,29 +74,29 @@
  		<div
  			class="pointer-events-auto inset-0 flex items-center gap-1 opacity-100 transition-all duration-150"
  		>
@@ -1487,12 +1487,12 @@ index 68ec5c8..4221566 100644
 -			<ActionIcon icon={Edit} onclick={editCtx.startEdit} tooltip="Edit" />
 +			<ActionIcon icon={Edit} onclick={editCtx.startEdit} tooltip="编辑" />
  
- 			{#if role === MessageRole.ASSISTANT && onRegenerate}
+ 			{#if onRegenerate}
 -				<ActionIcon icon={RefreshCw} onclick={() => onRegenerate()} tooltip="Regenerate" />
 +				<ActionIcon icon={RefreshCw} onclick={() => onRegenerate()} tooltip="重新生成" />
  			{/if}
  
- 			{#if role === MessageRole.ASSISTANT && onContinue}
+ 			{#if onContinue}
 -				<ActionIcon icon={ArrowRight} onclick={onContinue} tooltip="Continue" />
 +				<ActionIcon icon={ArrowRight} onclick={onContinue} tooltip="继续" />
  			{/if}
@@ -1514,7 +1514,7 @@ index 68ec5c8..4221566 100644
  
  			<Switch
  				checked={rawOutputEnabled}
-@@ -110,40 +110,40 @@
+@@ -107,40 +107,40 @@
  </div>
  
  <DialogConfirmation
@@ -1564,7 +1564,7 @@ index 68ec5c8..4221566 100644
  				type="text"
  			/>
  		</div>
-@@ -157,9 +157,7 @@
+@@ -154,9 +154,7 @@
  				}}
  			/>
  
@@ -1576,7 +1576,7 @@ index 68ec5c8..4221566 100644
  	</div>
  </DialogConfirmation>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIconsBranchingControls.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIconsBranchingControls.svelte
-index fbd79b7..0e29a87 100644
+index fbd79b7b4..0e29a8798 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIconsBranchingControls.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionIcons/ChatMessageActionIconsBranchingControls.svelte
 @@ -34,7 +34,7 @@
@@ -1598,7 +1598,7 @@ index fbd79b7..0e29a87 100644
  	</div>
  {/if}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageEditForm.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageEditForm.svelte
-index 6e30ceb..ef44aa1 100644
+index 6e30cebec..ef44aa1ef 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageEditForm.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageEditForm.svelte
 @@ -109,7 +109,7 @@
@@ -1656,7 +1656,7 @@ index 6e30ceb..ef44aa1 100644
  	variant="destructive"
  />
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte
-index 31a6325..5cc2b08 100644
+index 31a63259d..5cc2b08b7 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte
 @@ -26,10 +26,10 @@
@@ -1675,7 +1675,7 @@ index 31a6325..5cc2b08 100644
  	const isPending = $derived(section.type === AgenticSectionType.REASONING_PENDING);
  	const title = $derived(isPending && isStreaming ? REASONING_HEADER_PENDING : REASONING_HEADER);
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageStatistics/ChatMessageStatistics.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageStatistics/ChatMessageStatistics.svelte
-index 01fb39b..247eea0 100644
+index 01fb39b29..247eea017 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageStatistics/ChatMessageStatistics.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageStatistics/ChatMessageStatistics.svelte
 @@ -174,8 +174,8 @@
@@ -1811,10 +1811,10 @@ index 01fb39b..247eea0 100644
  			/>
  		{/if}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessages.svelte b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessages.svelte
-index 0078225..a5ac507 100644
+index 25ea0b2bd..c192f53bb 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessages.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessages.svelte
-@@ -38,7 +38,7 @@
+@@ -37,7 +37,7 @@
  				asPlainText
  			);
  
@@ -1824,7 +1824,7 @@ index 0078225..a5ac507 100644
  
  		delete: async (message: DatabaseMessage) => {
 diff --git a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenActionScrollDown.svelte b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenActionScrollDown.svelte
-index 655c34b..3322116 100644
+index 655c34bb2..332211664 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenActionScrollDown.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenActionScrollDown.svelte
 @@ -8,12 +8,12 @@
@@ -1842,30 +1842,8 @@ index 655c34b..3322116 100644
 +		tooltip="滚到底部"
  	/>
  </div>
-diff --git a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDialogsAndAlerts.svelte b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDialogsAndAlerts.svelte
-index feba9ee..e81a75d 100644
---- a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDialogsAndAlerts.svelte
-+++ b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDialogsAndAlerts.svelte
-@@ -26,13 +26,13 @@
- 
- <DialogConfirmation
- 	bind:open={showDeleteDialog}
--	cancelText="Cancel"
--	confirmText="Delete"
--	description="Are you sure you want to delete this conversation? This action cannot be undone and will permanently remove all messages in this conversation."
-+	cancelText="取消"
-+	confirmText="删除"
-+	description="确定要删除这个会话吗？这个操作无法撤销，会永久删掉这个会话里的所有消息。"
- 	icon={Trash2}
- 	onCancel={() => (showDeleteDialog = false)}
- 	onConfirm={handleDeleteConfirm}
--	title="Delete Conversation"
-+	title="删除会话"
- 	variant="destructive"
- />
- 
 diff --git a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDragOverlay.svelte b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDragOverlay.svelte
-index ab4adb2..af9a693 100644
+index ab4adb2c2..af9a693f1 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDragOverlay.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenDragOverlay.svelte
 @@ -10,8 +10,8 @@
@@ -1880,24 +1858,25 @@ index ab4adb2..af9a693 100644
  	</div>
  </div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte
-index 5af00eb..ccde803 100644
+index 4174eec2c..baf299e21 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte
-@@ -14,10 +14,9 @@
- 		isEmpty && 'mb-[calc(50dvh-8rem)] md:mb-8 pointer-events-auto block!'
+@@ -43,11 +43,10 @@
  	]}
  >
--	<h1 class="mb-2 text-2xl font-semibold tracking-tight md:text-3xl">Hello there</h1>
-+	<h1 class="mb-2 text-2xl font-semibold tracking-tight md:text-3xl">你好</h1>
+ 	<div style:transition-delay="{CHAT_GREETING_ENTER_DELAY_MS}ms" class={enterClass}>
+-		<h1 class="mb-2 text-2xl font-semibold tracking-tight md:text-3xl">Hello there</h1>
++		<h1 class="mb-2 text-2xl font-semibold tracking-tight md:text-3xl">你好</h1>
  
- 	<p class="text-muted-foreground md:text-lg">
--		{serverStore.props?.modalities?.audio ? 'Record audio, type a message ' : 'Type a message'} or upload
--		files to get started
-+		{serverStore.props?.modalities?.audio ? '录音，说点什么 ' : '说点什么'} 或者上传文件开始
- 	</p>
+ 		<p class="text-muted-foreground md:text-lg">
+-			{serverStore.props?.modalities?.audio ? 'Record audio, type a message ' : 'Type a message'} or upload
+-			files to get started
++			{serverStore.props?.modalities?.audio ? '录音，说点什么 ' : '说点什么'} 或者上传文件开始
+ 		</p>
+ 	</div>
  </div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenServerError.svelte b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenServerError.svelte
-index 796ae63..a9a46d5 100644
+index 796ae6360..a9a46d54d 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenServerError.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenServerError.svelte
 @@ -18,7 +18,7 @@
@@ -1910,7 +1889,7 @@ index 796ae63..a9a46d5 100644
  				{#if !isLoadingModel}
  					<button
 diff --git a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenStreamResumeStatus.svelte b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenStreamResumeStatus.svelte
-index 4fd1023..a6e330a 100644
+index 4fd1023dd..a6e330ace 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenStreamResumeStatus.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenStreamResumeStatus.svelte
 @@ -14,6 +14,6 @@
@@ -1922,23 +1901,23 @@ index 4fd1023..a6e330a 100644
  	</div>
  {/if}
 diff --git a/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabs.svelte b/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabs.svelte
-index 423a746..ad54e51 100644
+index 6a47029b1..a449d3131 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabs.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabs.svelte
-@@ -81,7 +81,7 @@
+@@ -87,7 +87,7 @@
  </script>
  
  <nav
 -	aria-label="Open conversations"
 +	aria-label="展开会话列表"
- 	class="group sticky pl-1 top-0 z-10 hidden md:block chat-tabs-fade transition-[padding] duration-200 ease-in-out pt-3.25 {uiStore.isSidebarExpanded
- 		? CHAT_TABS_MAX_WIDTH.EXPANDED_SIDEBAR
- 		: CHAT_TABS_MAX_WIDTH.COLLAPSED_SIDEBAR}"
+ 	class={[
+ 		'group sticky pl-1 top-0 z-10 hidden md:block chat-top-fade transition-[padding] duration-200 ease-in-out pt-3.25',
+ 		uiStore.isSidebarExpanded
 diff --git a/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsItem.svelte b/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsItem.svelte
-index ba223c4..7fb3c30 100644
+index 30a0af931..ec6c7e707 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsItem.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsItem.svelte
-@@ -81,7 +81,7 @@
+@@ -87,7 +87,7 @@
  				{#snippet child({ props })}
  					<button
  						{...props}
@@ -1947,7 +1926,7 @@ index ba223c4..7fb3c30 100644
  						class="stop-button relative z-10 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground"
  						onclick={(e) => handleActionClick(e, () => onStop?.(tab.id, e))}
  					>
-@@ -97,7 +97,7 @@
+@@ -103,7 +103,7 @@
  			</Tooltip.Trigger>
  
  			<Tooltip.Content>
@@ -1956,7 +1935,7 @@ index ba223c4..7fb3c30 100644
  			</Tooltip.Content>
  		</Tooltip.Root>
  	{/if}
-@@ -115,7 +115,7 @@
+@@ -121,7 +121,7 @@
  			{#snippet child({ props })}
  				<button
  					{...props}
@@ -1965,7 +1944,7 @@ index ba223c4..7fb3c30 100644
  					class={cn(
  						'relative z-10 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-opacity hover:bg-foreground/10 hover:text-foreground',
  						contentOpacity
-@@ -128,7 +128,7 @@
+@@ -134,7 +134,7 @@
  		</Tooltip.Trigger>
  
  		<Tooltip.Content>
@@ -1975,7 +1954,7 @@ index ba223c4..7fb3c30 100644
  	</Tooltip.Root>
  </div>
 diff --git a/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsNewChatButton.svelte b/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsNewChatButton.svelte
-index 52b2810..cbf031a 100644
+index 52b28106f..cbf031a91 100644
 --- a/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsNewChatButton.svelte
 +++ b/tools/ui/src/lib/components/app/chat/ChatTabs/ChatTabsNewChatButton.svelte
 @@ -15,7 +15,7 @@
@@ -1996,10 +1975,10 @@ index 52b2810..cbf031a 100644
  	</Tooltip.Content>
  </Tooltip.Root>
 diff --git a/tools/ui/src/lib/components/app/chat/index.ts b/tools/ui/src/lib/components/app/chat/index.ts
-index e5c7e1c..4e977f0 100644
+index aa1101cf5..0e26ca53a 100644
 --- a/tools/ui/src/lib/components/app/chat/index.ts
 +++ b/tools/ui/src/lib/components/app/chat/index.ts
-@@ -690,7 +690,7 @@ export { default as ChatScreenForm } from './ChatScreen/ChatScreenForm.svelte';
+@@ -694,7 +694,7 @@ export { default as ChatScreenForm } from './ChatScreen/ChatScreenForm.svelte';
  export { default as ChatScreenServerError } from './ChatScreen/ChatScreenServerError.svelte';
  
  /**
@@ -2009,20 +1988,20 @@ index e5c7e1c..4e977f0 100644
   * i.e. after a dropped connection is reattaching to the live SSE replay buffer.
   * Renders nothing otherwise. Shown inside ChatScreen only on an active conversation route.
 diff --git a/tools/ui/src/lib/components/app/content/CollapsibleContentBlock.svelte b/tools/ui/src/lib/components/app/content/CollapsibleContentBlock.svelte
-index ecdd75b..f8bdb58 100644
+index 5c6213589..df0ab9b55 100644
 --- a/tools/ui/src/lib/components/app/content/CollapsibleContentBlock.svelte
 +++ b/tools/ui/src/lib/components/app/content/CollapsibleContentBlock.svelte
-@@ -90,7 +90,7 @@
- 			)}
- 		/>
+@@ -130,7 +130,7 @@
+ 		>
+ 			{@render dividerRow()}
  
--		<span class="sr-only">Toggle content</span>
-+		<span class="sr-only">展开或收起内容</span>
- 	</Collapsible.Trigger>
- 
- 	<Collapsible.Content>
+-			<span class="sr-only">Toggle content</span>
++			<span class="sr-only">展开或收起内容</span>
+ 		</Collapsible.Trigger>
+ 	{:else}
+ 		<Collapsible.Trigger
 diff --git a/tools/ui/src/lib/components/app/content/CollapsibleTerminalBlock.svelte b/tools/ui/src/lib/components/app/content/CollapsibleTerminalBlock.svelte
-index ce1d637..4d2ae42 100644
+index ce1d6379d..4d2ae429d 100644
 --- a/tools/ui/src/lib/components/app/content/CollapsibleTerminalBlock.svelte
 +++ b/tools/ui/src/lib/components/app/content/CollapsibleTerminalBlock.svelte
 @@ -91,7 +91,7 @@
@@ -2035,7 +2014,7 @@ index ce1d637..4d2ae42 100644
  
  	<Collapsible.Content>
 diff --git a/tools/ui/src/lib/components/app/content/MarkdownContent/MarkdownContent.svelte b/tools/ui/src/lib/components/app/content/MarkdownContent/MarkdownContent.svelte
-index 895e9a8..f14ef3e 100644
+index 4d5d7c2b9..0c4cf3e71 100644
 --- a/tools/ui/src/lib/components/app/content/MarkdownContent/MarkdownContent.svelte
 +++ b/tools/ui/src/lib/components/app/content/MarkdownContent/MarkdownContent.svelte
 @@ -240,7 +240,7 @@
@@ -2083,7 +2062,7 @@ index 895e9a8..f14ef3e 100644
  			renderedBlocks = [];
  			unstableBlockHtml = markdown.replace(/\n/g, '<br>');
  		} finally {
-@@ -848,7 +848,7 @@
+@@ -846,7 +846,7 @@
  
  					<div class="code-block-actions">
  						<ActionIconCopyToClipboard
@@ -2092,7 +2071,7 @@ index 895e9a8..f14ef3e 100644
  							canCopy={false}
  							text={incompleteCodeBlock.code}
  						/>
-@@ -856,7 +856,7 @@
+@@ -854,7 +854,7 @@
  				</div>
  
  				<div class="mermaid-loading-placeholder">
@@ -2101,7 +2080,7 @@ index 895e9a8..f14ef3e 100644
  				</div>
  			</div>
  		{:else if streamingSvgCode !== null}
-@@ -866,7 +866,7 @@
+@@ -864,7 +864,7 @@
  
  					<div class="code-block-actions">
  						<ActionIconCopyToClipboard
@@ -2110,7 +2089,7 @@ index 895e9a8..f14ef3e 100644
  							canCopy={false}
  							text={incompleteCodeBlock.code}
  						/>
-@@ -881,7 +881,7 @@
+@@ -879,7 +879,7 @@
  					</div>
  				{:else}
  					<div class="mermaid-loading-placeholder">
@@ -2120,7 +2099,7 @@ index 895e9a8..f14ef3e 100644
  				{/if}
  			</div>
 diff --git a/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-handlers.ts b/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-handlers.ts
-index 0a1db19..d87fd92 100644
+index 0a1db1909..d87fd9235 100644
 --- a/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-handlers.ts
 +++ b/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-handlers.ts
 @@ -60,7 +60,7 @@ export function createHandleCopyClick() {
@@ -2142,7 +2121,7 @@ index 0a1db19..d87fd92 100644
  
  				return;
 diff --git a/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-utils.ts b/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-utils.ts
-index 9e2c0f4..fe8fbce 100644
+index 9e2c0f4f8..fe8fbce4f 100644
 --- a/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-utils.ts
 +++ b/tools/ui/src/lib/components/app/content/MarkdownContent/markdown-utils.ts
 @@ -65,7 +65,7 @@ export function getCodeInfoFromTarget(target: HTMLElement): CodeInfo | null {
@@ -2164,7 +2143,7 @@ index 9e2c0f4..fe8fbce 100644
  		return null;
  	}
 diff --git a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/code-block-utils.ts b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/code-block-utils.ts
-index 4eb38e4..2337e1f 100644
+index 4eb38e49f..2337e1f3b 100644
 --- a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/code-block-utils.ts
 +++ b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/code-block-utils.ts
 @@ -80,7 +80,7 @@ export function createPreviewButton(
@@ -2177,7 +2156,7 @@ index 4eb38e4..2337e1f 100644
  	return createButton(TOGGLE_SOURCE_BTN_CLASS, title, CODE_ICON_SVG, id, idAttribute, {
  		'aria-pressed': 'false'
 diff --git a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-code-blocks.ts b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-code-blocks.ts
-index f42ab1c..a58d3da 100644
+index f42ab1c07..a58d3dafd 100644
 --- a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-code-blocks.ts
 +++ b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-code-blocks.ts
 @@ -69,11 +69,11 @@ export const rehypeEnhanceCodeBlocks: Plugin<[], Root> = () => {
@@ -2195,7 +2174,7 @@ index f42ab1c..a58d3da 100644
  
  			const header = createBlockHeader(language, codeId, MARKDOWN_DATA_ATTRS.CODE_ID, actions);
 diff --git a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-mermaid-blocks.ts b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-mermaid-blocks.ts
-index d1f85b7..ae902c7 100644
+index d1f85b716..ae902c7d9 100644
 --- a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-mermaid-blocks.ts
 +++ b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-mermaid-blocks.ts
 @@ -80,9 +80,9 @@ export const rehypeEnhanceMermaidBlocks: Plugin<[], Root> = () => {
@@ -2212,7 +2191,7 @@ index d1f85b7..ae902c7 100644
  			const header = createBlockHeader(MERMAID_LANGUAGE, mermaidId, MERMAID_ID_ATTR, actions);
  			const preservedCode = (node.data as DiagramPreData | undefined)?.sourceCode;
 diff --git a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-svg-blocks.ts b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-svg-blocks.ts
-index e1ec489..69df37f 100644
+index e1ec4898e..69df37f3f 100644
 --- a/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-svg-blocks.ts
 +++ b/tools/ui/src/lib/components/app/content/MarkdownContent/plugins/rehype/enhance-svg-blocks.ts
 @@ -61,9 +61,9 @@ export const rehypeEnhanceSvgBlocks: Plugin<[], Root> = () => {
@@ -2229,7 +2208,7 @@ index e1ec489..69df37f 100644
  			const header = createBlockHeader(SVG.LANGUAGE, svgId, SVG.ID_ATTR, actions);
  			const preservedCode = (node.data as DiagramPreData | undefined)?.sourceCode;
 diff --git a/tools/ui/src/lib/components/app/content/MermaidPreviewControls.svelte b/tools/ui/src/lib/components/app/content/MermaidPreviewControls.svelte
-index 62cdbad..18958db 100644
+index 62cdbadea..18958db15 100644
 --- a/tools/ui/src/lib/components/app/content/MermaidPreviewControls.svelte
 +++ b/tools/ui/src/lib/components/app/content/MermaidPreviewControls.svelte
 @@ -34,10 +34,10 @@
@@ -2285,7 +2264,7 @@ index 62cdbad..18958db 100644
  			<Download class="mermaid-preview-btn-icon {ICON_CLASS_DEFAULT}" />
  		</button>
 diff --git a/tools/ui/src/lib/components/app/content/index.ts b/tools/ui/src/lib/components/app/content/index.ts
-index 9b43fe9..7212de5 100644
+index 9b43fe9cc..7212de51d 100644
 --- a/tools/ui/src/lib/components/app/content/index.ts
 +++ b/tools/ui/src/lib/components/app/content/index.ts
 @@ -82,7 +82,7 @@ export { default as SyntaxHighlightedCode } from './SyntaxHighlightedCode.svelte
@@ -2307,7 +2286,7 @@ index 9b43fe9..7212de5 100644
   * </CollapsibleTerminalBlock>
   * ```
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogChatAttachmentsPreview.svelte b/tools/ui/src/lib/components/app/dialogs/DialogChatAttachmentsPreview.svelte
-index 5ce0de9..f19d889 100644
+index 5ce0de9ae..f19d88911 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogChatAttachmentsPreview.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogChatAttachmentsPreview.svelte
 @@ -70,7 +70,7 @@
@@ -2320,7 +2299,7 @@ index 5ce0de9..f19d889 100644
  				onclick={handleClose}
  			>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogChatError.svelte b/tools/ui/src/lib/components/app/dialogs/DialogChatError.svelte
-index 76a470c..c4204de 100644
+index 76a470cfa..c4204de22 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogChatError.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogChatError.svelte
 @@ -14,11 +14,11 @@
@@ -2365,7 +2344,7 @@ index 76a470c..c4204de 100644
  	</AlertDialog.Content>
  </AlertDialog.Root>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogCodePreview.svelte b/tools/ui/src/lib/components/app/dialogs/DialogCodePreview.svelte
-index 4bd5988..f7584dd 100644
+index 4bd5988a0..f7584dde2 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogCodePreview.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogCodePreview.svelte
 @@ -43,12 +43,12 @@
@@ -2384,7 +2363,7 @@ index 4bd5988..f7584dd 100644
  		</DialogPrimitive.Content>
  	</DialogPrimitive.Portal>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogConfirmDownload.svelte b/tools/ui/src/lib/components/app/dialogs/DialogConfirmDownload.svelte
-index e772810..c147552 100644
+index e772810e9..c14755290 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogConfirmDownload.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogConfirmDownload.svelte
 @@ -22,18 +22,18 @@
@@ -2413,7 +2392,7 @@ index e772810..c147552 100644
  	} as const;
  
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogConfirmation.svelte b/tools/ui/src/lib/components/app/dialogs/DialogConfirmation.svelte
-index 8a50320..0d5b273 100644
+index 8a503208f..0d5b27319 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogConfirmation.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogConfirmation.svelte
 @@ -20,7 +20,7 @@
@@ -2425,8 +2404,29 @@ index 8a50320..0d5b273 100644
  		description,
  		icon,
  		onCancel,
+diff --git a/tools/ui/src/lib/components/app/dialogs/DialogConversationDelete.svelte b/tools/ui/src/lib/components/app/dialogs/DialogConversationDelete.svelte
+index b25259f63..61e208be7 100644
+--- a/tools/ui/src/lib/components/app/dialogs/DialogConversationDelete.svelte
++++ b/tools/ui/src/lib/components/app/dialogs/DialogConversationDelete.svelte
+@@ -13,12 +13,12 @@
+ 
+ <DialogConfirmation
+ 	bind:open
+-	cancelText="Cancel"
+-	confirmText="Delete"
+-	description="Are you sure you want to delete this conversation? This action cannot be undone and will permanently remove all messages in this conversation."
++	cancelText="取消"
++	confirmText="删除"
++	description="确定要删除这个会话吗？这个操作无法撤销，会永久删掉这个会话里的所有消息。"
+ 	icon={Trash2}
+ 	{onCancel}
+ 	{onConfirm}
+-	title="Delete Conversation"
++	title="删除会话"
+ 	variant="destructive"
+ />
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogConversationRename.svelte b/tools/ui/src/lib/components/app/dialogs/DialogConversationRename.svelte
-index d83c5f0..adcdcfb 100644
+index d83c5f0fe..adcdcfb50 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogConversationRename.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogConversationRename.svelte
 @@ -54,17 +54,13 @@
@@ -2470,7 +2470,7 @@ index d83c5f0..adcdcfb 100644
  	</AlertDialog.Content>
  </AlertDialog.Root>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogEmptyFileAlert.svelte b/tools/ui/src/lib/components/app/dialogs/DialogEmptyFileAlert.svelte
-index 14417d5..b5d18ec 100644
+index 14417d59a..b5d18ec1d 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogEmptyFileAlert.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogEmptyFileAlert.svelte
 @@ -20,19 +20,14 @@
@@ -2523,7 +2523,7 @@ index 14417d5..b5d18ec 100644
  	</AlertDialog.Content>
  </AlertDialog.Root>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogExportSettings.svelte b/tools/ui/src/lib/components/app/dialogs/DialogExportSettings.svelte
-index 79bfc1e..5b4ca32 100644
+index 79bfc1ee0..5b4ca3225 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogExportSettings.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogExportSettings.svelte
 @@ -59,15 +59,15 @@
@@ -2546,7 +2546,7 @@ index 79bfc1e..5b4ca32 100644
  			<AlertDialog.Action
  				class="bg-destructive text-white hover:bg-destructive/80"
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogFileUploadError.svelte b/tools/ui/src/lib/components/app/dialogs/DialogFileUploadError.svelte
-index 1d747bf..0e33ebb 100644
+index 1d747bf9c..0e33ebb97 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogFileUploadError.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogFileUploadError.svelte
 @@ -27,17 +27,15 @@
@@ -2606,44 +2606,8 @@ index 1d747bf..0e33ebb 100644
  			</AlertDialog.Footer>
  		</AlertDialog.Content>
  	</AlertDialog.Portal>
-diff --git a/tools/ui/src/lib/components/app/dialogs/DialogManageModels.svelte b/tools/ui/src/lib/components/app/dialogs/DialogManageModels.svelte
-index fbe711c..38e632f 100644
---- a/tools/ui/src/lib/components/app/dialogs/DialogManageModels.svelte
-+++ b/tools/ui/src/lib/components/app/dialogs/DialogManageModels.svelte
-@@ -118,7 +118,7 @@
- 				keeps the header's height fixed either way.
- 			-->
- 			<Button
--				aria-label="Back to models"
-+				aria-label="返回模型列表"
- 				class="absolute top-1/2 left-1 h-7 w-7 -translate-y-1/2 transition-[opacity,visibility] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] {view ===
- 				ModelsDialogView.MANAGE
- 					? 'invisible opacity-0'
-@@ -156,9 +156,7 @@
- 				<span>{title}</span>
- 			</Dialog.Title>
- 
--			<Dialog.Description class="sr-only">
--				Browse, load and delete the models the server can serve.
--			</Dialog.Description>
-+			<Dialog.Description class="sr-only">浏览、加载和删除服务器能提供的模型。</Dialog.Description>
- 		</Dialog.Header>
- 
- 		<div class="dialog-view min-h-0 flex-1" data-visible={!isSwapping}>
-@@ -172,10 +170,7 @@
- 								size="sm"
- 								variant="tertiary"
- 							>
--								<DISCOVER_ICON class="h-3.5 w-3.5" />
--
--								Discover Models
--							</Button>
-+								<DISCOVER_ICON class="h-3.5 w-3.5" />发现模型</Button>
- 						{/if}
- 					{/snippet}
- 				</ModelsManager>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcePreview.svelte b/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcePreview.svelte
-index e09a9ab..00c6e6f 100644
+index e09a9aba0..00c6e6f4f 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcePreview.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcePreview.svelte
 @@ -88,7 +88,7 @@
@@ -2674,7 +2638,7 @@ index e09a9ab..00c6e6f 100644
  		</div>
  	</Dialog.Content>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcesBrowser.svelte b/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcesBrowser.svelte
-index be91e75..740cf27 100644
+index be91e752b..740cf2788 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcesBrowser.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogMcpResourcesBrowser.svelte
 @@ -106,10 +106,10 @@
@@ -2775,7 +2739,7 @@ index be91e75..740cf27 100644
  			{#if hasTemplateResult}
  				<Button disabled={isAttaching} onclick={handleAttachTemplateResource}>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogMcpServerAddNew.svelte b/tools/ui/src/lib/components/app/dialogs/DialogMcpServerAddNew.svelte
-index 9fd6883..75726e5 100644
+index 9fd68838e..75726e5c5 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogMcpServerAddNew.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogMcpServerAddNew.svelte
 @@ -70,14 +70,14 @@
@@ -2832,7 +2796,7 @@ index 9fd6883..75726e5 100644
  		</form>
  	</Dialog.Content>
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogMcpServers.svelte b/tools/ui/src/lib/components/app/dialogs/DialogMcpServers.svelte
-index 1f814d6..2860582 100644
+index 1f814d6b8..286058280 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogMcpServers.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogMcpServers.svelte
 @@ -26,7 +26,7 @@
@@ -2844,23 +2808,8 @@ index 1f814d6..2860582 100644
  			</Dialog.Title>
  		</Dialog.Header>
  
-diff --git a/tools/ui/src/lib/components/app/dialogs/DialogModelInformation.svelte b/tools/ui/src/lib/components/app/dialogs/DialogModelInformation.svelte
-index 7780b67..829a78e 100644
---- a/tools/ui/src/lib/components/app/dialogs/DialogModelInformation.svelte
-+++ b/tools/ui/src/lib/components/app/dialogs/DialogModelInformation.svelte
-@@ -67,9 +67,7 @@
- 				{/if}
- 			</Dialog.Title>
- 
--			<Dialog.Description class="sr-only">
--				Details of the model, from the server or the Hub.
--			</Dialog.Description>
-+			<Dialog.Description class="sr-only">模型的详细信息，来自服务器或 Hub。</Dialog.Description>
- 		</Dialog.Header>
- 
- 		<div class="min-h-0 flex-1 overflow-y-auto">
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogModelNotAvailable.svelte b/tools/ui/src/lib/components/app/dialogs/DialogModelNotAvailable.svelte
-index 5bbef29..366b6d9 100644
+index 5bbef2923..366b6d91d 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogModelNotAvailable.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogModelNotAvailable.svelte
 @@ -34,25 +34,20 @@
@@ -2902,8 +2851,21 @@ index 5bbef29..366b6d9 100644
  		</AlertDialog.Footer>
  	</AlertDialog.Content>
  </AlertDialog.Root>
+diff --git a/tools/ui/src/lib/components/app/dialogs/DialogSearch.svelte b/tools/ui/src/lib/components/app/dialogs/DialogSearch.svelte
+index 58de5b025..0847d7638 100644
+--- a/tools/ui/src/lib/components/app/dialogs/DialogSearch.svelte
++++ b/tools/ui/src/lib/components/app/dialogs/DialogSearch.svelte
+@@ -92,7 +92,7 @@
+ 	const entries = $derived(sections.flatMap((section) => section.entries));
+ 	const activeIndex = $derived(Math.min(highlighted, entries.length - 1));
+ 
+-	const emptyMessage = $derived(needle ? 'No results found' : 'No chats yet');
++	const emptyMessage = $derived(needle ? '没有找到结果' : '还没有聊天');
+ 
+ 	/** Closes the search first, so a dialog opened by `next` takes the focus. */
+ 	function close(next: () => void) {
 diff --git a/tools/ui/src/lib/components/app/dialogs/DialogSettingsChat.svelte b/tools/ui/src/lib/components/app/dialogs/DialogSettingsChat.svelte
-index 56efc47..3d8ce59 100644
+index 56efc47cf..3d8ce5924 100644
 --- a/tools/ui/src/lib/components/app/dialogs/DialogSettingsChat.svelte
 +++ b/tools/ui/src/lib/components/app/dialogs/DialogSettingsChat.svelte
 @@ -28,7 +28,7 @@
@@ -2925,7 +2887,7 @@ index 56efc47..3d8ce59 100644
  		</Dialog.Header>
  
 diff --git a/tools/ui/src/lib/components/app/dialogs/index.ts b/tools/ui/src/lib/components/app/dialogs/index.ts
-index 45cc9b2..952236f 100644
+index 2083e2660..6aa49885a 100644
 --- a/tools/ui/src/lib/components/app/dialogs/index.ts
 +++ b/tools/ui/src/lib/components/app/dialogs/index.ts
 @@ -98,8 +98,8 @@ export { default as DialogExportSettings } from './DialogExportSettings.svelte';
@@ -2939,7 +2901,7 @@ index 45cc9b2..952236f 100644
   *   variant="destructive"
   *   onConfirm={handleDelete}
   *   onCancel={() => showDelete = false}
-@@ -289,7 +289,7 @@ export { default as DialogChatError } from './DialogChatError.svelte';
+@@ -314,7 +314,7 @@ export { default as DialogChatError } from './DialogChatError.svelte';
   * - FileX icon indicating file error
   * - List of empty file names in monospace font
   * - Explanation of what happened and why
@@ -2948,7 +2910,7 @@ index 45cc9b2..952236f 100644
   *
   * @example
   * ```svelte
-@@ -318,7 +318,7 @@ export { default as DialogEmptyFileAlert } from './DialogEmptyFileAlert.svelte';
+@@ -343,7 +343,7 @@ export { default as DialogEmptyFileAlert } from './DialogEmptyFileAlert.svelte';
   * - File name in monospace with contextual error messages
   * - Summary of supported file types for the current model
   * - Scrollable content area for large error lists
@@ -2958,7 +2920,7 @@ index 45cc9b2..952236f 100644
   * @example
   * ```svelte
 diff --git a/tools/ui/src/lib/components/app/forms/KeyValuePairs.svelte b/tools/ui/src/lib/components/app/forms/KeyValuePairs.svelte
-index 9bd2756..6f477c8 100644
+index 9bd275611..6f477c847 100644
 --- a/tools/ui/src/lib/components/app/forms/KeyValuePairs.svelte
 +++ b/tools/ui/src/lib/components/app/forms/KeyValuePairs.svelte
 @@ -25,7 +25,7 @@
@@ -2980,7 +2942,7 @@ index 9bd2756..6f477c8 100644
  						onclick={() => removePair(index)}
  						type="button"
 diff --git a/tools/ui/src/lib/components/app/forms/SearchInput.svelte b/tools/ui/src/lib/components/app/forms/SearchInput.svelte
-index 054d477..2e50833 100644
+index 054d477b1..2e508334e 100644
 --- a/tools/ui/src/lib/components/app/forms/SearchInput.svelte
 +++ b/tools/ui/src/lib/components/app/forms/SearchInput.svelte
 @@ -26,7 +26,7 @@
@@ -3002,7 +2964,7 @@ index 054d477..2e50833 100644
  			onclick={handleClear}
  			type="button"
 diff --git a/tools/ui/src/lib/components/app/mcp/McpActiveServersAvatars.svelte b/tools/ui/src/lib/components/app/mcp/McpActiveServersAvatars.svelte
-index 3319dcf..ac92ac8 100644
+index 3319dcf09..ac92ac8bc 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpActiveServersAvatars.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpActiveServersAvatars.svelte
 @@ -60,7 +60,7 @@
@@ -3015,7 +2977,7 @@ index 3319dcf..ac92ac8 100644
  		</Tooltip.Root>
  	</button>
 diff --git a/tools/ui/src/lib/components/app/mcp/McpCapabilitiesBadges.svelte b/tools/ui/src/lib/components/app/mcp/McpCapabilitiesBadges.svelte
-index 5969547..79774d2 100644
+index 596954703..79774d25e 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpCapabilitiesBadges.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpCapabilitiesBadges.svelte
 @@ -22,10 +22,7 @@
@@ -3080,7 +3042,7 @@ index 5969547..79774d2 100644
  	{/if}
  {/if}
 diff --git a/tools/ui/src/lib/components/app/mcp/McpResourcePreview.svelte b/tools/ui/src/lib/components/app/mcp/McpResourcePreview.svelte
-index eb84b2a..a3bed06 100644
+index eb84b2ab6..a3bed0691 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpResourcePreview.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpResourcePreview.svelte
 @@ -52,10 +52,10 @@
@@ -3142,7 +3104,7 @@ index eb84b2a..a3bed06 100644
  			{/if}
  		</div>
 diff --git a/tools/ui/src/lib/components/app/mcp/McpResourceTemplateForm.svelte b/tools/ui/src/lib/components/app/mcp/McpResourceTemplateForm.svelte
-index d471ae3..16bd17d 100644
+index d471ae338..16bd17d46 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpResourceTemplateForm.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpResourceTemplateForm.svelte
 @@ -157,15 +157,15 @@
@@ -3165,7 +3127,7 @@ index d471ae3..16bd17d 100644
  	</div>
  </form>
 diff --git a/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserHeader.svelte b/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserHeader.svelte
-index 37f91c2..728377f 100644
+index 37f91c226..728377ffb 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserHeader.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserHeader.svelte
 @@ -18,7 +18,7 @@
@@ -3194,7 +3156,7 @@ index 37f91c2..728377f 100644
 +	<h3 class="text-sm font-medium">可用资源</h3>
  </div>
 diff --git a/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserServerItem.svelte b/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserServerItem.svelte
-index 434cad4..9d33331 100644
+index 434cad4ca..9d33331e3 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserServerItem.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpResourcesBrowser/McpResourcesBrowserServerItem.svelte
 @@ -188,7 +188,7 @@
@@ -3218,7 +3180,7 @@ index 434cad4..9d33331 100644
  					{#each templateInfos as template (template.uriTemplate)}
  						<button
 diff --git a/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardActions.svelte b/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardActions.svelte
-index a327a02..619d0b2 100644
+index a327a02e4..619d0b293 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardActions.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardActions.svelte
 @@ -13,12 +13,12 @@
@@ -3246,7 +3208,7 @@ index a327a02..619d0b2 100644
  		onclick={onDelete}
  		size="icon"
 diff --git a/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardDeleteDialog.svelte b/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardDeleteDialog.svelte
-index 0b3d3d0..23e98c2 100644
+index 0b3d3d00e..23e98c2e9 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardDeleteDialog.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardDeleteDialog.svelte
 @@ -14,23 +14,18 @@
@@ -3278,7 +3240,7 @@ index 0b3d3d0..23e98c2 100644
  	</AlertDialog.Content>
  </AlertDialog.Root>
 diff --git a/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardEditForm.svelte b/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardEditForm.svelte
-index 88cd5e0..b8a3ad5 100644
+index 88cd5e02d..b8a3ad52e 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardEditForm.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpServerCard/McpServerCardEditForm.svelte
 @@ -28,14 +28,14 @@
@@ -3317,7 +3279,7 @@ index 88cd5e0..b8a3ad5 100644
  			<Button disabled={!canSave} size="sm" type="submit">
  				{serverUrl.trim() ? 'Update' : 'Add'}
 diff --git a/tools/ui/src/lib/components/app/mcp/McpServerForm.svelte b/tools/ui/src/lib/components/app/mcp/McpServerForm.svelte
-index f9f07ad..5d05d35 100644
+index f9f07ad63..5d05d357c 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpServerForm.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpServerForm.svelte
 @@ -25,7 +25,7 @@
@@ -3419,7 +3381,7 @@ index f9f07ad..5d05d35 100644
  				<br />
  
 diff --git a/tools/ui/src/lib/components/app/mcp/McpServerIdentity.svelte b/tools/ui/src/lib/components/app/mcp/McpServerIdentity.svelte
-index 23f72b7..4fb8510 100644
+index 23f72b7ea..4fb85107e 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpServerIdentity.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpServerIdentity.svelte
 @@ -50,7 +50,7 @@
@@ -3432,7 +3394,7 @@ index 23f72b7..4fb8510 100644
  			href={safeWebsiteUrl}
  			onclick={(e) => e.stopPropagation()}
 diff --git a/tools/ui/src/lib/components/app/mcp/McpServerInfo.svelte b/tools/ui/src/lib/components/app/mcp/McpServerInfo.svelte
-index fe0a455..ca6446a 100644
+index fe0a45532..ca6446a8c 100644
 --- a/tools/ui/src/lib/components/app/mcp/McpServerInfo.svelte
 +++ b/tools/ui/src/lib/components/app/mcp/McpServerInfo.svelte
 @@ -23,7 +23,7 @@
@@ -3445,7 +3407,7 @@ index fe0a455..ca6446a 100644
  
  		<Collapsible.Content class="mt-2">
 diff --git a/tools/ui/src/lib/components/app/misc/CodeBlockActions.svelte b/tools/ui/src/lib/components/app/misc/CodeBlockActions.svelte
-index f1865b8..23567f7 100644
+index f1865b886..23567f75f 100644
 --- a/tools/ui/src/lib/components/app/misc/CodeBlockActions.svelte
 +++ b/tools/ui/src/lib/components/app/misc/CodeBlockActions.svelte
 @@ -17,7 +17,7 @@
@@ -3467,7 +3429,7 @@ index f1865b8..23567f7 100644
  	{/if}
  </div>
 diff --git a/tools/ui/src/lib/components/app/misc/ConversationSelection.svelte b/tools/ui/src/lib/components/app/misc/ConversationSelection.svelte
-index e8f173c..95dcce8 100644
+index e8f173c09..95dcce8a0 100644
 --- a/tools/ui/src/lib/components/app/misc/ConversationSelection.svelte
 +++ b/tools/ui/src/lib/components/app/misc/ConversationSelection.svelte
 @@ -34,7 +34,7 @@
@@ -3521,7 +3483,7 @@ index e8f173c..95dcce8 100644
  		<Button disabled={selectedIds.size === 0} onclick={handleConfirm}>
  			{mode === 'export' ? 'Export' : 'Import'} ({selectedIds.size})
 diff --git a/tools/ui/src/lib/components/app/misc/ScrollCarousel.svelte b/tools/ui/src/lib/components/app/misc/ScrollCarousel.svelte
-index 38f4d07..9e24c24 100644
+index 38f4d07b8..9e24c2451 100644
 --- a/tools/ui/src/lib/components/app/misc/ScrollCarousel.svelte
 +++ b/tools/ui/src/lib/components/app/misc/ScrollCarousel.svelte
 @@ -90,7 +90,7 @@
@@ -3543,7 +3505,7 @@ index 38f4d07..9e24c24 100644
  	>
  		<ChevronRight class={ICON_CLASS_DEFAULT} />
 diff --git a/tools/ui/src/lib/components/app/models/ModelBadge.svelte b/tools/ui/src/lib/components/app/models/ModelBadge.svelte
-index 53cdcc2..fe3f4aa 100644
+index 53cdcc26a..fe3f4aaae 100644
 --- a/tools/ui/src/lib/components/app/models/ModelBadge.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelBadge.svelte
 @@ -37,7 +37,7 @@
@@ -3565,7 +3527,7 @@ index 53cdcc2..fe3f4aa 100644
  		</Tooltip.Root>
  	{:else}
 diff --git a/tools/ui/src/lib/components/app/models/ModelDraftSubline.svelte b/tools/ui/src/lib/components/app/models/ModelDraftSubline.svelte
-index 101215d..fcf10dc 100644
+index 101215d11..fcf10dcba 100644
 --- a/tools/ui/src/lib/components/app/models/ModelDraftSubline.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelDraftSubline.svelte
 @@ -6,7 +6,7 @@
@@ -3596,7 +3558,7 @@ index 101215d..fcf10dc 100644
  		</span>
  	{/if}
 diff --git a/tools/ui/src/lib/components/app/models/ModelLoadControl.svelte b/tools/ui/src/lib/components/app/models/ModelLoadControl.svelte
-index 6d1ea5a..f837f62 100644
+index 6d1ea5a93..f837f6222 100644
 --- a/tools/ui/src/lib/components/app/models/ModelLoadControl.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelLoadControl.svelte
 @@ -78,7 +78,7 @@
@@ -3627,19 +3589,19 @@ index 6d1ea5a..f837f62 100644
  				/>
  			{/if}
 diff --git a/tools/ui/src/lib/components/app/models/ModelRowActions.svelte b/tools/ui/src/lib/components/app/models/ModelRowActions.svelte
-index b40f88d..8f2b937 100644
+index 5c2f321bd..1d47f84f3 100644
 --- a/tools/ui/src/lib/components/app/models/ModelRowActions.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelRowActions.svelte
-@@ -34,7 +34,7 @@
- 				deviceStore.isMobile
- 					? uiStore.openModelInformation(option)
- 					: uiStore.openModelsManager(option.id)}
+@@ -30,7 +30,7 @@
+ 			icon={Info}
+ 			iconSize="h-4 w-4"
+ 			onclick={() => uiStore.openModelDetails(option.id)}
 -			tooltip="Manage model"
 +			tooltip="管理模型"
  			tooltipAsTitle
  		/>
  	</span>
-@@ -47,7 +47,7 @@
+@@ -43,7 +43,7 @@
  					icon={Heart}
  					iconSize="h-4 w-4"
  					onclick={() => modelsStore.toggleFavorite(option.model)}
@@ -3648,7 +3610,7 @@ index b40f88d..8f2b937 100644
  					tooltipAsTitle
  				/>
  			</span>
-@@ -58,7 +58,7 @@
+@@ -54,7 +54,7 @@
  					icon={HeartOff}
  					iconSize="h-4 w-4"
  					onclick={() => modelsStore.toggleFavorite(option.model)}
@@ -3657,7 +3619,7 @@ index b40f88d..8f2b937 100644
  					tooltipAsTitle
  				/>
  			</span>
-@@ -70,7 +70,7 @@
+@@ -66,7 +66,7 @@
  				icon={Heart}
  				iconSize="h-4 w-4"
  				onclick={() => modelsStore.toggleFavorite(option.model)}
@@ -3666,21 +3628,8 @@ index b40f88d..8f2b937 100644
  				tooltipAsTitle
  			/>
  		</span>
-diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManager.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManager.svelte
-index 9853baf..2ae44cd 100644
---- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManager.svelte
-+++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManager.svelte
-@@ -266,7 +266,7 @@
- 		if (serverStore.isRouterMode && !modelsStore.isModelLoaded(option.model)) {
- 			modelsStore.status
- 				.load(option.model)
--				.catch((error) => console.error('Failed to load model:', error));
-+				.catch((error) => console.error('加载模型失败：', error));
- 		}
- 	}
- 
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerDownloadControl.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerDownloadControl.svelte
-index 5e77cae..5ba2886 100644
+index 5e77caed0..5ba288675 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerDownloadControl.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerDownloadControl.svelte
 @@ -40,7 +40,7 @@
@@ -3693,10 +3642,10 @@ index 5e77cae..5ba2886 100644
  		/>
  	</div>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerFilters.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerFilters.svelte
-index 8b4c3bf..c7aef82 100644
+index 99fe92072..2034ff638 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerFilters.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerFilters.svelte
-@@ -34,12 +34,12 @@
+@@ -35,12 +35,12 @@
  	}: Props = $props();
  
  	const CONTEXT_STEPS: { label: string; value: number }[] = [
@@ -3715,7 +3664,7 @@ index 8b4c3bf..c7aef82 100644
  	];
  
  	const CAPABILITY_TOGGLES = [ModelCapability.TOOL_USE, ModelCapability.REASONING].map((value) => ({
-@@ -102,7 +102,7 @@
+@@ -105,7 +105,7 @@
  		value={String(contextLimit)}
  	>
  		<Select.Trigger class={FILTER_TRIGGER_CLASS} size="sm">
@@ -3725,7 +3674,7 @@ index 8b4c3bf..c7aef82 100644
  			{contextLabel}
  		</Select.Trigger>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfiguration.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfiguration.svelte
-index 40a7565..624c78c 100644
+index 0bf3ed491..b6c43d89e 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfiguration.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfiguration.svelte
 @@ -104,7 +104,7 @@
@@ -3749,10 +3698,10 @@ index 40a7565..624c78c 100644
  		{/if}
  	</div>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationActions.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationActions.svelte
-index affab34..0c8536c 100644
+index 30b3becdf..a916d856a 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationActions.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationActions.svelte
-@@ -78,18 +78,12 @@
+@@ -74,18 +74,12 @@
  			</Button>
  
  			<Button class="flex-1 gap-1.5" onclick={onRequestCancelDownload} {size} variant="secondary">
@@ -3773,7 +3722,7 @@ index affab34..0c8536c 100644
  		{/if}
  	{:else}
  		{#if isMobile}
-@@ -110,10 +104,7 @@
+@@ -106,10 +100,7 @@
  		<div class="flex gap-3 mt-2">
  			{#if !isMobile}
  				<Button class="flex-1 gap-1.5" onclick={onUseInNewChat} {size}>
@@ -3785,7 +3734,7 @@ index affab34..0c8536c 100644
  			{/if}
  
  			{#if canToggleLoad}
-@@ -142,10 +133,7 @@
+@@ -138,10 +129,7 @@
  
  			{#if onSeeInDiscover && discoverEnabled}
  				<Button class="flex-1 gap-1.5" onclick={onSeeInDiscover} {size} variant="tertiary">
@@ -3798,7 +3747,7 @@ index affab34..0c8536c 100644
  		</div>
  	{/if}
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationHeader.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationHeader.svelte
-index d2cc2d5..05e897b 100644
+index 5cb3bad91..12d83ad9e 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationHeader.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationHeader.svelte
 @@ -47,13 +47,13 @@
@@ -3817,17 +3766,17 @@ index d2cc2d5..05e897b 100644
  	});
  
  	let statusDot = $derived.by(() => {
-@@ -109,7 +109,7 @@
- 		</div>
- 
- 		<Button
--			aria-label="Close details"
-+			aria-label="关闭详情"
- 			class="h-7 w-7 max-md:-mt-3 max-md:-mr-3 max-md:h-10 max-md:w-10 max-md:rounded-full"
- 			onclick={onClose}
- 			size="icon"
+@@ -111,7 +111,7 @@
+ 		<!-- a phone's bottom drawer closes by its handle and overlay, it needs no button -->
+ 		{#if !isMobile}
+ 			<Button
+-				aria-label="Close details"
++				aria-label="关闭详情"
+ 				class="h-7 w-7"
+ 				onclick={onClose}
+ 				size="icon"
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationInformation.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationInformation.svelte
-index 7eed085..48f71c5 100644
+index 7eed08516..48f71c5bd 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationInformation.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelConfiguration/ModelsManagerModelConfigurationInformation.svelte
 @@ -38,11 +38,11 @@
@@ -3971,11 +3920,24 @@ index 7eed085..48f71c5 100644
 +				'模型加载后才会显示。'}</pre>
  	</CollapsibleSection>
  </div>
+diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelDrawer.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelDrawer.svelte
+index d9e7643ae..4a992e52a 100644
+--- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelDrawer.svelte
++++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelDrawer.svelte
+@@ -100,7 +100,7 @@
+ 		if (serverStore.isRouterMode && !modelsStore.isModelLoaded(option.model)) {
+ 			modelsStore.status
+ 				.load(option.model)
+-				.catch((error) => console.error('Failed to load model:', error));
++				.catch((error) => console.error('加载模型失败：', error));
+ 		}
+ 	}
+ 
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelRow.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelRow.svelte
-index 204d746..62fb085 100644
+index 8383d418a..ba80d247b 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelRow.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelRow.svelte
-@@ -137,7 +137,7 @@
+@@ -144,7 +144,7 @@
  			actions={modelRowActions(option, favorite, isHidden, onDelete, download)}
  			align="end"
  			triggerIcon={MoreHorizontal}
@@ -3985,10 +3947,10 @@ index 204d746..62fb085 100644
  	</div>
  </div>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelsTable.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelsTable.svelte
-index 7883cfa..51edfbc 100644
+index e19d5c0ab..23640389c 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelsTable.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerModelsTable.svelte
-@@ -358,9 +358,9 @@
+@@ -360,9 +360,9 @@
  			{@render sortHeader(ModelsTableSortKey.CONTEXT, 'Context')}
  		</span>
  
@@ -3999,21 +3961,28 @@ index 7883cfa..51edfbc 100644
 +		<span class="text-center max-md:hidden">操作</span>
  	</div>
  
- 	<div class="min-h-0 flex-1 overflow-y-auto">
-@@ -414,7 +414,7 @@
+ 	<div class="mt-2 min-h-0 flex-1 overflow-y-auto">
+@@ -424,12 +424,12 @@
+ 						<MODEL_ICON />
+ 					</Empty.Media>
  
- 		{#if isEmpty}
- 			<p class="px-4 py-10 text-center text-sm text-muted-foreground">
--				{hasFilters ? 'No models match these filters.' : 'No models found.'}
-+				{hasFilters ? '没有符合这些筛选条件的模型。' : '没有找到模型。'}
- 			</p>
- 		{/if}
- 	</div>
+-					<Empty.Title>{hasFilters ? 'No matching models' : 'No models yet'}</Empty.Title>
++					<Empty.Title>{hasFilters ? '没有匹配的模型' : '还没有模型'}</Empty.Title>
+ 
+ 					<Empty.Description>
+ 						{hasFilters
+-							? 'Try a different search or clear the filters.'
+-							: 'Models the server can run show up here.'}
++							? '试试别的搜索词，或者清除筛选条件。'
++							: '服务器能运行的模型会出现在这里。'}
+ 					</Empty.Description>
+ 				</Empty.Header>
+ 			</Empty.Root>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerQuantRow.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerQuantRow.svelte
-index 6d76251..a579d05 100644
+index 6838a85da..be436ddba 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerQuantRow.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerQuantRow.svelte
-@@ -65,7 +65,7 @@
+@@ -72,7 +72,7 @@
  			actions={modelRowActions(option, favorite, isHidden, onDelete)}
  			align="end"
  			triggerIcon={MoreHorizontal}
@@ -4023,7 +3992,7 @@ index 6d76251..a579d05 100644
  	</div>
  </div>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerStatusCell.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerStatusCell.svelte
-index a56f505..4106f11 100644
+index a56f50518..4106f11b2 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerStatusCell.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerStatusCell.svelte
 @@ -36,7 +36,7 @@
@@ -4036,10 +4005,10 @@ index a56f505..4106f11 100644
  		-
  	</span>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerTableToolbar.svelte b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerTableToolbar.svelte
-index fef282f..6e221de 100644
+index b2b10f58e..c881c56ef 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerTableToolbar.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/ModelsManagerTableToolbar.svelte
-@@ -59,7 +59,7 @@
+@@ -57,7 +57,7 @@
  		bind:ref={filterInput}
  		bind:value={filter}
  		class="w-full md:w-auto md:max-w-64"
@@ -4048,7 +4017,7 @@ index fef282f..6e221de 100644
  		size={deviceStore.isMobile ? 'default' : 'sm'}
  	/>
  
-@@ -76,10 +76,7 @@
+@@ -74,10 +74,7 @@
  			size="sm"
  			variant="ghost"
  		>
@@ -4061,19 +4030,19 @@ index fef282f..6e221de 100644
  
  	<div class="ml-auto flex items-center gap-2">
 diff --git a/tools/ui/src/lib/components/app/models/ModelsManager/row-actions.ts b/tools/ui/src/lib/components/app/models/ModelsManager/row-actions.ts
-index 3407634..aa151ff 100644
+index f3c4363c7..75284a42d 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsManager/row-actions.ts
 +++ b/tools/ui/src/lib/components/app/models/ModelsManager/row-actions.ts
-@@ -15,7 +15,7 @@ export function modelRowActions(
- ) {
- 	const viewInDiscover = {
- 		icon: Compass,
--		label: 'See in Discover',
-+		label: '在发现页查看',
- 		// the details pane is keyed by repo, not by `<repo>:<quant>`
- 		onclick: () => uiStore.openModelsDiscover(repoOf(option.model)),
- 		separator: true
-@@ -30,12 +30,12 @@ export function modelRowActions(
+@@ -19,7 +19,7 @@ export function modelRowActions(
+ 		? [
+ 				{
+ 					icon: Compass,
+-					label: 'See in Discover',
++					label: '在发现页查看',
+ 					onclick: () => uiStore.openModelsDiscover(repoOf(option.model)),
+ 					separator: true
+ 				}
+@@ -35,12 +35,12 @@ export function modelRowActions(
  		return [
  			{
  				icon: isPaused ? MODEL_DOWNLOAD_ICONS.resume : MODEL_DOWNLOAD_ICONS.pause,
@@ -4088,7 +4057,7 @@ index 3407634..aa151ff 100644
  				onclick: () => onDelete(option),
  				separator: true,
  				variant: 'destructive' as const
-@@ -47,19 +47,19 @@ export function modelRowActions(
+@@ -52,19 +52,19 @@ export function modelRowActions(
  	return [
  		{
  			icon: favorite ? HeartOff : Heart,
@@ -4112,7 +4081,7 @@ index 3407634..aa151ff 100644
  			separator: true
  		},
 diff --git a/tools/ui/src/lib/components/app/models/ModelsSection.svelte b/tools/ui/src/lib/components/app/models/ModelsSection.svelte
-index 749dc5b..c2d306d 100644
+index 749dc5b07..c2d306d2c 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsSection.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsSection.svelte
 @@ -63,7 +63,7 @@
@@ -4125,10 +4094,10 @@ index 749dc5b..c2d306d 100644
  				onclick={(event) => {
  					// the back control must not collapse the list it is leaving
 diff --git a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelector.svelte b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelector.svelte
-index 33b3b2f..22ad930 100644
+index 1ed74a3ea..010e39544 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelector.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelector.svelte
-@@ -206,7 +206,7 @@
+@@ -216,7 +216,7 @@
  				modelId={selectedOption.model}
  			/>
  		{:else}
@@ -4137,7 +4106,7 @@ index 33b3b2f..22ad930 100644
  		{/if}
  	</span>
  
-@@ -287,10 +287,7 @@
+@@ -297,10 +297,7 @@
  
  {#if ms.loading && ms.options.length === 0 && ms.isMultiModel}
  	<div class="flex items-center gap-2 text-xs text-muted-foreground">
@@ -4149,7 +4118,7 @@ index 33b3b2f..22ad930 100644
  {:else if ms.options.length === 0 && ms.isMultiModel}
  	{#if displayModel}
  		<span
-@@ -300,7 +297,7 @@
+@@ -310,7 +307,7 @@
  			<MODEL_ICON class="h-3.5 w-3.5 shrink-0" />
  		</span>
  	{:else}
@@ -4159,10 +4128,10 @@ index 33b3b2f..22ad930 100644
  {:else if ms.isMultiModel}
  	{#if isMobile}
 diff --git a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDownloadItem.svelte b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDownloadItem.svelte
-index 7cc286f..c142588 100644
+index 995bfe661..b870059e1 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDownloadItem.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDownloadItem.svelte
-@@ -40,7 +40,7 @@
+@@ -32,7 +32,7 @@
  			: null
  	);
  
@@ -4171,16 +4140,16 @@ index 7cc286f..c142588 100644
  
  	// the base model org resolves lazily via HF when unknown
  	let orgName = $derived(ModelsService.parseModelId(entry.repoWithTag).orgName);
-@@ -79,7 +79,7 @@
+@@ -71,7 +71,7 @@
  		class="flex items-center gap-2 p-2 text-left text-sm max-md:gap-2.5 max-md:px-2.5 max-md:py-2.5"
  	>
  		<button
 -			aria-label="Manage model"
 +			aria-label="管理模型"
  			class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left"
- 			onclick={() =>
- 				// a phone has no manager: its information dialog takes the row
-@@ -111,7 +111,7 @@
+ 			onclick={() => uiStore.openModelDetails(entry.repoWithTag)}
+ 			type="button"
+@@ -99,7 +99,7 @@
  					{percent}%
  				</span>
  			{:else if entry.isPaused}
@@ -4189,10 +4158,10 @@ index 7cc286f..c142588 100644
  			{/if}
  		</button>
  
-@@ -148,12 +148,12 @@
- 				deviceStore.isMobile
- 					? uiStore.openModelInformation(option)
- 					: uiStore.openModelsManager(entry.repoWithTag)}
+@@ -132,12 +132,12 @@
+ 			icon={Info}
+ 			iconSize="h-4 w-4"
+ 			onclick={() => uiStore.openModelDetails(entry.repoWithTag)}
 -			tooltip="Manage model"
 +			tooltip="管理模型"
  			tooltipAsTitle
@@ -4205,10 +4174,10 @@ index 7cc286f..c142588 100644
  			icon={X}
  			iconSize="h-4 w-4"
 diff --git a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDrawer.svelte b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDrawer.svelte
-index 1a2e8d3..fb229d0 100644
+index c5d5a1377..5f7b6147d 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDrawer.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDrawer.svelte
-@@ -19,14 +19,14 @@
+@@ -20,14 +20,14 @@
  
  	let {
  		children,
@@ -4226,7 +4195,7 @@ index 1a2e8d3..fb229d0 100644
  	}: Props = $props();
  </script>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDropdown.svelte b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDropdown.svelte
-index 750e5f6..a2a0386 100644
+index aeff24fd7..baec950d6 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDropdown.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorDropdown.svelte
 @@ -108,7 +108,7 @@
@@ -4238,7 +4207,7 @@ index 750e5f6..a2a0386 100644
  		{/if}
  	</span>
  
-@@ -185,7 +185,7 @@
+@@ -197,7 +197,7 @@
  			isEmpty={ms.isEmpty && ms.isCurrentModelInCache}
  			onSearchChange={(v) => ms.setSearchTerm(v)}
  			{onSearchKeyDown}
@@ -4247,7 +4216,7 @@ index 750e5f6..a2a0386 100644
  			searchClass="bg-transparent"
  			searchValue={ms.searchTerm}
  		>
-@@ -196,10 +196,7 @@
+@@ -208,10 +208,7 @@
  			{#snippet footer()}
  				<DropdownMenu.Group class="px-2">
  					<DropdownMenu.Item class="gap-2" onSelect={handleManageModels}>
@@ -4260,7 +4229,7 @@ index 750e5f6..a2a0386 100644
  			{/snippet}
  		</DropdownMenuSearchable>
 diff --git a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorList.svelte b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorList.svelte
-index 29adb3c..2ac0bfc 100644
+index 29adb3c04..2ac0bfce7 100644
 --- a/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorList.svelte
 +++ b/tools/ui/src/lib/components/app/models/ModelsSelector/ModelsSelectorList.svelte
 @@ -171,7 +171,7 @@
@@ -4300,7 +4269,7 @@ index 29adb3c..2ac0bfc 100644
  			<Logo class="shrink-0" style="--size: 0.875rem" />
  		{/snippet}
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscover.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscover.svelte
-index 292938d..c22b154 100644
+index 292938d59..c22b154d1 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscover.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscover.svelte
 @@ -133,7 +133,7 @@
@@ -4336,7 +4305,7 @@ index 292938d..c22b154 100644
  					sticky
  					stickyClass="sticky z-10 bg-background"
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverChatTemplateDialog.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverChatTemplateDialog.svelte
-index 11240a4..16ef20e 100644
+index 11240a4a9..16ef20e73 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverChatTemplateDialog.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverChatTemplateDialog.svelte
 @@ -38,10 +38,10 @@
@@ -4362,7 +4331,7 @@ index 11240a4..16ef20e 100644
  				type="button"
  			>
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsContainer.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsContainer.svelte
-index 7d81ea8..e41cbcb 100644
+index 7d81ea8ab..e41cbcb25 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsContainer.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsContainer.svelte
 @@ -37,7 +37,7 @@
@@ -4384,7 +4353,7 @@ index 7d81ea8..e41cbcb 100644
  				if (!cancelled) loading = false;
  			}
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptions.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptions.svelte
-index a1bd05a..c3e8128 100644
+index a1bd05a37..c3e8128c9 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptions.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptions.svelte
 @@ -214,10 +214,7 @@
@@ -4418,7 +4387,7 @@ index a1bd05a..c3e8128 100644
  		{/if}
  	</section>
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsDownloadCommand.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsDownloadCommand.svelte
-index eb7f4e5..c91a8ef 100644
+index eb7f4e55f..c91a8efb2 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsDownloadCommand.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsDownloadCommand.svelte
 @@ -93,7 +93,7 @@
@@ -4440,7 +4409,7 @@ index eb7f4e5..c91a8ef 100644
  		onclick={copy}
  		type="button"
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsQuantDownloadButton.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsQuantDownloadButton.svelte
-index 5ccbd31..3c1cc0f 100644
+index 5ccbd31d0..3c1cc0f03 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsQuantDownloadButton.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsQuantDownloadButton.svelte
 @@ -61,9 +61,9 @@
@@ -4494,7 +4463,7 @@ index 5ccbd31..3c1cc0f 100644
  		{#if percent !== null}
  			<ModelDownloadProgressBar
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsHeader.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsHeader.svelte
-index 8687650..a2e060a 100644
+index 868765079..a2e060a43 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsHeader.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsHeader.svelte
 @@ -61,7 +61,7 @@
@@ -4520,7 +4489,7 @@ index 8687650..a2e060a 100644
  	</div>
  
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsMetadata.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsMetadata.svelte
-index af7a380..6b6741f 100644
+index af7a38089..6b6741f2c 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsMetadata.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsMetadata.svelte
 @@ -33,20 +33,20 @@
@@ -4564,7 +4533,7 @@ index af7a380..6b6741f 100644
  
  	{#if details.gated === true}
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListItem.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListItem.svelte
-index 1eee85e..606d84d 100644
+index 1eee85ea0..606d84dea 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListItem.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListItem.svelte
 @@ -213,7 +213,7 @@
@@ -4586,7 +4555,7 @@ index 1eee85e..606d84d 100644
  					/>
  				</span>
 diff --git a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListSearch.svelte b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListSearch.svelte
-index 458c316..5aea625 100644
+index 458c31648..5aea6252c 100644
 --- a/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListSearch.svelte
 +++ b/tools/ui/src/lib/components/app/models/discover/ModelsDiscoverList/ModelsDiscoverListSearch.svelte
 @@ -10,7 +10,7 @@
@@ -4599,7 +4568,7 @@ index 458c316..5aea625 100644
  	}: Props = $props();
  
 diff --git a/tools/ui/src/lib/components/app/navigation/DropdownMenuSearchable.svelte b/tools/ui/src/lib/components/app/navigation/DropdownMenuSearchable.svelte
-index 79336cf..12b5b36 100644
+index 79336cf29..12b5b360c 100644
 --- a/tools/ui/src/lib/components/app/navigation/DropdownMenuSearchable.svelte
 +++ b/tools/ui/src/lib/components/app/navigation/DropdownMenuSearchable.svelte
 @@ -27,13 +27,13 @@
@@ -4619,10 +4588,10 @@ index 79336cf..12b5b36 100644
  		searchValue = $bindable('')
  	}: Props = $props();
 diff --git a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte
-index 2ce4824..6e555bb 100644
+index a6d408439..51af715d9 100644
 --- a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte
 +++ b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte
-@@ -351,7 +351,7 @@
+@@ -509,7 +509,7 @@
  				tabindex="0"
  			>
  				<ActionIcon
@@ -4631,7 +4600,7 @@ index 2ce4824..6e555bb 100644
  					class="{uiStore.isSidebarExpanded
  						? 'bg-muted! md:bg-foreground/5!'
  						: 'bg-transparent!'} md:h-9 md:w-9 h-10 w-10 rounded-full md:hover:bg-foreground/10! pointer-events-auto"
-@@ -362,7 +362,7 @@
+@@ -520,7 +520,7 @@
  					iconSize="h-4.5 w-4.5 md:h-4 md:w-4"
  					onclick={uiStore.isSidebarExpanded ? undefined : toggleExpandedMode}
  					size="lg"
@@ -4640,40 +4609,27 @@ index 2ce4824..6e555bb 100644
  					tooltipSide={TooltipSide.RIGHT}
  				/>
  			</div>
-@@ -377,13 +377,13 @@
- 						: ''}"
+@@ -536,13 +536,13 @@
  				>
- 					<ActionIcon
--						ariaLabel="Collapse navigation"
-+						ariaLabel="折叠导航"
- 						class="backdrop-blur-none md:h-9 md:w-9 h-10 w-10 rounded-full mr-1 max-md:-mr-1 max-md:-mt-1 hover:bg-accent!"
- 						icon={deviceStore.isMobile ? X : PanelLeftClose}
- 						iconSize="h-4 w-4"
- 						onclick={toggleExpandedMode}
- 						size="lg"
--						tooltip="Close Sidebar"
-+						tooltip="关闭侧边栏"
- 						tooltipSide={TooltipSide.LEFT}
- 					/>
- 				</div>
-diff --git a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationActions.svelte b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationActions.svelte
-index 95efa53..da1d017 100644
---- a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationActions.svelte
-+++ b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationActions.svelte
-@@ -140,7 +140,7 @@
- 			bind:value={searchQuery}
- 			onClose={handleSearchModeDeactivate}
- 			onKeyDown={(e) => e.key === 'Escape' && handleSearchModeDeactivate()}
--			placeholder="Search conversations..."
-+			placeholder="搜索会话…"
- 		/>
- 	</div>
- {:else if isExpandedMode || isOnMobile}
+ 					{#if isOnMobile || !alwaysShowOnDesktop}
+ 						<ActionIcon
+-							ariaLabel="Collapse navigation"
++							ariaLabel="折叠导航"
+ 							class="backdrop-blur-none md:h-9 md:w-9 h-10 w-10 rounded-full mr-1 max-md:-mr-1 max-md:-mt-1 hover:bg-accent!"
+ 							icon={deviceStore.isMobile ? X : PanelLeftClose}
+ 							iconSize="h-4 w-4"
+ 							onclick={toggleExpandedMode}
+ 							size="lg"
+-							tooltip="Close Sidebar"
++							tooltip="关闭侧边栏"
+ 							tooltipSide={TooltipSide.LEFT}
+ 						/>
+ 					{/if}
 diff --git a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationItem.svelte b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationItem.svelte
-index f89753b..b5b1fa1 100644
+index 5db6066b0..cca1c9fd5 100644
 --- a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationItem.svelte
 +++ b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationItem.svelte
-@@ -209,7 +209,7 @@
+@@ -234,7 +234,7 @@
  				</Tooltip.Trigger>
  
  				<Tooltip.Content>
@@ -4682,7 +4638,7 @@ index f89753b..b5b1fa1 100644
  				</Tooltip.Content>
  			</Tooltip.Root>
  		{/if}
-@@ -218,7 +218,7 @@
+@@ -243,7 +243,7 @@
  			<Tooltip.Root>
  				<Tooltip.Trigger>
  					<div
@@ -4691,7 +4647,7 @@ index f89753b..b5b1fa1 100644
  						class="stop-button flex {ICON_CLASS_DEFAULT} shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
  						onclick={handleStop}
  						onkeydown={(e) => e.key === 'Enter' && handleStop(e)}
-@@ -232,7 +232,7 @@
+@@ -257,7 +257,7 @@
  				</Tooltip.Trigger>
  
  				<Tooltip.Content>
@@ -4700,14 +4656,14 @@ index f89753b..b5b1fa1 100644
  				</Tooltip.Content>
  			</Tooltip.Root>
  		{/if}
-@@ -255,13 +255,13 @@
+@@ -293,13 +293,13 @@
  					},
  					{
  						icon: Pencil,
 -						label: 'Edit',
 +						label: '编辑',
  						onclick: handleEdit,
- 						shortcut: ['shift', 'cmd', 'e']
+ 						shortcut: SHORTCUT_EDIT_CONVERSATION
  					},
  					{
  						icon: Download,
@@ -4716,7 +4672,7 @@ index f89753b..b5b1fa1 100644
  						onclick: (e: Event) => {
  							e.stopPropagation();
  							conversationsStore.downloadConversation(conversation.id);
-@@ -270,12 +270,12 @@
+@@ -308,12 +308,12 @@
  					},
  					{
  						icon: ListChecks,
@@ -4730,8 +4686,8 @@ index f89753b..b5b1fa1 100644
 +						label: '删除',
  						onclick: handleDelete,
  						separator: true,
- 						shortcut: ['shift', 'cmd', 'd'],
-@@ -283,7 +283,7 @@
+ 						shortcut: SHORTCUT_DELETE_CONVERSATION,
+@@ -321,7 +321,7 @@
  					}
  				]}
  				triggerIcon={MoreHorizontal}
@@ -4741,40 +4697,40 @@ index f89753b..b5b1fa1 100644
  		</div>
  	{/if}
 diff --git a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationList.svelte b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationList.svelte
-index bfbaae4..7ce9bfd 100644
+index 4dfd23b2c..f74a4af33 100644
 --- a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationList.svelte
 +++ b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationConversationList.svelte
-@@ -72,7 +72,7 @@
- 	);
+@@ -75,7 +75,7 @@
+ 			>
+ 				<Pin class="h-3.5 w-3.5" />
  
- 	const recentEmptyMessage = $derived(
--		searchQuery.length > 0 ? 'No results found' : 'No conversations yet'
-+		searchQuery.length > 0 ? '没有找到结果' : '还没有会话'
- 	);
- </script>
- 
-@@ -102,7 +102,7 @@
- 				>
- 					<Pin class="h-3.5 w-3.5" />
- 
--					<span>Pinned</span>
-+					<span>已置顶</span>
- 				</div>
+-				<span>Pinned</span>
++				<span>已置顶</span>
  			</div>
+ 		</div>
  
-@@ -140,9 +140,7 @@
- 			{#if filteredConversations.length > 0}
- 				<div
- 					class="text-muted-foreground flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium"
--				>
--					Recent conversations
--				</div>
-+				>最近的会话</div>
- 			{/if}
+@@ -113,9 +113,7 @@
+ 		{#if conversations.length > 0}
+ 			<div
+ 				class="text-muted-foreground flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium"
+-			>
+-				Recent conversations
+-			</div>
++			>最近的会话</div>
+ 		{/if}
  
- 			<div class="min-h-0 flex-1 md:overflow-y-auto">
+ 		<div class="min-h-0 flex-1 md:overflow-y-auto">
+@@ -149,7 +147,7 @@
+ 
+ 				{#if unpinnedConversations.length === 0}
+ 					<li class="px-2 py-4 text-center">
+-						<p class="mb-4 p-4 text-sm text-muted-foreground">No conversations yet</p>
++						<p class="mb-4 p-4 text-sm text-muted-foreground">还没有会话</p>
+ 					</li>
+ 				{/if}
+ 			</ul>
 diff --git a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearch.svelte b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearch.svelte
-index 0e2767c..d71786f 100644
+index 0e2767c73..d71786f2d 100644
 --- a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearch.svelte
 +++ b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearch.svelte
 @@ -11,7 +11,7 @@
@@ -4787,7 +4743,7 @@ index 0e2767c..d71786f 100644
  	}: Props = $props();
  </script>
 diff --git a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearchResults.svelte b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearchResults.svelte
-index cc8f10b..19f7f7d 100644
+index cc8f10bce..19f7f7db5 100644
 --- a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearchResults.svelte
 +++ b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSearchResults.svelte
 @@ -41,16 +41,14 @@
@@ -4810,7 +4766,7 @@ index cc8f10b..19f7f7d 100644
  
  	<div class="min-h-0 flex-1 overflow-y-auto">
 diff --git a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSelectionBar.svelte b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSelectionBar.svelte
-index e0e547d..202cfdd 100644
+index e0e547d51..202cfdd38 100644
 --- a/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSelectionBar.svelte
 +++ b/tools/ui/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationSelectionBar.svelte
 @@ -56,14 +56,14 @@
@@ -4899,7 +4855,7 @@ index e0e547d..202cfdd 100644
  	description="This action cannot be undone. The selected conversation{selectedCount === 1
  		? ''
 diff --git a/tools/ui/src/lib/components/app/navigation/index.ts b/tools/ui/src/lib/components/app/navigation/index.ts
-index ea5ad17..2028460 100644
+index aeee92051..7193a65f0 100644
 --- a/tools/ui/src/lib/components/app/navigation/index.ts
 +++ b/tools/ui/src/lib/components/app/navigation/index.ts
 @@ -26,7 +26,7 @@
@@ -4925,17 +4881,17 @@ index ea5ad17..2028460 100644
   *   ]}
   * />
   * ```
-@@ -172,7 +172,7 @@ export { default as SidebarNavigationActions } from './SidebarNavigation/Sidebar
+@@ -167,7 +167,7 @@ export { default as SidebarNavigationActions } from './SidebarNavigation/Sidebar
  /**
   * **SidebarNavigationSearchResults** - Filtered conversation list for search.
   *
 - * Pure-presentational rendering of the search-mode subtree: "Search results"
 + * Pure-presentational rendering of the search-mode subtree: "搜索结果"
   * header, the matching items rendered through {@link SidebarNavigationConversationItem},
-  * and contextual empty-state messages. Used both inline inside
-  * {@link SidebarNavigationConversationList} (when search mode is active in the
+  * and contextual empty-state messages. Used as the body of the mobile `/search`
+  * route; desktop search goes through {@link DialogSearch}.
 diff --git a/tools/ui/src/lib/components/app/server/ServerErrorSplash.svelte b/tools/ui/src/lib/components/app/server/ServerErrorSplash.svelte
-index e8154e5..0495cac 100644
+index e8154e5ce..0495cac55 100644
 --- a/tools/ui/src/lib/components/app/server/ServerErrorSplash.svelte
 +++ b/tools/ui/src/lib/components/app/server/ServerErrorSplash.svelte
 @@ -87,7 +87,7 @@
@@ -5053,7 +5009,7 @@ index e8154e5..0495cac 100644
  					</div>
  				</details>
 diff --git a/tools/ui/src/lib/components/app/server/ServerLoadingSplash.svelte b/tools/ui/src/lib/components/app/server/ServerLoadingSplash.svelte
-index f01d69a..9d8e39c 100644
+index f01d69aa2..9d8e39c04 100644
 --- a/tools/ui/src/lib/components/app/server/ServerLoadingSplash.svelte
 +++ b/tools/ui/src/lib/components/app/server/ServerLoadingSplash.svelte
 @@ -8,7 +8,7 @@
@@ -5075,7 +5031,7 @@ index f01d69a..9d8e39c 100644
  			<p class="text-sm text-muted-foreground">
  				{message}
 diff --git a/tools/ui/src/lib/components/app/server/ServerStatus.svelte b/tools/ui/src/lib/components/app/server/ServerStatus.svelte
-index e06baf2..4426c57 100644
+index e06baf268..4426c57ea 100644
 --- a/tools/ui/src/lib/components/app/server/ServerStatus.svelte
 +++ b/tools/ui/src/lib/components/app/server/ServerStatus.svelte
 @@ -30,7 +30,7 @@
@@ -5097,7 +5053,7 @@ index e06baf2..4426c57 100644
  
  		{#if serverData?.default_generation_settings?.n_ctx}
 diff --git a/tools/ui/src/lib/components/app/server/index.ts b/tools/ui/src/lib/components/app/server/index.ts
-index 39ac5b4..fecc191 100644
+index 39ac5b482..fecc1914f 100644
 --- a/tools/ui/src/lib/components/app/server/index.ts
 +++ b/tools/ui/src/lib/components/app/server/index.ts
 @@ -74,7 +74,7 @@ export { default as ServerErrorSplash } from './ServerErrorSplash.svelte';
@@ -5110,10 +5066,10 @@ index 39ac5b4..fecc191 100644
   */
  export { default as ServerLoadingSplash } from './ServerLoadingSplash.svelte';
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte
-index aebf372..32b5430 100644
+index ed223dad2..cf794890c 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte
-@@ -94,7 +94,7 @@
+@@ -109,7 +109,7 @@
  			try {
  				JSON.parse(localConfig.customJson);
  			} catch (error) {
@@ -5122,9 +5078,9 @@ index aebf372..32b5430 100644
  				console.error(error);
  
  				return;
-@@ -170,9 +170,7 @@
- 							{#if currentSection.slug === SETTINGS_SECTION_SLUGS.GENERAL}
- 								<div class="flex justify-end">
+@@ -187,9 +187,7 @@
+ 									<SettingsResetButton onReset={handleReset} />
+ 
  									<Button onclick={() => window.location.reload()} variant="outline">
 -										<RefreshCw class="h-3 w-3" />
 -										Reload app
@@ -5133,17 +5089,17 @@ index aebf372..32b5430 100644
  								</div>
  							{/if}
  						</div>
-@@ -180,7 +178,7 @@
+@@ -197,7 +195,7 @@
  				</div>
  
- 				<div class="mt-8 border-t border-border/30 pt-6">
+ 				<div class="mt-8 border-t border-border/30 pt-6 pb-6">
 -					<p class="text-xs text-muted-foreground">Settings are saved in browser's localStorage</p>
 +					<p class="text-xs text-muted-foreground">设置保存在浏览器的 localStorage 里</p>
  				</div>
  			</div>
  
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatFields.svelte b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatFields.svelte
-index 5dfba6b..00d2d44 100644
+index 5dfba6bb3..00d2d44a0 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatFields.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatFields.svelte
 @@ -108,13 +108,13 @@
@@ -5190,7 +5146,7 @@ index 5dfba6b..00d2d44 100644
  							>
  								<RotateCcw class="h-3 w-3" />
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportSection.svelte b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportSection.svelte
-index 798cb70..0d0f04b 100644
+index 798cb704b..0d0f04b32 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportSection.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportSection.svelte
 @@ -51,7 +51,7 @@
@@ -5203,7 +5159,7 @@ index 798cb70..0d0f04b 100644
  
  				{#if summary.items.length > 10}
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportTab.svelte b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportTab.svelte
-index 33f796a..588bdae 100644
+index 33f796aeb..588bdae2c 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportTab.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatImportExportTab.svelte
 @@ -59,10 +59,10 @@
@@ -5447,7 +5403,7 @@ index 33f796a..588bdae 100644
  	variant="destructive"
  />
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatParameterSourceIndicator.svelte b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatParameterSourceIndicator.svelte
-index 2efebfb..4692502 100644
+index 2efebfb26..469250274 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatParameterSourceIndicator.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatParameterSourceIndicator.svelte
 @@ -13,7 +13,4 @@
@@ -5460,7 +5416,7 @@ index 2efebfb..4692502 100644
 -</Badge>
 +	<Wrench class="mr-1 h-3 w-3" />自定义</Badge>
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatToolsTab.svelte b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatToolsTab.svelte
-index 4c07553..35e0a5c 100644
+index 4c07553bc..35e0a5c6e 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatToolsTab.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsChat/SettingsChatToolsTab.svelte
 @@ -22,12 +22,10 @@
@@ -5494,49 +5450,19 @@ index 4c07553..35e0a5c 100644
  
  						{#each group.tools as entry (entry.key)}
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsFooter.svelte b/tools/ui/src/lib/components/app/settings/SettingsFooter.svelte
-index 04efde9..e4cc155 100644
+index f1a9b4ceb..f7830fda8 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsFooter.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsFooter.svelte
-@@ -32,31 +32,26 @@
- <div class="sticky bottom-0 mx-auto mt-4 flex w-full justify-between pb-4 md:pb-0">
- 	<div class="flex gap-2">
- 		<Button onclick={handleResetClick} variant="outline">
--			<RotateCcw class="h-3 w-3" />
--
--			Reset to default
--		</Button>
-+			<RotateCcw class="h-3 w-3" />恢复默认</Button>
+@@ -15,6 +15,6 @@
+ 
+ {#if hasChanges}
+ 	<div class="sticky bottom-0 mx-auto mt-4 flex w-full justify-end pb-4 md:pb-0">
+-		<Button onclick={handleSave}>Save settings</Button>
++		<Button onclick={handleSave}>保存设置</Button>
  	</div>
- 
--	<Button onclick={handleSave}>Save settings</Button>
-+	<Button onclick={handleSave}>保存设置</Button>
- </div>
- 
- <AlertDialog.Root bind:open={showResetDialog}>
- 	<AlertDialog.Content>
- 		<AlertDialog.Header>
--			<AlertDialog.Title>Reset Settings to Default</AlertDialog.Title>
-+			<AlertDialog.Title>把设置恢复为默认</AlertDialog.Title>
- 
- 			<AlertDialog.Description>
--				Are you sure you want to reset all settings to their default values? This will reset all
--				parameters to the values provided by the server's /props endpoint and remove all your custom
--				configurations.
-+				确定要把所有设置恢复为默认值吗？这会把所有参数重置为服务器 /props 返回的值，并清掉你自己的全部配置。
- 			</AlertDialog.Description>
- 		</AlertDialog.Header>
- 
- 		<AlertDialog.Footer>
--			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-+			<AlertDialog.Cancel>取消</AlertDialog.Cancel>
- 
--			<AlertDialog.Action onclick={handleConfirmReset}>Reset to Default</AlertDialog.Action>
-+			<AlertDialog.Action onclick={handleConfirmReset}>恢复默认</AlertDialog.Action>
- 		</AlertDialog.Footer>
- 	</AlertDialog.Content>
- </AlertDialog.Root>
+ {/if}
 diff --git a/tools/ui/src/lib/components/app/settings/SettingsMcpServers.svelte b/tools/ui/src/lib/components/app/settings/SettingsMcpServers.svelte
-index c0cf000..9a28255 100644
+index c0cf0000d..9a2825573 100644
 --- a/tools/ui/src/lib/components/app/settings/SettingsMcpServers.svelte
 +++ b/tools/ui/src/lib/components/app/settings/SettingsMcpServers.svelte
 @@ -62,17 +62,14 @@
@@ -5581,8 +5507,46 @@ index c0cf000..9a28255 100644
  					</Empty.Content>
  				</Empty.Root>
  			{/if}
+diff --git a/tools/ui/src/lib/components/app/settings/SettingsResetButton.svelte b/tools/ui/src/lib/components/app/settings/SettingsResetButton.svelte
+index 5b082648f..0796224a0 100644
+--- a/tools/ui/src/lib/components/app/settings/SettingsResetButton.svelte
++++ b/tools/ui/src/lib/components/app/settings/SettingsResetButton.svelte
+@@ -26,28 +26,23 @@
+ 
+ {#if settingsStore.hasCustomSettings}
+ 	<Button onclick={handleResetClick} variant="outline">
+-		<RotateCcw class="h-3 w-3" />
+-
+-		Reset to default
+-	</Button>
++		<RotateCcw class="h-3 w-3" />恢复默认</Button>
+ {/if}
+ 
+ <AlertDialog.Root bind:open={showResetDialog}>
+ 	<AlertDialog.Content>
+ 		<AlertDialog.Header>
+-			<AlertDialog.Title>Reset Settings to Default</AlertDialog.Title>
++			<AlertDialog.Title>把设置恢复为默认</AlertDialog.Title>
+ 
+ 			<AlertDialog.Description>
+-				Are you sure you want to reset all settings to their default values? This will reset all
+-				parameters to the values provided by the server's /props endpoint and remove all your custom
+-				configurations.
++				确定要把所有设置恢复为默认值吗？这会把所有参数重置为服务器 /props 返回的值，并清掉你自己的全部配置。
+ 			</AlertDialog.Description>
+ 		</AlertDialog.Header>
+ 
+ 		<AlertDialog.Footer>
+-			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
++			<AlertDialog.Cancel>取消</AlertDialog.Cancel>
+ 
+-			<AlertDialog.Action onclick={handleConfirmReset}>Reset to Default</AlertDialog.Action>
++			<AlertDialog.Action onclick={handleConfirmReset}>恢复默认</AlertDialog.Action>
+ 		</AlertDialog.Footer>
+ 	</AlertDialog.Content>
+ </AlertDialog.Root>
 diff --git a/tools/ui/src/lib/components/pwa/PwaRefreshAlert.svelte b/tools/ui/src/lib/components/pwa/PwaRefreshAlert.svelte
-index 56a7140..15dd8ca 100644
+index 56a71406f..15dd8ca3e 100644
 --- a/tools/ui/src/lib/components/pwa/PwaRefreshAlert.svelte
 +++ b/tools/ui/src/lib/components/pwa/PwaRefreshAlert.svelte
 @@ -9,11 +9,11 @@
@@ -5611,7 +5575,7 @@ index 56a7140..15dd8ca 100644
  	</Card.Root>
  {/if}
 diff --git a/tools/ui/src/lib/components/ui/dialog/dialog-content.svelte b/tools/ui/src/lib/components/ui/dialog/dialog-content.svelte
-index 3f633df..3baa8b5 100644
+index 3f633df5b..3baa8b54e 100644
 --- a/tools/ui/src/lib/components/ui/dialog/dialog-content.svelte
 +++ b/tools/ui/src/lib/components/ui/dialog/dialog-content.svelte
 @@ -42,7 +42,7 @@
@@ -5624,7 +5588,7 @@ index 3f633df..3baa8b5 100644
  		{/if}
  	</DialogPrimitive.Content>
 diff --git a/tools/ui/src/lib/components/ui/dialog/dialog-header.svelte b/tools/ui/src/lib/components/ui/dialog/dialog-header.svelte
-index 40c3f2f..27621a7 100644
+index 40c3f2feb..27621a778 100644
 --- a/tools/ui/src/lib/components/ui/dialog/dialog-header.svelte
 +++ b/tools/ui/src/lib/components/ui/dialog/dialog-header.svelte
 @@ -38,7 +38,7 @@
@@ -5637,7 +5601,7 @@ index 40c3f2f..27621a7 100644
  	{/if}
  </div>
 diff --git a/tools/ui/src/lib/constants/attachment-menu.constants.ts b/tools/ui/src/lib/constants/attachment-menu.constants.ts
-index dc9db74..c323452 100644
+index dc9db7478..c3234529e 100644
 --- a/tools/ui/src/lib/constants/attachment-menu.constants.ts
 +++ b/tools/ui/src/lib/constants/attachment-menu.constants.ts
 @@ -10,57 +10,57 @@ export const ATTACHMENT_FILE_ITEMS: AttachmentMenuItem[] = [
@@ -5714,7 +5678,7 @@ index dc9db74..c323452 100644
  
  /** Modality labels behind the file-upload row's enabled-when flags, both surfaces. */
 diff --git a/tools/ui/src/lib/constants/browser-info.ts b/tools/ui/src/lib/constants/browser-info.ts
-index e99c324..35df825 100644
+index e99c324aa..35df82532 100644
 --- a/tools/ui/src/lib/constants/browser-info.ts
 +++ b/tools/ui/src/lib/constants/browser-info.ts
 @@ -25,7 +25,7 @@ export function buildBrowserInfoToolDefinition(): OpenAIToolDefinition {
@@ -5727,7 +5691,7 @@ index e99c324..35df825 100644
  			parameters: {
  				properties: {},
 diff --git a/tools/ui/src/lib/constants/chat-tabs.constants.ts b/tools/ui/src/lib/constants/chat-tabs.constants.ts
-index 1c0bb05..b98ffef 100644
+index cc3f97b83..e646f9201 100644
 --- a/tools/ui/src/lib/constants/chat-tabs.constants.ts
 +++ b/tools/ui/src/lib/constants/chat-tabs.constants.ts
 @@ -2,10 +2,10 @@
@@ -5744,7 +5708,7 @@ index 1c0bb05..b98ffef 100644
  /**
   * Tab bar max width so it stays clear of the sidebar strip. The expanded strip
 diff --git a/tools/ui/src/lib/constants/error.constants.ts b/tools/ui/src/lib/constants/error.constants.ts
-index 17527fc..f24f1c8 100644
+index 17527fc1e..f24f1c8e5 100644
 --- a/tools/ui/src/lib/constants/error.constants.ts
 +++ b/tools/ui/src/lib/constants/error.constants.ts
 @@ -1,17 +1,17 @@
@@ -5776,7 +5740,7 @@ index 17527fc..f24f1c8 100644
  };
  
 diff --git a/tools/ui/src/lib/constants/get-datetime.ts b/tools/ui/src/lib/constants/get-datetime.ts
-index 19418dc..3ae495b 100644
+index 19418dcef..3ae495b2a 100644
 --- a/tools/ui/src/lib/constants/get-datetime.ts
 +++ b/tools/ui/src/lib/constants/get-datetime.ts
 @@ -7,7 +7,7 @@ export function buildGetDatetimeToolDefinition(): OpenAIToolDefinition {
@@ -5789,7 +5753,7 @@ index 19418dc..3ae495b 100644
  			parameters: {
  				properties: {},
 diff --git a/tools/ui/src/lib/constants/headers.constants.ts b/tools/ui/src/lib/constants/headers.constants.ts
-index d477fc8..0598572 100644
+index d477fc878..059857289 100644
 --- a/tools/ui/src/lib/constants/headers.constants.ts
 +++ b/tools/ui/src/lib/constants/headers.constants.ts
 @@ -6,7 +6,7 @@ export const HEADERS = {
@@ -5802,7 +5766,7 @@ index d477fc8..0598572 100644
  	CONTENT_TYPE: 'Content-Type',
  	/** Partial-redaction rules for MCP headers: header name -> visible trailing chars */
 diff --git a/tools/ui/src/lib/constants/huggingface.constants.ts b/tools/ui/src/lib/constants/huggingface.constants.ts
-index 47b6a89..ce822e0 100644
+index 47b6a89be..ce822e0b7 100644
 --- a/tools/ui/src/lib/constants/huggingface.constants.ts
 +++ b/tools/ui/src/lib/constants/huggingface.constants.ts
 @@ -206,8 +206,8 @@ export const DAYS_PER_WEEK = 7;
@@ -5817,10 +5781,10 @@ index 47b6a89..ce822e0 100644
  export const WEEKS_AGO_LABEL = 'weeks ago';
  export const MONTHS_AGO_LABEL = 'months ago';
 diff --git a/tools/ui/src/lib/constants/icons.constants.ts b/tools/ui/src/lib/constants/icons.constants.ts
-index 8ac041c..230f137 100644
+index a8bd3e331..04cfebf10 100644
 --- a/tools/ui/src/lib/constants/icons.constants.ts
 +++ b/tools/ui/src/lib/constants/icons.constants.ts
-@@ -93,7 +93,7 @@ export const CAPABILITY_ICONS: Record<ModelCapability, Component> = {
+@@ -94,7 +94,7 @@ export const CAPABILITY_ICONS: Record<ModelCapability, Component> = {
  
  export const CAPABILITY_LABELS: Record<ModelCapability, string> = {
  	[ModelCapability.REASONING]: 'Reasoning',
@@ -5830,7 +5794,7 @@ index 8ac041c..230f137 100644
  
  /** Maps a ModelCapability to the boolean flag it drives on the ModelCapabilities type */
 diff --git a/tools/ui/src/lib/constants/mcp-resource.constants.ts b/tools/ui/src/lib/constants/mcp-resource.constants.ts
-index c2639da..c88216f 100644
+index c2639daa1..c88216fa5 100644
 --- a/tools/ui/src/lib/constants/mcp-resource.constants.ts
 +++ b/tools/ui/src/lib/constants/mcp-resource.constants.ts
 @@ -43,7 +43,7 @@ export const RESOURCE_TEXT_CONTENT_SEPARATOR = '\n\n';
@@ -5843,7 +5807,7 @@ index c2639da..c88216f 100644
  /**
   * Mapping from image MIME types to file extensions.
 diff --git a/tools/ui/src/lib/constants/model-loading.constants.ts b/tools/ui/src/lib/constants/model-loading.constants.ts
-index 13f69a7..cacc600 100644
+index 13f69a742..cacc60042 100644
 --- a/tools/ui/src/lib/constants/model-loading.constants.ts
 +++ b/tools/ui/src/lib/constants/model-loading.constants.ts
 @@ -2,9 +2,9 @@
@@ -5860,7 +5824,7 @@ index 13f69a7..cacc600 100644
  
  /**
 diff --git a/tools/ui/src/lib/constants/models-discover-download.constants.ts b/tools/ui/src/lib/constants/models-discover-download.constants.ts
-index 721d46d..41009fd 100644
+index 721d46db3..41009fd54 100644
 --- a/tools/ui/src/lib/constants/models-discover-download.constants.ts
 +++ b/tools/ui/src/lib/constants/models-discover-download.constants.ts
 @@ -18,7 +18,7 @@ export const SPEC_TYPE: Record<ModelDraftSidecar, string> = {
@@ -5873,7 +5837,7 @@ index 721d46d..41009fd 100644
  /** Suffix appended after a bit-depth number to label a row, e.g. `4-bit`. */
  export const BIT_DEPTH_LABEL_SUFFIX = '-bit';
 diff --git a/tools/ui/src/lib/constants/models-manager.constants.ts b/tools/ui/src/lib/constants/models-manager.constants.ts
-index bbcf912..f9f5e5c 100644
+index bbcf912dd..f9f5e5c2d 100644
 --- a/tools/ui/src/lib/constants/models-manager.constants.ts
 +++ b/tools/ui/src/lib/constants/models-manager.constants.ts
 @@ -5,9 +5,9 @@ import { ModelsTableGroupKind } from '$lib/enums';
@@ -5890,7 +5854,7 @@ index bbcf912..f9f5e5c 100644
  
  /**
 diff --git a/tools/ui/src/lib/constants/path-display.constants.ts b/tools/ui/src/lib/constants/path-display.constants.ts
-index fd10017..d4117a4 100644
+index fd1001761..d4117a4fd 100644
 --- a/tools/ui/src/lib/constants/path-display.constants.ts
 +++ b/tools/ui/src/lib/constants/path-display.constants.ts
 @@ -9,8 +9,8 @@
@@ -5905,7 +5869,7 @@ index fd10017..d4117a4 100644
  /** Trailing separator that marks a path as a directory. */
  export const DIRECTORY_PATH_SUFFIX = '/';
 diff --git a/tools/ui/src/lib/constants/pwa.constants.ts b/tools/ui/src/lib/constants/pwa.constants.ts
-index e807f4a..6d31121 100644
+index e807f4a97..6d31121fa 100644
 --- a/tools/ui/src/lib/constants/pwa.constants.ts
 +++ b/tools/ui/src/lib/constants/pwa.constants.ts
 @@ -53,7 +53,7 @@ export const APPLE_ASSETS = {
@@ -5918,7 +5882,7 @@ index e807f4a..6d31121 100644
  	icons: [
  		{ sizes: '64x64', src: 'pwa-64x64.png', type: 'image/png' },
 diff --git a/tools/ui/src/lib/constants/read-media.ts b/tools/ui/src/lib/constants/read-media.ts
-index f9ac228..cae22f6 100644
+index f9ac2282c..cae22f61a 100644
 --- a/tools/ui/src/lib/constants/read-media.ts
 +++ b/tools/ui/src/lib/constants/read-media.ts
 @@ -10,9 +10,9 @@ import type { OpenAIToolDefinition } from '$lib/types';
@@ -5944,21 +5908,46 @@ index f9ac228..cae22f6 100644
  					}
  				},
 diff --git a/tools/ui/src/lib/constants/reasoning-effort.constants.ts b/tools/ui/src/lib/constants/reasoning-effort.constants.ts
-index e8ec5f0..728cc8d 100644
+index 8d3c23f63..1e1dd91bb 100644
 --- a/tools/ui/src/lib/constants/reasoning-effort.constants.ts
 +++ b/tools/ui/src/lib/constants/reasoning-effort.constants.ts
-@@ -15,12 +15,12 @@ export const REASONING_EFFORT_LABELS: Record<string, string> = {
+@@ -6,29 +6,29 @@ import type { ReasoningEffortLevel } from '$lib/types';
+  * Keys match the ReasoningEffort enum values for type-safe lookups.
+  */
+ export const REASONING_EFFORT_LABELS: Record<string, string> = {
+-	[ReasoningEffort.DEFAULT]: 'Default',
+-	[ReasoningEffort.HIGH]: 'High',
+-	[ReasoningEffort.LOW]: 'Low',
+-	[ReasoningEffort.MAX]: 'Max',
+-	[ReasoningEffort.MEDIUM]: 'Medium',
+-	[ReasoningEffort.MINIMAL]: 'Minimal',
+-	[ReasoningEffort.OFF]: 'Off',
+-	[ReasoningEffort.XHIGH]: 'Extra High'
++	[ReasoningEffort.DEFAULT]: '默认',
++	[ReasoningEffort.HIGH]: '高',
++	[ReasoningEffort.LOW]: '低',
++	[ReasoningEffort.MAX]: '最大',
++	[ReasoningEffort.MEDIUM]: '中',
++	[ReasoningEffort.MINIMAL]: '最小',
++	[ReasoningEffort.OFF]: '关',
++	[ReasoningEffort.XHIGH]: '超高'
  };
  
- export const REASONING_EFFORT_LEVELS: ReasoningEffortLevel[] = [
+ /** Levels of every menu, ahead of the template levels or the budget levels. */
+ export const REASONING_EFFORT_BASE_LEVELS: ReasoningEffortLevel[] = [
 -	{ label: 'Default', value: ReasoningEffort.DEFAULT },
--	{ label: 'Off', value: ReasoningEffort.OFF },
+-	{ label: 'Off', value: ReasoningEffort.OFF }
++	{ label: '默认', value: ReasoningEffort.DEFAULT },
++	{ label: '关', value: ReasoningEffort.OFF }
+ ];
+ 
+ /** Menu of a chat template that honors no effort level: each level is a token budget. */
+ export const REASONING_EFFORT_BUDGET_LEVELS: ReasoningEffortLevel[] = [
+ 	...REASONING_EFFORT_BASE_LEVELS,
 -	{ label: 'Low', value: ReasoningEffort.LOW },
 -	{ label: 'Medium', value: ReasoningEffort.MEDIUM },
 -	{ label: 'High', value: ReasoningEffort.HIGH },
 -	{ hasInfo: true, label: 'Max', value: ReasoningEffort.MAX }
-+	{ label: '默认', value: ReasoningEffort.DEFAULT },
-+	{ label: '关', value: ReasoningEffort.OFF },
 +	{ label: '低', value: ReasoningEffort.LOW },
 +	{ label: '中', value: ReasoningEffort.MEDIUM },
 +	{ label: '高', value: ReasoningEffort.HIGH },
@@ -5967,7 +5956,7 @@ index e8ec5f0..728cc8d 100644
  
  /**
 diff --git a/tools/ui/src/lib/constants/recommended-mcp-servers.constants.ts b/tools/ui/src/lib/constants/recommended-mcp-servers.constants.ts
-index 6a550ee..401c75a 100644
+index 6a550ee96..401c75a60 100644
 --- a/tools/ui/src/lib/constants/recommended-mcp-servers.constants.ts
 +++ b/tools/ui/src/lib/constants/recommended-mcp-servers.constants.ts
 @@ -1,26 +1,26 @@
@@ -6011,10 +6000,10 @@ index 6a550ee..401c75a 100644
  		id: 'context7',
  		name: 'Context7',
 diff --git a/tools/ui/src/lib/constants/settings.constants.ts b/tools/ui/src/lib/constants/settings.constants.ts
-index 4c0d759..ee2c7e5 100644
+index f275f9adf..9a75b1fc3 100644
 --- a/tools/ui/src/lib/constants/settings.constants.ts
 +++ b/tools/ui/src/lib/constants/settings.constants.ts
-@@ -28,13 +28,13 @@ import type {
+@@ -29,13 +29,13 @@ import type {
  
  /** Settings sections — slug is the routing identity, title is the display label. */
  export const SETTINGS_SECTIONS = {
@@ -6035,7 +6024,7 @@ index 4c0d759..ee2c7e5 100644
  } as const;
  
  export const SETTINGS_SECTION_SLUGS = {
-@@ -64,13 +64,13 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -65,13 +65,13 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  		settings: [
  			{
  				defaultValue: ColorMode.SYSTEM,
@@ -6054,7 +6043,7 @@ index 4c0d759..ee2c7e5 100644
  				],
  				type: SettingsFieldType.SELECT
  			},
-@@ -79,82 +79,82 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -80,82 +80,82 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  				help: `Set the API Key if you are using <code> ${CLI_FLAGS.API_KEY} </code> option for the server.`,
  				isPrivate: true,
  				key: SETTINGS_KEYS.API_KEY,
@@ -6158,7 +6147,7 @@ index 4c0d759..ee2c7e5 100644
  						value: 'llm'
  					}
  				],
-@@ -163,38 +163,38 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -164,16 +164,16 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			{
  				defaultValue: TITLE_GENERATION.DEFAULT_PROMPT,
  				dependsOn: SETTINGS_KEYS.TITLE_GENERATION_USE_LLM,
@@ -6178,6 +6167,8 @@ index 4c0d759..ee2c7e5 100644
 +				label: '用模型生成标题',
  				standaloneField: false,
  				type: SettingsFieldType.CHECKBOX
+ 			},
+@@ -194,23 +194,23 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: false,
@@ -6207,7 +6198,7 @@ index 4c0d759..ee2c7e5 100644
  				type: SettingsFieldType.INPUT
  			}
  		],
-@@ -207,136 +207,136 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -223,136 +223,136 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  		settings: [
  			{
  				defaultValue: true,
@@ -6284,8 +6275,8 @@ index 4c0d759..ee2c7e5 100644
  			},
  			{
  				defaultValue: false,
--				help: 'Disable automatic scrolling while messages stream so you can control the viewport position manually.',
-+				help: '消息流式输出时关闭自动滚动，方便你自己控制视口位置。',
+-				help: 'Stop the view from following new content while messages stream, so you control the viewport position yourself.',
++				help: '消息流式输出时不跟随新内容，方便你自己控制视口位置。',
  				key: SETTINGS_KEYS.DISABLE_AUTO_SCROLL,
 -				label: 'Disable automatic scroll',
 +				label: '关闭自动滚动',
@@ -6382,7 +6373,7 @@ index 4c0d759..ee2c7e5 100644
  				type: SettingsFieldType.CHECKBOX
  			}
  		],
-@@ -349,9 +349,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -365,9 +365,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  		settings: [
  			{
  				defaultValue: '[]',
@@ -6394,7 +6385,7 @@ index 4c0d759..ee2c7e5 100644
  				standaloneField: false,
  				type: SettingsFieldType.INPUT
  			}
-@@ -365,26 +365,26 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -381,26 +381,26 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  		settings: [
  			{
  				defaultValue: DEFAULT_AGENTIC_CONFIG.maxTurns,
@@ -6427,7 +6418,7 @@ index 4c0d759..ee2c7e5 100644
  				max: FILE_GLOB_SEARCH_PICKERS.MAX_SEARCH_DEPTH,
  				min: 1,
  				placeholder: `${FILE_GLOB_SEARCH_PICKERS.DEFAULT_SEARCH_DEPTH}`,
-@@ -407,9 +407,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -423,9 +423,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  		settings: [
  			{
  				defaultValue: undefined,
@@ -6439,7 +6430,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.TEMPERATURE
-@@ -418,9 +418,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -434,9 +434,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6451,7 +6442,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.DYNATEMP_RANGE
-@@ -429,9 +429,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -445,9 +445,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6463,7 +6454,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.DYNATEMP_EXPONENT
-@@ -440,7 +440,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -456,7 +456,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6472,7 +6463,7 @@ index 4c0d759..ee2c7e5 100644
  				key: SETTINGS_KEYS.TOP_K,
  				label: 'Top K',
  				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.TOP_K },
-@@ -448,7 +448,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -464,7 +464,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6481,7 +6472,7 @@ index 4c0d759..ee2c7e5 100644
  				key: SETTINGS_KEYS.TOP_P,
  				label: 'Top P',
  				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.TOP_P },
-@@ -456,7 +456,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -472,7 +472,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6490,7 +6481,7 @@ index 4c0d759..ee2c7e5 100644
  				key: SETTINGS_KEYS.MIN_P,
  				label: 'Min P',
  				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.MIN_P },
-@@ -464,9 +464,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -480,9 +480,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6502,7 +6493,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.XTC_PROBABILITY
-@@ -475,9 +475,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -491,9 +491,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6514,7 +6505,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.XTC_THRESHOLD
-@@ -486,7 +486,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -502,7 +502,7 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6523,7 +6514,7 @@ index 4c0d759..ee2c7e5 100644
  				key: SETTINGS_KEYS.TYP_P,
  				label: 'Typical P',
  				sync: { paramType: SyncableParameterType.NUMBER, serverKey: SETTINGS_KEYS.TYP_P },
-@@ -494,9 +494,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -510,9 +510,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6535,7 +6526,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.MAX_TOKENS
-@@ -505,24 +505,24 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -521,24 +521,24 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: '',
@@ -6566,7 +6557,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.REPEAT_LAST_N
-@@ -531,9 +531,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -547,9 +547,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6578,7 +6569,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.REPEAT_PENALTY
-@@ -542,9 +542,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -558,9 +558,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6590,7 +6581,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.PRESENCE_PENALTY
-@@ -553,9 +553,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -569,9 +569,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6602,7 +6593,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.FREQUENCY_PENALTY
-@@ -564,9 +564,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -580,9 +580,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6614,7 +6605,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.DRY_MULTIPLIER
-@@ -575,17 +575,17 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -591,17 +591,17 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6636,7 +6627,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.DRY_ALLOWED_LENGTH
-@@ -594,9 +594,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -610,9 +610,9 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  			},
  			{
  				defaultValue: undefined,
@@ -6648,7 +6639,7 @@ index 4c0d759..ee2c7e5 100644
  				sync: {
  					paramType: SyncableParameterType.NUMBER,
  					serverKey: SETTINGS_KEYS.DRY_PENALTY_LAST_N
-@@ -613,59 +613,59 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
+@@ -629,59 +629,59 @@ export const SETTINGS_REGISTRY: SettingsSectionEntry[] = [
  		settings: [
  			{
  				defaultValue: false,
@@ -6725,7 +6716,7 @@ index 4c0d759..ee2c7e5 100644
  			}
  		],
 diff --git a/tools/ui/src/lib/constants/title-generation.constants.ts b/tools/ui/src/lib/constants/title-generation.constants.ts
-index 0496daa..0ff52cf 100644
+index 0496daafe..0ff52cfe5 100644
 --- a/tools/ui/src/lib/constants/title-generation.constants.ts
 +++ b/tools/ui/src/lib/constants/title-generation.constants.ts
 @@ -2,7 +2,7 @@
@@ -6738,7 +6729,7 @@ index 0496daa..0ff52cf 100644
  	PREFIX_PATTERN: /^(Title:|Subject:|Topic:)\s*/i,
  	QUOTE_PATTERN: /^["]|["]$/g
 diff --git a/tools/ui/src/lib/constants/tool-ui.constants.ts b/tools/ui/src/lib/constants/tool-ui.constants.ts
-index b5c09a6..d3e5324 100644
+index b5c09a653..d3e532411 100644
 --- a/tools/ui/src/lib/constants/tool-ui.constants.ts
 +++ b/tools/ui/src/lib/constants/tool-ui.constants.ts
 @@ -25,36 +25,36 @@ import type { ToolUiEntry } from '$lib/types';
@@ -6789,11 +6780,11 @@ index b5c09a6..d3e5324 100644
  	}
  } as const;
 diff --git a/tools/ui/src/lib/constants/ui.constants.ts b/tools/ui/src/lib/constants/ui.constants.ts
-index 9467939..2bcd7e0 100644
+index b49c9215f..4b095fff7 100644
 --- a/tools/ui/src/lib/constants/ui.constants.ts
 +++ b/tools/ui/src/lib/constants/ui.constants.ts
-@@ -11,7 +11,7 @@ export const COPY_FEEDBACK_RESET_MS = 1500;
- export const MODELS_DIALOG_VIEW_FADE_MS = 150;
+@@ -18,7 +18,7 @@ export const COPY_FEEDBACK_RESET_MS = 1500;
+ export const COLLAPSIBLE_TRANSITION_MS = 200;
  
  export const FORK_TREE_DEPTH_PADDING = 8;
 -export const SYSTEM_MESSAGE_PLACEHOLDER = 'System message';
@@ -6801,7 +6792,7 @@ index 9467939..2bcd7e0 100644
  
  /** Data attributes for app-level DOM contracts. */
  export const UI_DATA_ATTRS = {
-@@ -31,9 +31,9 @@ export const TOOL_GROUP_LABELS = {
+@@ -38,9 +38,9 @@ export const TOOL_GROUP_LABELS = {
  } as const;
  
  export const TOOL_SERVER_LABELS = {
@@ -6814,32 +6805,34 @@ index 9467939..2bcd7e0 100644
  } as const;
  
  export const TOOLTIP_DELAY_DURATION = 500;
-@@ -78,13 +78,13 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
+@@ -97,7 +97,7 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
  		action: SidebarAction.NEW_CHAT,
  		icon: SquarePen,
- 		keys: ['shift', 'cmd', 'o'],
+ 		keys: SHORTCUT_NEW_CHAT,
 -		tooltip: 'New chat'
 +		tooltip: '新聊天'
  	},
- 	{ icon: Search, keys: ['cmd', 'k'], tooltip: 'Search' },
+ 	{ action: SidebarAction.SEARCH, icon: Search, keys: SHORTCUT_SEARCH, tooltip: 'Search' },
  	{
- 		action: SidebarAction.MANAGE_MODELS,
+@@ -105,7 +105,7 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
+ 		activeRouteId: MODELS_ROUTE_ID,
  		icon: MODEL_ICON,
+ 		keys: SHORTCUT_MODELS,
 -		tooltip: 'Models'
 +		tooltip: '模型'
  	},
  	{
  		action: SidebarAction.MCP,
-@@ -94,6 +94,6 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
- 	{
+@@ -116,6 +116,6 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
  		action: SidebarAction.SETTINGS,
  		icon: Settings,
+ 		keys: SHORTCUT_SETTINGS,
 -		tooltip: 'Settings'
 +		tooltip: '设置'
  	}
  ];
 diff --git a/tools/ui/src/lib/constants/working-directory.constants.ts b/tools/ui/src/lib/constants/working-directory.constants.ts
-index cb63e92..65f2b7a 100644
+index cb63e92eb..65f2b7af7 100644
 --- a/tools/ui/src/lib/constants/working-directory.constants.ts
 +++ b/tools/ui/src/lib/constants/working-directory.constants.ts
 @@ -7,7 +7,7 @@
@@ -6852,7 +6845,7 @@ index cb63e92..65f2b7a 100644
  export const GLOB = {
  	/** `C:`, the drive part of a Windows absolute path. */
 diff --git a/tools/ui/src/lib/enums/attachment.enums.ts b/tools/ui/src/lib/enums/attachment.enums.ts
-index 5f096b9..b305085 100644
+index 5f096b974..b305085e2 100644
 --- a/tools/ui/src/lib/enums/attachment.enums.ts
 +++ b/tools/ui/src/lib/enums/attachment.enums.ts
 @@ -48,7 +48,7 @@ export enum AttachmentAction {
@@ -6867,7 +6860,7 @@ index 5f096b9..b305085 100644
 +	PDF_FILE = 'PDF 文件'
  }
 diff --git a/tools/ui/src/lib/hooks/use-attachment-menu.svelte.ts b/tools/ui/src/lib/hooks/use-attachment-menu.svelte.ts
-index d3f3ec1..f0c7a12 100644
+index d3f3ec1d2..f0c7a12f0 100644
 --- a/tools/ui/src/lib/hooks/use-attachment-menu.svelte.ts
 +++ b/tools/ui/src/lib/hooks/use-attachment-menu.svelte.ts
 @@ -56,8 +56,8 @@ export function useAttachmentMenu(
@@ -6882,19 +6875,15 @@ index d3f3ec1..f0c7a12 100644
  
  	return {
 diff --git a/tools/ui/src/lib/hooks/use-models-selector.svelte.ts b/tools/ui/src/lib/hooks/use-models-selector.svelte.ts
-index 35a85dc..6bc8300 100644
+index 844a7d4fb..6b516d809 100644
 --- a/tools/ui/src/lib/hooks/use-models-selector.svelte.ts
 +++ b/tools/ui/src/lib/hooks/use-models-selector.svelte.ts
-@@ -112,7 +112,7 @@ export function useModelsSelector(opts: UseModelsSelectorOptions): UseModelsSele
+@@ -112,11 +112,11 @@ export function useModelsSelector(opts: UseModelsSelectorOptions): UseModelsSele
  	const isEmpty = $derived(
  		filteredOptions.length === 0 && favoriteItems.length === 0 && loadedItems.length === 0
  	);
 -	const emptyMessage = $derived(searchTerm ? 'No models found.' : 'No models yet.');
 +	const emptyMessage = $derived(searchTerm ? '没有找到模型。' : '还没有模型。');
- 
- 	// the manager takes the focus, so the selector closes instead of sitting behind it
- 	$effect(() => {
-@@ -123,7 +123,7 @@ export function useModelsSelector(opts: UseModelsSelectorOptions): UseModelsSele
  
  	onMount(() => {
  		modelsStore.fetch().catch((error) => {
@@ -6903,7 +6892,7 @@ index 35a85dc..6bc8300 100644
  		});
  	});
  
-@@ -180,7 +180,7 @@ export function useModelsSelector(opts: UseModelsSelectorOptions): UseModelsSele
+@@ -173,7 +173,7 @@ export function useModelsSelector(opts: UseModelsSelectorOptions): UseModelsSele
  
  			modelsStore.status
  				.load(option.model)
@@ -6913,7 +6902,7 @@ index 35a85dc..6bc8300 100644
  		}
  	}
 diff --git a/tools/ui/src/lib/hooks/use-processing-state.svelte.ts b/tools/ui/src/lib/hooks/use-processing-state.svelte.ts
-index 8a6f332..f7d7010 100644
+index 8a6f332f3..f7d70100c 100644
 --- a/tools/ui/src/lib/hooks/use-processing-state.svelte.ts
 +++ b/tools/ui/src/lib/hooks/use-processing-state.svelte.ts
 @@ -107,7 +107,7 @@ export function useProcessingState(): UseProcessingStateReturn {
@@ -6944,20 +6933,20 @@ index 8a6f332..f7d7010 100644
  
  		return details;
 diff --git a/tools/ui/src/lib/hooks/use-reasoning-menu.svelte.ts b/tools/ui/src/lib/hooks/use-reasoning-menu.svelte.ts
-index ad3a63d..22dcca3 100644
+index 8e470ad9e..b91056d43 100644
 --- a/tools/ui/src/lib/hooks/use-reasoning-menu.svelte.ts
 +++ b/tools/ui/src/lib/hooks/use-reasoning-menu.svelte.ts
-@@ -91,7 +91,7 @@ export function useReasoningMenu(): UseReasoningMenuReturn {
+@@ -111,7 +111,7 @@ export function useReasoningMenu(): UseReasoningMenuReturn {
  			return thinkingEnabled;
  		},
  		tokenLabel(level: ReasoningEffortLevel): string | null {
 -			if (level.value === ReasoningEffort.DEFAULT) return 'Model default';
 +			if (level.value === ReasoningEffort.DEFAULT) return '模型默认值';
  
- 			const tokens = REASONING_EFFORT_TOKENS[level.value];
+ 			if (hasTemplateLevels) return null;
  
 diff --git a/tools/ui/src/lib/hooks/use-tools-panel.svelte.ts b/tools/ui/src/lib/hooks/use-tools-panel.svelte.ts
-index 21ab693..9a2d4bb 100644
+index 21ab693fe..9a2d4bb3e 100644
 --- a/tools/ui/src/lib/hooks/use-tools-panel.svelte.ts
 +++ b/tools/ui/src/lib/hooks/use-tools-panel.svelte.ts
 @@ -52,7 +52,7 @@ export function useToolsPanel(): UseToolsPanelReturn {
@@ -6970,10 +6959,10 @@ index 21ab693..9a2d4bb 100644
  
  		return `To enable Server Tools you need to run llama-server with ${CLI_FLAGS.TOOLS} all or ${CLI_FLAGS.TOOLS} <name> flag. To see MCP Tools you need to add / enable MCP Server(s).`;
 diff --git a/tools/ui/src/lib/services/chat.service.ts b/tools/ui/src/lib/services/chat.service.ts
-index b008b16..7b7053f 100644
+index 78a193fa8..975488e7e 100644
 --- a/tools/ui/src/lib/services/chat.service.ts
 +++ b/tools/ui/src/lib/services/chat.service.ts
-@@ -448,7 +448,7 @@ export class ChatService {
+@@ -449,7 +449,7 @@ export class ChatService {
  		let reader = response.body?.getReader();
  
  		if (!reader) {
@@ -6982,7 +6971,7 @@ index b008b16..7b7053f 100644
  		}
  
  		// bytesParsed is the absolute server side buffer offset of the next byte to parse
-@@ -671,7 +671,7 @@ export class ChatService {
+@@ -677,7 +677,7 @@ export class ChatService {
  
  								processToolCallDelta(toolCalls);
  							} catch (e) {
@@ -6991,7 +6980,7 @@ index b008b16..7b7053f 100644
  							}
  						}
  					}
-@@ -715,7 +715,7 @@ export class ChatService {
+@@ -721,7 +721,7 @@ export class ChatService {
  
  				if (!resumeResp || resumeResp.status !== 200) {
  					onConnectionState?.(StreamConnectionState.LOST);
@@ -7000,7 +6989,7 @@ index b008b16..7b7053f 100644
  
  					break;
  				}
-@@ -757,7 +757,7 @@ export class ChatService {
+@@ -764,7 +764,7 @@ export class ChatService {
  				);
  			}
  		} catch (error) {
@@ -7009,7 +6998,7 @@ index b008b16..7b7053f 100644
  
  			onError?.(err);
  
-@@ -794,7 +794,7 @@ export class ChatService {
+@@ -801,7 +801,7 @@ export class ChatService {
  		const body = (await resp.json()) as unknown;
  
  		if (!Array.isArray(body)) {
@@ -7018,7 +7007,7 @@ index b008b16..7b7053f 100644
  		}
  
  		return body as ApiStreamSession[];
-@@ -1213,7 +1213,7 @@ export class ChatService {
+@@ -1246,7 +1246,7 @@ export class ChatService {
  
  				Object.assign(requestBody, customParams);
  			} catch (error) {
@@ -7027,7 +7016,7 @@ index b008b16..7b7053f 100644
  			}
  		}
  
-@@ -1282,7 +1282,7 @@ export class ChatService {
+@@ -1315,7 +1315,7 @@ export class ChatService {
  			}
  		} catch (error) {
  			if (isAbortError(error)) {
@@ -7036,7 +7025,7 @@ index b008b16..7b7053f 100644
  
  				return;
  			}
-@@ -1292,23 +1292,23 @@ export class ChatService {
+@@ -1325,23 +1325,23 @@ export class ChatService {
  			if (error instanceof Error) {
  				if (error.name === 'TypeError' && error.message.includes('fetch')) {
  					userFriendlyError = new Error(
@@ -7065,7 +7054,7 @@ index b008b16..7b7053f 100644
  
  			if (onError) {
  				onError(userFriendlyError);
-@@ -1457,7 +1457,7 @@ export class ChatService {
+@@ -1491,7 +1491,7 @@ export class ChatService {
  			const responseText = await response.text();
  
  			if (!responseText.trim()) {
@@ -7074,7 +7063,7 @@ index b008b16..7b7053f 100644
  
  				throw noResponseError;
  			}
-@@ -1488,7 +1488,7 @@ export class ChatService {
+@@ -1522,7 +1522,7 @@ export class ChatService {
  			}
  
  			if (!content.trim() && !serializedToolCalls) {
@@ -7083,7 +7072,7 @@ index b008b16..7b7053f 100644
  
  				throw noResponseError;
  			}
-@@ -1497,7 +1497,7 @@ export class ChatService {
+@@ -1537,7 +1537,7 @@ export class ChatService {
  
  			return content;
  		} catch (error) {
@@ -7092,7 +7081,7 @@ index b008b16..7b7053f 100644
  
  			onError?.(err);
  
-@@ -1593,7 +1593,7 @@ export class ChatService {
+@@ -1633,7 +1633,7 @@ export class ChatService {
  		try {
  			const errorText = await response.text();
  			const errorData: ApiErrorResponse = JSON.parse(errorText);
@@ -7102,7 +7091,7 @@ index b008b16..7b7053f 100644
  				contextInfo?: { n_prompt_tokens: number; n_ctx: number };
  			};
 diff --git a/tools/ui/src/lib/services/conversation-transfer.service.ts b/tools/ui/src/lib/services/conversation-transfer.service.ts
-index 40a0947..b6d826f 100644
+index 40a09477a..b6d826ff7 100644
 --- a/tools/ui/src/lib/services/conversation-transfer.service.ts
 +++ b/tools/ui/src/lib/services/conversation-transfer.service.ts
 @@ -25,7 +25,7 @@ export class ConversationTransferService {
@@ -7142,7 +7131,7 @@ index 40a0947..b6d826f 100644
  
  				const message = record.message as DatabaseMessage;
 diff --git a/tools/ui/src/lib/services/database.service.ts b/tools/ui/src/lib/services/database.service.ts
-index a466f84..34a81f8 100644
+index a466f8483..34a81f8b0 100644
 --- a/tools/ui/src/lib/services/database.service.ts
 +++ b/tools/ui/src/lib/services/database.service.ts
 @@ -237,7 +237,7 @@ export class DatabaseService {
@@ -7155,7 +7144,7 @@ index a466f84..34a81f8 100644
  
  		return await db.transaction('rw', db[IDXDB_TABLES.messages], async () => {
 diff --git a/tools/ui/src/lib/services/huggingface.service.ts b/tools/ui/src/lib/services/huggingface.service.ts
-index 4cea6eb..f6b2a29 100644
+index 4cea6eb62..f6b2a294a 100644
 --- a/tools/ui/src/lib/services/huggingface.service.ts
 +++ b/tools/ui/src/lib/services/huggingface.service.ts
 @@ -821,7 +821,7 @@ export class HuggingFaceService {
@@ -7168,7 +7157,7 @@ index 4cea6eb..f6b2a29 100644
  			const transient =
  				error instanceof TypeError ||
 diff --git a/tools/ui/src/lib/services/mcp.service.ts b/tools/ui/src/lib/services/mcp.service.ts
-index 7b857fd..8ec9b28 100644
+index 7b857fd43..8ec9b28ae 100644
 --- a/tools/ui/src/lib/services/mcp.service.ts
 +++ b/tools/ui/src/lib/services/mcp.service.ts
 @@ -228,7 +228,7 @@ export class MCPService {
@@ -7243,7 +7232,7 @@ index 7b857fd..8ec9b28 100644
  		}
  
 diff --git a/tools/ui/src/lib/services/sandbox-harness.ts b/tools/ui/src/lib/services/sandbox-harness.ts
-index 29f9ad2..712a979 100644
+index 29f9ad2a5..712a97962 100644
 --- a/tools/ui/src/lib/services/sandbox-harness.ts
 +++ b/tools/ui/src/lib/services/sandbox-harness.ts
 @@ -33,7 +33,7 @@ addEventListener('message', (event) => {
@@ -7256,7 +7245,7 @@ index 29f9ad2..712a979 100644
  	}
  	worker.onmessage = (msg) => respond(msg.data);
 diff --git a/tools/ui/src/lib/services/sandbox.service.ts b/tools/ui/src/lib/services/sandbox.service.ts
-index bdc63e4..5a3f882 100644
+index bdc63e4ed..5a3f88200 100644
 --- a/tools/ui/src/lib/services/sandbox.service.ts
 +++ b/tools/ui/src/lib/services/sandbox.service.ts
 @@ -93,7 +93,7 @@ export class SandboxService {
@@ -7278,7 +7267,7 @@ index bdc63e4..5a3f882 100644
  			const onMessage = (event: MessageEvent) => {
  				if (event.source !== iframe.contentWindow) return;
 diff --git a/tools/ui/src/lib/services/settings.service.ts b/tools/ui/src/lib/services/settings.service.ts
-index 639fb06..72dcc11 100644
+index 639fb063e..72dcc11a2 100644
 --- a/tools/ui/src/lib/services/settings.service.ts
 +++ b/tools/ui/src/lib/services/settings.service.ts
 @@ -70,7 +70,7 @@ export class SettingsService {
@@ -7291,10 +7280,10 @@ index 639fb06..72dcc11 100644
  	}
  }
 diff --git a/tools/ui/src/lib/stores/agentic/index.svelte.ts b/tools/ui/src/lib/stores/agentic/index.svelte.ts
-index 121ee77..c347fa0 100644
+index f22b6b954..32fded7a8 100644
 --- a/tools/ui/src/lib/stores/agentic/index.svelte.ts
 +++ b/tools/ui/src/lib/stores/agentic/index.svelte.ts
-@@ -616,7 +616,7 @@ class AgenticStore {
+@@ -607,7 +607,7 @@ class AgenticStore {
  					return;
  				}
  
@@ -7303,7 +7292,7 @@ index 121ee77..c347fa0 100644
  
  				// preserve partial output as is, the outer error dialog informs the user separately
  				await onAssistantTurnComplete?.(
-@@ -732,7 +732,7 @@ class AgenticStore {
+@@ -723,7 +723,7 @@ class AgenticStore {
  					);
  					for (let j = i; j < normalizedCalls.length; j++) {
  						const remainingCall = normalizedCalls[j];
@@ -7312,7 +7301,7 @@ index 121ee77..c347fa0 100644
  
  						if (createToolResultMessage) {
  							await createToolResultMessage(remainingCall.id, interruptedContent);
-@@ -780,7 +780,7 @@ class AgenticStore {
+@@ -771,7 +771,7 @@ class AgenticStore {
  				this.updateSession(conversationId, { executingToolCallId: toolCall.id });
  
  				if (permission === ToolPermissionDecision.DENY) {
@@ -7322,10 +7311,10 @@ index 121ee77..c347fa0 100644
  				} else {
  					try {
 diff --git a/tools/ui/src/lib/stores/chat/flows.svelte.ts b/tools/ui/src/lib/stores/chat/flows.svelte.ts
-index 16c377b..ac62cdc 100644
+index 20cd4fb78..0ef6c3654 100644
 --- a/tools/ui/src/lib/stores/chat/flows.svelte.ts
 +++ b/tools/ui/src/lib/stores/chat/flows.svelte.ts
-@@ -212,7 +212,7 @@ export class ChatMessageFlows {
+@@ -215,7 +215,7 @@ export class ChatMessageFlows {
  							return;
  						}
  
@@ -7334,7 +7323,7 @@ index 16c377b..ac62cdc 100644
  						// keep whatever was appended so far, the message stays in memory and in DB
  						await DatabaseService.updateMessage(msg.id, {
  							content: originalContent + appendedContent,
-@@ -250,7 +250,7 @@ export class ChatMessageFlows {
+@@ -253,7 +253,7 @@ export class ChatMessageFlows {
  				abortController.signal
  			);
  		} catch (error) {
@@ -7343,7 +7332,7 @@ index 16c377b..ac62cdc 100644
  
  			if (activeConv) this.host.setChatLoading(activeConv.id, false);
  		}
-@@ -293,7 +293,7 @@ export class ChatMessageFlows {
+@@ -296,7 +296,7 @@ export class ChatMessageFlows {
  
  			conversationsStore.updateConversationTimestamp();
  		} catch (error) {
@@ -7352,7 +7341,7 @@ index 16c377b..ac62cdc 100644
  		}
  	}
  
-@@ -338,7 +338,7 @@ export class ChatMessageFlows {
+@@ -341,7 +341,7 @@ export class ChatMessageFlows {
  
  			await conversationsStore.refreshActiveMessages();
  		} catch (error) {
@@ -7361,7 +7350,7 @@ index 16c377b..ac62cdc 100644
  		}
  	}
  
-@@ -422,7 +422,7 @@ export class ChatMessageFlows {
+@@ -425,7 +425,7 @@ export class ChatMessageFlows {
  			if (msg.role === MessageRole.USER)
  				await this.generateResponseForMessage(messageIdForResponse);
  		} catch (error) {
@@ -7370,7 +7359,7 @@ index 16c377b..ac62cdc 100644
  		}
  	}
  
-@@ -459,7 +459,7 @@ export class ChatMessageFlows {
+@@ -462,7 +462,7 @@ export class ChatMessageFlows {
  
  			conversationsStore.updateConversationTimestamp();
  		} catch (error) {
@@ -7379,7 +7368,7 @@ index 16c377b..ac62cdc 100644
  		}
  	}
  
-@@ -557,7 +557,7 @@ export class ChatMessageFlows {
+@@ -560,7 +560,7 @@ export class ChatMessageFlows {
  				assistantMessage
  			);
  		} catch (error) {
@@ -7388,7 +7377,7 @@ index 16c377b..ac62cdc 100644
  
  			this.host.setChatLoading(activeConv?.id || '', false);
  		}
-@@ -618,7 +618,7 @@ export class ChatMessageFlows {
+@@ -621,7 +621,7 @@ export class ChatMessageFlows {
  			);
  		} catch (error) {
  			if (!isAbortError(error))
@@ -7397,7 +7386,7 @@ index 16c377b..ac62cdc 100644
  
  			this.host.setChatLoading(activeConv?.id || '', false);
  		}
-@@ -673,7 +673,7 @@ export class ChatMessageFlows {
+@@ -676,7 +676,7 @@ export class ChatMessageFlows {
  				}
  			);
  		} catch (error) {
@@ -7406,7 +7395,7 @@ index 16c377b..ac62cdc 100644
  		}
  	}
  
-@@ -732,7 +732,7 @@ export class ChatMessageFlows {
+@@ -735,7 +735,7 @@ export class ChatMessageFlows {
  
  			await this.host.streamChatCompletion(conversationPath, newAssistantMessage);
  		} catch (error) {
@@ -7415,7 +7404,7 @@ index 16c377b..ac62cdc 100644
  
  			this.host.setChatLoading(activeConv.id, false);
  		}
-@@ -772,7 +772,7 @@ export class ChatMessageFlows {
+@@ -775,7 +775,7 @@ export class ChatMessageFlows {
  
  			await this.host.streamChatCompletion(conversationPath, assistantMessage);
  		} catch (error) {
@@ -7425,10 +7414,10 @@ index 16c377b..ac62cdc 100644
  		}
  	}
 diff --git a/tools/ui/src/lib/stores/chat/index.svelte.ts b/tools/ui/src/lib/stores/chat/index.svelte.ts
-index 4bdcc68..7a2b0b3 100644
+index d1a754aea..4299a00a7 100644
 --- a/tools/ui/src/lib/stores/chat/index.svelte.ts
 +++ b/tools/ui/src/lib/stores/chat/index.svelte.ts
-@@ -95,7 +95,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -105,7 +105,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  
  	/**
  	 * Abort the current agentic flow signal without clearing loading state.
@@ -7437,7 +7426,7 @@ index 4bdcc68..7a2b0b3 100644
  	 * the pending steering message can be re-sent.
  	 *
  	 * Any tool calls captured mid-stream are dropped before the abort so the
-@@ -123,7 +123,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -133,7 +133,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  	): Promise<DatabaseMessage> {
  		const activeConv = conversationsStore.activeConversation;
  
@@ -7446,7 +7435,7 @@ index 4bdcc68..7a2b0b3 100644
  
  		let parentId: string | null = null;
  
-@@ -226,7 +226,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -236,7 +236,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  			this.pendingEditMessageId = systemMessage.id;
  			conversationsStore.updateConversationTimestamp();
  		} catch (error) {
@@ -7455,7 +7444,7 @@ index 4bdcc68..7a2b0b3 100644
  		}
  	}
  	cancelPreEncode(): void {
-@@ -299,7 +299,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -359,7 +359,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  	async createAssistantMessage(parentId?: string): Promise<DatabaseMessage> {
  		const activeConv = conversationsStore.activeConversation;
  
@@ -7464,7 +7453,7 @@ index 4bdcc68..7a2b0b3 100644
  
  		return await DatabaseService.createMessageBranch(
  			{
-@@ -595,7 +595,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -714,7 +714,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  
  			return false;
  		} catch (error) {
@@ -7473,7 +7462,7 @@ index 4bdcc68..7a2b0b3 100644
  
  			return false;
  		}
-@@ -715,7 +715,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -830,7 +830,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  				return;
  			}
  
@@ -7482,7 +7471,7 @@ index 4bdcc68..7a2b0b3 100644
  			this.setChatLoading(currentConv.id, false);
  			const dialogType =
  				error instanceof Error && error.name === 'TimeoutError'
-@@ -727,7 +727,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -842,7 +842,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  
  			this.showErrorDialog({
  				contextInfo,
@@ -7491,7 +7480,7 @@ index 4bdcc68..7a2b0b3 100644
  				type: dialogType
  			});
  		}
-@@ -1011,7 +1011,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -1137,7 +1137,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  			onError: async (error: Error) => {
  				if (isAbortError(error)) {
  					cleanupStreamingState();
@@ -7500,7 +7489,7 @@ index 4bdcc68..7a2b0b3 100644
  					const pending = this.consumePendingMessage(convId);
  
  					if (pending) {
-@@ -1021,7 +1021,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -1147,7 +1147,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  					return;
  				}
  
@@ -7509,7 +7498,7 @@ index 4bdcc68..7a2b0b3 100644
  				// keep whatever was streamed so far, the message stays in memory and in DB
  				await this.savePartialResponseIfNeeded(convId);
  				cleanupStreamingState();
-@@ -1395,7 +1395,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
+@@ -1551,7 +1551,7 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
  		} catch (error) {
  			lastMessage.content = partialContent;
  			lastMessage.toolCalls = '';
@@ -7519,10 +7508,10 @@ index 4bdcc68..7a2b0b3 100644
  	}
  
 diff --git a/tools/ui/src/lib/stores/conversations/index.svelte.ts b/tools/ui/src/lib/stores/conversations/index.svelte.ts
-index c4fea2e..2774ae7 100644
+index 22b4df0b6..1a0e31701 100644
 --- a/tools/ui/src/lib/stores/conversations/index.svelte.ts
 +++ b/tools/ui/src/lib/stores/conversations/index.svelte.ts
-@@ -163,12 +163,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -164,12 +164,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
  
  			toast.success(
  				idsToRemove.size === 1
@@ -7538,7 +7527,7 @@ index c4fea2e..2774ae7 100644
  		}
  	}
  
-@@ -184,7 +184,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -185,7 +185,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
  			const exported = await this.getConversationsForExport(convIds);
  
  			if (exported.length === 0) {
@@ -7547,7 +7536,7 @@ index c4fea2e..2774ae7 100644
  
  				return;
  			}
-@@ -193,12 +193,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -194,12 +194,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
  
  			toast.success(
  				exported.length === 1
@@ -7563,7 +7552,7 @@ index c4fea2e..2774ae7 100644
  		}
  	}
  
-@@ -227,12 +227,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -228,12 +228,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
  
  			toast.success(
  				convIds.length === 1
@@ -7579,7 +7568,7 @@ index c4fea2e..2774ae7 100644
  		}
  	}
  
-@@ -301,12 +301,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -315,12 +315,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
  			tabsStore.clear();
  			this.notifyConversationsDeleted(allIds);
  
@@ -7595,7 +7584,7 @@ index c4fea2e..2774ae7 100644
  		}
  	}
  
-@@ -369,7 +369,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -383,7 +383,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
  				this.notifyConversationsDeleted([convId]);
  			}
  		} catch (error) {
@@ -7604,7 +7593,7 @@ index c4fea2e..2774ae7 100644
  		}
  	}
  
-@@ -441,12 +441,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -455,12 +455,12 @@ class ConversationsStore implements ConversationsPreferencesHost {
  
  			await goto(RouterService.chat(newConv.id));
  
@@ -7620,7 +7609,7 @@ index c4fea2e..2774ae7 100644
  
  			return null;
  		}
-@@ -505,7 +505,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -519,7 +519,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
  				await this.loadConversations();
  				this.isInitialized = true;
  			} catch (error) {
@@ -7629,7 +7618,7 @@ index c4fea2e..2774ae7 100644
  				this.initPromise = null;
  			}
  		})();
-@@ -542,7 +542,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -556,7 +556,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
  
  			return true;
  		} catch (error) {
@@ -7638,7 +7627,7 @@ index c4fea2e..2774ae7 100644
  
  			return false;
  		}
-@@ -664,7 +664,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -678,7 +678,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
  
  			return newPinnedState;
  		} catch (error) {
@@ -7647,7 +7636,7 @@ index c4fea2e..2774ae7 100644
  
  			return false;
  		}
-@@ -681,7 +681,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -695,7 +695,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
  
  			this.applyConversationUpdate(convId, { name });
  		} catch (error) {
@@ -7656,7 +7645,7 @@ index c4fea2e..2774ae7 100644
  		}
  	}
  
-@@ -712,7 +712,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
+@@ -726,7 +726,7 @@ class ConversationsStore implements ConversationsPreferencesHost {
  		}
  
  		DatabaseService.updateConversation(targetId, { lastModified: now }).catch((error) =>
@@ -7666,7 +7655,7 @@ index c4fea2e..2774ae7 100644
  	}
  
 diff --git a/tools/ui/src/lib/stores/mcp/health.svelte.ts b/tools/ui/src/lib/stores/mcp/health.svelte.ts
-index fffa6ea..e6442ab 100644
+index fffa6ea92..e6442ab93 100644
 --- a/tools/ui/src/lib/stores/mcp/health.svelte.ts
 +++ b/tools/ui/src/lib/stores/mcp/health.svelte.ts
 @@ -123,7 +123,7 @@ export class MCPHealthCheckManager {
@@ -7688,7 +7677,7 @@ index fffa6ea..e6442ab 100644
  			if (logs.at(-1)?.phase !== MCPConnectionPhase.ERROR) {
  				logs.push(createConnectionErrorLog(message));
 diff --git a/tools/ui/src/lib/stores/mcp/index.svelte.ts b/tools/ui/src/lib/stores/mcp/index.svelte.ts
-index 967288c..895e393 100644
+index 967288c90..895e39340 100644
 --- a/tools/ui/src/lib/stores/mcp/index.svelte.ts
 +++ b/tools/ui/src/lib/stores/mcp/index.svelte.ts
 @@ -160,7 +160,7 @@ class MCPStore implements McpHealthHost {
@@ -7710,7 +7699,7 @@ index 967288c..895e393 100644
  				toolCount: 0
  			});
 diff --git a/tools/ui/src/lib/stores/models-discover/index.svelte.ts b/tools/ui/src/lib/stores/models-discover/index.svelte.ts
-index c465848..1fe8d0e 100644
+index c4658485a..1fe8d0ea5 100644
 --- a/tools/ui/src/lib/stores/models-discover/index.svelte.ts
 +++ b/tools/ui/src/lib/stores/models-discover/index.svelte.ts
 @@ -115,7 +115,7 @@ class ModelsDiscoverStore {
@@ -7732,7 +7721,7 @@ index c465848..1fe8d0e 100644
  			if (requestId === this.searchRequestId) this.searching = false;
  		}
 diff --git a/tools/ui/src/lib/stores/models/index.svelte.ts b/tools/ui/src/lib/stores/models/index.svelte.ts
-index 3008eb5..4fbe82a 100644
+index 79bd5b1ad..e03a0ff4a 100644
 --- a/tools/ui/src/lib/stores/models/index.svelte.ts
 +++ b/tools/ui/src/lib/stores/models/index.svelte.ts
 @@ -303,7 +303,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
@@ -7753,7 +7742,7 @@ index 3008eb5..4fbe82a 100644
  
  		this.updating = true;
  		this.error = null;
-@@ -456,7 +456,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
+@@ -463,7 +463,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
  		try {
  			localStorage.setItem(FAVORITE_MODELS_LOCALSTORAGE_KEY, JSON.stringify([...next]));
  		} catch {
@@ -7762,7 +7751,7 @@ index 3008eb5..4fbe82a 100644
  		}
  	}
  
-@@ -488,7 +488,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
+@@ -495,7 +495,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
  				JSON.stringify(Object.fromEntries(next))
  			);
  		} catch {
@@ -7771,7 +7760,7 @@ index 3008eb5..4fbe82a 100644
  		}
  	}
  
-@@ -518,7 +518,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
+@@ -525,7 +525,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
  		try {
  			localStorage.setItem(HIDDEN_MODELS_LOCALSTORAGE_KEY, JSON.stringify([...next]));
  		} catch {
@@ -7780,7 +7769,7 @@ index 3008eb5..4fbe82a 100644
  		}
  	}
  
-@@ -625,7 +625,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
+@@ -632,7 +632,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
  
  			return raw ? new Set(JSON.parse(raw) as string[]) : new Set();
  		} catch {
@@ -7789,7 +7778,7 @@ index 3008eb5..4fbe82a 100644
  
  			return new Set();
  		}
-@@ -676,7 +676,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
+@@ -683,7 +683,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
  			}
  		} catch (error) {
  			this.models = [];
@@ -7799,10 +7788,10 @@ index 3008eb5..4fbe82a 100644
  			throw error;
  		} finally {
 diff --git a/tools/ui/src/lib/stores/models/props.svelte.ts b/tools/ui/src/lib/stores/models/props.svelte.ts
-index 9d2d817..6cd5ff1 100644
+index 240561ee4..f73aee04f 100644
 --- a/tools/ui/src/lib/stores/models/props.svelte.ts
 +++ b/tools/ui/src/lib/stores/models/props.svelte.ts
-@@ -137,7 +137,7 @@ export class ModelPropsManager {
+@@ -144,7 +144,7 @@ export class ModelPropsManager {
  
  			this.cacheVersion++;
  		} catch (error) {
@@ -7812,7 +7801,7 @@ index 9d2d817..6cd5ff1 100644
  	}
  
 diff --git a/tools/ui/src/lib/stores/models/status.svelte.ts b/tools/ui/src/lib/stores/models/status.svelte.ts
-index a2e3b27..aae6707 100644
+index 3cc0954fb..b752ab791 100644
 --- a/tools/ui/src/lib/stores/models/status.svelte.ts
 +++ b/tools/ui/src/lib/stores/models/status.svelte.ts
 @@ -213,7 +213,7 @@ export class ModelStatusManager {
@@ -7860,7 +7849,7 @@ index a2e3b27..aae6707 100644
  
  			toast.error(`Download failed: ${model} (${reason})`);
  
-@@ -504,7 +504,7 @@ export class ModelStatusManager {
+@@ -515,7 +515,7 @@ export class ModelStatusManager {
  			toast.success(`Model loaded: ${this.host.toDisplayName(modelId)}`);
  		} catch (error) {
  			this.rejectStatus(modelId, error instanceof Error ? error : new Error('load failed'));
@@ -7869,7 +7858,7 @@ index a2e3b27..aae6707 100644
  			toast.error(`Failed to load model: ${this.host.toDisplayName(modelId)}`);
  
  			throw error;
-@@ -521,7 +521,7 @@ export class ModelStatusManager {
+@@ -532,7 +532,7 @@ export class ModelStatusManager {
  	 */
  	async pauseDownload(repoWithTag: string): Promise<void> {
  		if (!serverStore.isRouterMode) {
@@ -7878,7 +7867,7 @@ index a2e3b27..aae6707 100644
  
  			return;
  		}
-@@ -616,7 +616,7 @@ export class ModelStatusManager {
+@@ -627,7 +627,7 @@ export class ModelStatusManager {
  			toast.info(`Model unloaded: ${this.host.toDisplayName(modelId)}`);
  		} catch (error) {
  			this.rejectStatus(modelId, error instanceof Error ? error : new Error('unload failed'));
@@ -7888,7 +7877,7 @@ index a2e3b27..aae6707 100644
  
  			throw error;
 diff --git a/tools/ui/src/lib/stores/server.svelte.ts b/tools/ui/src/lib/stores/server.svelte.ts
-index e145e28..469ac80 100644
+index e145e2891..469ac80eb 100644
 --- a/tools/ui/src/lib/stores/server.svelte.ts
 +++ b/tools/ui/src/lib/stores/server.svelte.ts
 @@ -84,7 +84,7 @@ class ServerStore {
@@ -7901,10 +7890,10 @@ index e145e28..469ac80 100644
  				if (this.status === 503) {
  					this.scheduleRetry();
 diff --git a/tools/ui/src/lib/stores/settings/index.svelte.ts b/tools/ui/src/lib/stores/settings/index.svelte.ts
-index d9ed790..ee622b0 100644
+index 3adbb8e85..138cff2c1 100644
 --- a/tools/ui/src/lib/stores/settings/index.svelte.ts
 +++ b/tools/ui/src/lib/stores/settings/index.svelte.ts
-@@ -42,7 +42,7 @@ class SettingsStore {
+@@ -73,7 +73,7 @@ class SettingsStore {
  	clearAllUserOverrides(): void {
  		this.userOverrides.clear();
  		this.saveConfig();
@@ -7913,7 +7902,7 @@ index d9ed790..ee622b0 100644
  	}
  
  	/**
-@@ -87,7 +87,7 @@ class SettingsStore {
+@@ -118,7 +118,7 @@ class SettingsStore {
  
  	/**
  	 * Reset all parameters to their default values (from props)
@@ -7922,7 +7911,7 @@ index d9ed790..ee622b0 100644
  	 * Prioritizes Server defaults from /props, falls back to UI defaults
  	 */
  	forceSyncWithServerDefaults(): void {
-@@ -189,7 +189,7 @@ class SettingsStore {
+@@ -196,7 +196,7 @@ class SettingsStore {
  		if (!browser) return;
  
  		if (!data || !data.config) {
@@ -7931,7 +7920,7 @@ index d9ed790..ee622b0 100644
  		}
  
  		// Restore config (theme is included in config)
-@@ -209,7 +209,7 @@ class SettingsStore {
+@@ -216,7 +216,7 @@ class SettingsStore {
  		// Apply theme for immediate visual feedback
  		setMode(this.config[SETTINGS_KEYS.THEME] as ColorMode);
  
@@ -7940,7 +7929,7 @@ index d9ed790..ee622b0 100644
  	}
  
  	/**
-@@ -227,7 +227,7 @@ class SettingsStore {
+@@ -234,7 +234,7 @@ class SettingsStore {
  			setMode(this.config[SETTINGS_KEYS.THEME] as ColorMode);
  			this.isInitialized = true;
  		} catch (error) {
@@ -7949,7 +7938,7 @@ index d9ed790..ee622b0 100644
  		}
  	}
  
-@@ -312,7 +312,7 @@ class SettingsStore {
+@@ -319,7 +319,7 @@ class SettingsStore {
  
  		// UI settings are the admin's defaults for new users: applied once on
  		// the first visit, never on later loads, so the user's config can
@@ -7958,7 +7947,7 @@ index d9ed790..ee622b0 100644
  		// A first visit config carries factory values only, so a key that
  		// already diverges here was set by the user before the baseline could
  		// be reached, through the API key splash, and stays theirs.
-@@ -336,7 +336,7 @@ class SettingsStore {
+@@ -343,7 +343,7 @@ class SettingsStore {
  		}
  
  		this.saveConfig();
@@ -7968,7 +7957,7 @@ index d9ed790..ee622b0 100644
  
  	/**
 diff --git a/tools/ui/src/lib/utils/abort.ts b/tools/ui/src/lib/utils/abort.ts
-index 9626de7..95b3f94 100644
+index 9626de751..95b3f948d 100644
 --- a/tools/ui/src/lib/utils/abort.ts
 +++ b/tools/ui/src/lib/utils/abort.ts
 @@ -33,7 +33,7 @@ const ABORT_LIKE_MESSAGE_PATTERNS = [
@@ -7990,7 +7979,7 @@ index 9626de7..95b3f94 100644
  
  		signal.addEventListener('abort', abortHandler, { once: true });
 diff --git a/tools/ui/src/lib/utils/api-key-validation.ts b/tools/ui/src/lib/utils/api-key-validation.ts
-index 187199a..1c6b25a 100644
+index 187199afc..1c6b25abf 100644
 --- a/tools/ui/src/lib/utils/api-key-validation.ts
 +++ b/tools/ui/src/lib/utils/api-key-validation.ts
 @@ -32,7 +32,7 @@ export async function validateApiKey(fetch: typeof globalThis.fetch): Promise<vo
@@ -8011,7 +8000,7 @@ index 187199a..1c6b25a 100644
  	}
  }
 diff --git a/tools/ui/src/lib/utils/audio-recording.ts b/tools/ui/src/lib/utils/audio-recording.ts
-index 4cfe173..3f5287b 100644
+index 4cfe17378..3f5287baf 100644
 --- a/tools/ui/src/lib/utils/audio-recording.ts
 +++ b/tools/ui/src/lib/utils/audio-recording.ts
 @@ -63,9 +63,9 @@ export class AudioRecorder {
@@ -8072,7 +8061,7 @@ index 4cfe173..3f5287b 100644
  		return audioBlob;
  	}
 diff --git a/tools/ui/src/lib/utils/cap-img-size.ts b/tools/ui/src/lib/utils/cap-img-size.ts
-index 6878bc1..2e2c130 100644
+index 6878bc1ad..2e2c130a8 100644
 --- a/tools/ui/src/lib/utils/cap-img-size.ts
 +++ b/tools/ui/src/lib/utils/cap-img-size.ts
 @@ -24,7 +24,7 @@ export function capImageDataURLSize(
@@ -8103,7 +8092,7 @@ index 6878bc1..2e2c130 100644
  
  			img.src = base64UrlImage;
 diff --git a/tools/ui/src/lib/utils/chat-commands.ts b/tools/ui/src/lib/utils/chat-commands.ts
-index 9345f0a..62eb825 100644
+index 89e36e130..97500f13a 100644
 --- a/tools/ui/src/lib/utils/chat-commands.ts
 +++ b/tools/ui/src/lib/utils/chat-commands.ts
 @@ -14,7 +14,7 @@ export function getChatCommands(options: ChatCommandsOptions): ChatFormCommand[]
@@ -8123,9 +8112,9 @@ index 9345f0a..62eb825 100644
 +			description: '选择模型',
  			disabled: !options.showModelSelector,
  			name: 'model'
- 		}
+ 		},
 diff --git a/tools/ui/src/lib/utils/chat-template-thinking-detector.ts b/tools/ui/src/lib/utils/chat-template-thinking-detector.ts
-index 33e9b4f..f1893d2 100644
+index 33e9b4fb5..f1893d2d0 100644
 --- a/tools/ui/src/lib/utils/chat-template-thinking-detector.ts
 +++ b/tools/ui/src/lib/utils/chat-template-thinking-detector.ts
 @@ -65,7 +65,7 @@ export function detectThinkingSupport(t: string): boolean {
@@ -8154,7 +8143,7 @@ index 33e9b4f..f1893d2 100644
 +	return { reason: '没有找到思考模式', supported: false };
  }
 diff --git a/tools/ui/src/lib/utils/clipboard.ts b/tools/ui/src/lib/utils/clipboard.ts
-index 96a2085..daeeb1d 100644
+index 96a20858a..daeeb1d75 100644
 --- a/tools/ui/src/lib/utils/clipboard.ts
 +++ b/tools/ui/src/lib/utils/clipboard.ts
 @@ -22,8 +22,8 @@ import { toast } from 'svelte-sonner';
@@ -8189,7 +8178,7 @@ index 96a2085..daeeb1d 100644
  	return copyToClipboard(rawCode, successMessage, errorMessage);
  }
 diff --git a/tools/ui/src/lib/utils/convert-files-to-extra.ts b/tools/ui/src/lib/utils/convert-files-to-extra.ts
-index 735e91c..1ec22c6 100644
+index 735e91c44..1ec22c6af 100644
 --- a/tools/ui/src/lib/utils/convert-files-to-extra.ts
 +++ b/tools/ui/src/lib/utils/convert-files-to-extra.ts
 @@ -58,13 +58,13 @@ export async function parseFilesToMessageExtras(
@@ -8218,10 +8207,10 @@ index 735e91c..1ec22c6 100644
  					// Update the setting in localStorage
  					settingsStore.updateConfig(SETTINGS_KEYS.PDF_AS_IMAGE, false);
 diff --git a/tools/ui/src/lib/utils/formatters.ts b/tools/ui/src/lib/utils/formatters.ts
-index 20abde5..ec1d696 100644
+index 6a174cd48..25929d708 100644
 --- a/tools/ui/src/lib/utils/formatters.ts
 +++ b/tools/ui/src/lib/utils/formatters.ts
-@@ -161,7 +161,7 @@ export function formatPerformanceTime(ms: number): string {
+@@ -191,7 +191,7 @@ export function formatPerformanceTime(ms: number): string {
   * Formats attachment content for API requests with consistent header style.
   * Used when converting message attachments to text content parts.
   *
@@ -8231,7 +8220,7 @@ index 20abde5..ec1d696 100644
   * @param content - The actual content to include
   * @param extra - Optional extra info to append to name (e.g., server name for MCP)
 diff --git a/tools/ui/src/lib/utils/modality-file-validation.ts b/tools/ui/src/lib/utils/modality-file-validation.ts
-index ca7fb3d..76318b4 100644
+index ca7fb3dc6..76318b402 100644
 --- a/tools/ui/src/lib/utils/modality-file-validation.ts
 +++ b/tools/ui/src/lib/utils/modality-file-validation.ts
 @@ -84,7 +84,7 @@ export function filterFilesByModalities(
@@ -8262,7 +8251,7 @@ index ca7fb3d..76318b4 100644
  
  				break;
 diff --git a/tools/ui/src/lib/utils/pdf-processing.ts b/tools/ui/src/lib/utils/pdf-processing.ts
-index b79f8d7..88ab48b 100644
+index b79f8d785..88ab48bf6 100644
 --- a/tools/ui/src/lib/utils/pdf-processing.ts
 +++ b/tools/ui/src/lib/utils/pdf-processing.ts
 @@ -37,11 +37,11 @@ async function getFileAsBuffer(file: File): Promise<ArrayBuffer> {
@@ -8333,10 +8322,10 @@ index b79f8d7..88ab48b 100644
  	}
  }
 diff --git a/tools/ui/src/lib/utils/process-uploaded-files.ts b/tools/ui/src/lib/utils/process-uploaded-files.ts
-index e713713..37e2e56 100644
+index dc154a3ae..39889dba6 100644
 --- a/tools/ui/src/lib/utils/process-uploaded-files.ts
 +++ b/tools/ui/src/lib/utils/process-uploaded-files.ts
-@@ -76,19 +76,19 @@ export async function processFilesToChatUploaded(
+@@ -78,19 +78,19 @@ export async function processFilesToChatUploaded(
  					try {
  						preview = await svgBase64UrlToPngDataURL(preview);
  					} catch (err) {
@@ -8359,7 +8348,7 @@ index e713713..37e2e56 100644
  
  						continue;
  					}
-@@ -113,12 +113,12 @@ export async function processFilesToChatUploaded(
+@@ -115,12 +115,12 @@ export async function processFilesToChatUploaded(
  				const currentConfig = settingsStore.config;
  
  				if (hasVisionSupport && !currentConfig.pdfAsImage) {
@@ -8375,7 +8364,7 @@ index e713713..37e2e56 100644
  									duration: 3000
  								});
  							}
-@@ -148,7 +148,7 @@ export async function processFilesToChatUploaded(
+@@ -175,7 +175,7 @@ export async function processFilesToChatUploaded(
  				}
  			}
  		} catch (error) {
@@ -8385,7 +8374,7 @@ index e713713..37e2e56 100644
  		}
  	}
 diff --git a/tools/ui/src/lib/utils/request-helpers.ts b/tools/ui/src/lib/utils/request-helpers.ts
-index 8a11b8f..a811e17 100644
+index 8a11b8fb5..a811e1774 100644
 --- a/tools/ui/src/lib/utils/request-helpers.ts
 +++ b/tools/ui/src/lib/utils/request-helpers.ts
 @@ -87,7 +87,7 @@ export function summarizeRequestBody(body: BodyInit | null | undefined): Request
@@ -8398,7 +8387,7 @@ index 8a11b8f..a811e17 100644
  
  export function extractJsonRpcMethods(body: BodyInit | null | undefined): string[] | undefined {
 diff --git a/tools/ui/src/lib/utils/sandbox-tool.ts b/tools/ui/src/lib/utils/sandbox-tool.ts
-index bc057e4..ae28354 100644
+index bc057e409..ae283543d 100644
 --- a/tools/ui/src/lib/utils/sandbox-tool.ts
 +++ b/tools/ui/src/lib/utils/sandbox-tool.ts
 @@ -32,7 +32,7 @@ export function buildSandboxToolDefinition(includeSymbolicMath: boolean): OpenAI
@@ -8411,7 +8400,7 @@ index bc057e4..ae28354 100644
  					},
  					timeout_ms: {
 diff --git a/tools/ui/src/lib/utils/search-results.ts b/tools/ui/src/lib/utils/search-results.ts
-index 0fe861d..aee50fa 100644
+index 0fe861d94..aee50fa1b 100644
 --- a/tools/ui/src/lib/utils/search-results.ts
 +++ b/tools/ui/src/lib/utils/search-results.ts
 @@ -26,12 +26,12 @@ const LINE_BREAK_RE = /\r?\n/;
@@ -8430,7 +8419,7 @@ index 0fe861d..aee50fa 100644
  // user-supplied query parameter. Extracted so future tool schemas that
  // adopt the same convention stay grep-compatible with this parser.
 diff --git a/tools/ui/src/lib/utils/svg-to-png.ts b/tools/ui/src/lib/utils/svg-to-png.ts
-index 07b84b3..b147d4f 100644
+index 07b84b3f8..b147d4f1e 100644
 --- a/tools/ui/src/lib/utils/svg-to-png.ts
 +++ b/tools/ui/src/lib/utils/svg-to-png.ts
 @@ -19,7 +19,7 @@ export function svgBase64UrlToPngDataURL(
@@ -8452,7 +8441,7 @@ index 07b84b3..b147d4f 100644
  
  			img.src = base64UrlSvg;
 diff --git a/tools/ui/src/lib/utils/text-files.ts b/tools/ui/src/lib/utils/text-files.ts
-index f770940..7af0131 100644
+index f77094047..7af0131a3 100644
 --- a/tools/ui/src/lib/utils/text-files.ts
 +++ b/tools/ui/src/lib/utils/text-files.ts
 @@ -31,11 +31,11 @@ export async function readFileAsText(file: File): Promise<string> {
@@ -8470,7 +8459,7 @@ index f770940..7af0131 100644
  		reader.readAsText(file);
  	});
 diff --git a/tools/ui/src/lib/utils/webp-to-png.ts b/tools/ui/src/lib/utils/webp-to-png.ts
-index 8c61ecf..56fa4f2 100644
+index 8c61ecf85..56fa4f2cc 100644
 --- a/tools/ui/src/lib/utils/webp-to-png.ts
 +++ b/tools/ui/src/lib/utils/webp-to-png.ts
 @@ -19,7 +19,7 @@ export function webpBase64UrlToPngDataURL(
@@ -8492,7 +8481,7 @@ index 8c61ecf..56fa4f2 100644
  
  			img.src = base64UrlWebp;
 diff --git a/tools/ui/src/routes/(chat)/+page.svelte b/tools/ui/src/routes/(chat)/+page.svelte
-index 53975d7..a91a7d6 100644
+index 53975d7b3..a91a7d6ff 100644
 --- a/tools/ui/src/routes/(chat)/+page.svelte
 +++ b/tools/ui/src/routes/(chat)/+page.svelte
 @@ -44,10 +44,10 @@
@@ -8509,7 +8498,7 @@ index 53975d7..a91a7d6 100644
  					showModelNotAvailable = true;
  
 diff --git a/tools/ui/src/routes/(chat)/chat/[id]/+page.svelte b/tools/ui/src/routes/(chat)/chat/[id]/+page.svelte
-index c4a9eca..5853a2e 100644
+index c4a9eca2e..5853a2e37 100644
 --- a/tools/ui/src/routes/(chat)/chat/[id]/+page.svelte
 +++ b/tools/ui/src/routes/(chat)/chat/[id]/+page.svelte
 @@ -44,7 +44,7 @@
@@ -8522,7 +8511,7 @@ index c4a9eca..5853a2e 100644
  					showModelNotAvailable = true;
  
 diff --git a/tools/ui/src/routes/+error.svelte b/tools/ui/src/routes/+error.svelte
-index 6ba527f..ec7d879 100644
+index 6ba527fa5..ec7d8791b 100644
 --- a/tools/ui/src/routes/+error.svelte
 +++ b/tools/ui/src/routes/+error.svelte
 @@ -28,7 +28,7 @@
@@ -8554,10 +8543,10 @@ index 6ba527f..ec7d879 100644
  	</div>
  {/if}
 diff --git a/tools/ui/src/routes/+layout.svelte b/tools/ui/src/routes/+layout.svelte
-index 5de4f82..bd31e62 100644
+index 3fc1e46ef..a2a2c948a 100644
 --- a/tools/ui/src/routes/+layout.svelte
 +++ b/tools/ui/src/routes/+layout.svelte
-@@ -174,7 +174,7 @@
+@@ -161,7 +161,7 @@
  						}
  					})
  					.catch((e) => {
@@ -8566,11 +8555,24 @@ index 5de4f82..bd31e62 100644
  					});
  			}
  		});
+diff --git a/tools/ui/src/routes/models/+page.svelte b/tools/ui/src/routes/models/+page.svelte
+index eb65c75dc..815792cca 100644
+--- a/tools/ui/src/routes/models/+page.svelte
++++ b/tools/ui/src/routes/models/+page.svelte
+@@ -42,7 +42,7 @@
+ 			>
+ 				<DISCOVER_ICON class="h-3.5 w-3.5" />
+ 
+-				Discover Models
++				发现模型
+ 			</Button>
+ 		{/if}
+ 	</div>
 diff --git a/tools/ui/src/routes/search/+page.svelte b/tools/ui/src/routes/search/+page.svelte
-index 5b68d26..ee1c58d 100644
+index cd4626881..2a3fd7bbc 100644
 --- a/tools/ui/src/routes/search/+page.svelte
 +++ b/tools/ui/src/routes/search/+page.svelte
-@@ -37,7 +37,7 @@
+@@ -41,7 +41,7 @@
  
  		if (!conversation) return;
  
@@ -8579,7 +8581,7 @@ index 5b68d26..ee1c58d 100644
  
  		if (newName && newName.trim()) {
  			await conversationsStore.updateConversationName(id, newName.trim());
-@@ -72,7 +72,7 @@
+@@ -88,7 +88,7 @@
  </script>
  
  <svelte:head>
@@ -8588,7 +8590,7 @@ index 5b68d26..ee1c58d 100644
  </svelte:head>
  
  <div class="fixed top-0 z-10 left-0 right-0 p-2">
-@@ -81,7 +81,7 @@
+@@ -97,7 +97,7 @@
  		bind:value={searchQuery}
  		autofocus
  		onClose={handleBack}

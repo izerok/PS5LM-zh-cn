@@ -1,4 +1,5 @@
 diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
+index cffd083d3..5571c31ef 100644
 --- a/src/llama-graph.cpp
 +++ b/src/llama-graph.cpp
 @@ -65,6 +65,109 @@ static bool can_reuse_kq_mask(
@@ -111,7 +112,7 @@ diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
  // impl
  
  void llm_graph_input_embd::set_input(const llama_ubatch * ubatch) {
-@@ -547,9 +650,7 @@ void llm_graph_input_attn_kv::set_input(const llama_ubatch * ubatch) {
+@@ -551,9 +654,7 @@ void llm_graph_input_attn_kv::set_input(const llama_ubatch * ubatch) {
  
      // the mask is left unallocated when the graph only stores K/V without attending
      // (e.g. DFlash's KV-injection pass)
@@ -122,7 +123,7 @@ diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
  
      if (self_k_rot && self_k_rot->buffer) {
          mctx->set_input_k_rot(self_k_rot);
-@@ -570,7 +671,7 @@ bool llm_graph_input_attn_kv::can_reuse(const llm_graph_params & params) {
+@@ -574,7 +675,7 @@ bool llm_graph_input_attn_kv::can_reuse(const llm_graph_params & params) {
      res &= self_k_idxs->ne[0] == params.ubatch.n_tokens;
    //res &= self_v_idxs->ne[0] == params.ubatch.n_tokens; // TODO: need to move this to the unified cache and check there
  
@@ -131,16 +132,18 @@ diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
  
      return res;
  }
-@@ -1164,7 +1265,7 @@ void llm_graph_input_mem_hybrid::set_input(const llama_ubatch * ubatch) {
-     mctx->get_attn()->set_input_k_idxs(inp_attn->self_k_idxs, ubatch);
+@@ -1172,9 +1273,7 @@ void llm_graph_input_mem_hybrid::set_input(const llama_ubatch * ubatch) {
      mctx->get_attn()->set_input_v_idxs(inp_attn->self_v_idxs, ubatch);
  
--    mctx->get_attn()->set_input_kq_mask(inp_attn->self_kq_mask, ubatch, cparams.causal_attn);
+     // leave the mask unallocated if all attention layers have their own (e.g. qwen4exp QSA)
+-    if (inp_attn->self_kq_mask->buffer) {
+-        mctx->get_attn()->set_input_kq_mask(inp_attn->self_kq_mask, ubatch, cparams.causal_attn);
+-    }
 +    set_input_attn_kv_mask(inp_attn.get(), mctx->get_attn(), ubatch, cparams);
  
      if (inp_attn->self_k_rot) {
          mctx->get_attn()->set_input_k_rot(inp_attn->self_k_rot);
-@@ -1197,7 +1298,7 @@ bool llm_graph_input_mem_hybrid::can_reuse(const llm_graph_params & params) {
+@@ -1207,7 +1306,7 @@ bool llm_graph_input_mem_hybrid::can_reuse(const llm_graph_params & params) {
      res &= inp_attn->self_k_idxs->ne[0] == params.ubatch.n_tokens;
    //res &= inp_attn->self_v_idxs->ne[0] == params.ubatch.n_tokens; // TODO: need to move this to the unified cache and check there
  
@@ -149,7 +152,7 @@ diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
  
      res &= inp_rs->s_copy->ne[0] == mctx->get_recr()->get_n_rs();
  
-@@ -3191,8 +3292,12 @@ static std::unique_ptr<llm_graph_input_attn_kv> build_attn_inp_kv_impl(
+@@ -3210,8 +3309,12 @@ static std::unique_ptr<llm_graph_input_attn_kv> build_attn_inp_kv_impl(
          inp->self_k_idxs = mctx_cur->build_input_k_idxs(ctx0, ubatch);
          inp->self_v_idxs = mctx_cur->build_input_v_idxs(ctx0, ubatch);
  
@@ -165,6 +168,7 @@ diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
  
      inp->self_k_rot = mctx_cur->build_input_k_rot(ctx0);
 diff --git a/src/llama-graph.h b/src/llama-graph.h
+index c1a7d36ee..68618e986 100644
 --- a/src/llama-graph.h
 +++ b/src/llama-graph.h
 @@ -364,6 +364,10 @@ public:
@@ -179,9 +183,10 @@ diff --git a/src/llama-graph.h b/src/llama-graph.h
      ggml_tensor * self_k_rot = nullptr;
      ggml_tensor * self_v_rot = nullptr;
 diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
+index 41decfde6..1f5e30725 100644
 --- a/src/llama-kv-cache.cpp
 +++ b/src/llama-kv-cache.cpp
-@@ -385,6 +385,7 @@ llama_kv_cache::llama_kv_cache(
+@@ -370,6 +370,7 @@ llama_kv_cache::llama_kv_cache(
      }
  
      init_attn_rot_dev();
@@ -189,7 +194,7 @@ diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
  
      const char * LLAMA_KV_CACHE_DEBUG = getenv("LLAMA_KV_CACHE_DEBUG");
      debug = LLAMA_KV_CACHE_DEBUG ? atoi(LLAMA_KV_CACHE_DEBUG) : 0;
-@@ -1885,6 +1886,88 @@ void llama_kv_cache::set_input_kq_mask(ggml_tensor * dst, const llama_ubatch * u
+@@ -1858,6 +1859,88 @@ void llama_kv_cache::set_input_kq_mask(ggml_tensor * dst, const llama_ubatch * u
      //LLAMA_LOG_ERROR("%s: kq mask time: %0.3f ms\n", __func__, (t_end - t_start)/1000.0);
  }
  
@@ -278,7 +283,7 @@ diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
  void llama_kv_cache::set_input_pos_bucket(ggml_tensor * dst, const llama_ubatch * ubatch) const {
      const int64_t n_tokens = ubatch->n_tokens;
  
-@@ -3040,6 +3123,14 @@ void llama_kv_cache_context::set_input_pos_bucket(ggml_tensor * dst, const llama
+@@ -3013,6 +3096,14 @@ void llama_kv_cache_context::set_input_pos_bucket(ggml_tensor * dst, const llama
      kv->set_input_pos_bucket(dst, ubatch);
  }
  
@@ -294,6 +299,7 @@ diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
      kv->set_input_k_rot(dst);
  }
 diff --git a/src/llama-kv-cache.h b/src/llama-kv-cache.h
+index d8b631b48..707fa29c5 100644
 --- a/src/llama-kv-cache.h
 +++ b/src/llama-kv-cache.h
 @@ -236,6 +236,11 @@ public:
@@ -308,7 +314,7 @@ diff --git a/src/llama-kv-cache.h b/src/llama-kv-cache.h
      void set_input_k_rot(ggml_tensor * dst) const;
      void set_input_v_rot(ggml_tensor * dst) const;
  
-@@ -300,6 +305,11 @@ private:
+@@ -297,6 +302,11 @@ private:
  
      void init_attn_rot_dev();
  
@@ -320,7 +326,7 @@ diff --git a/src/llama-kv-cache.h b/src/llama-kv-cache.h
      // env: LLAMA_KV_CACHE_DEBUG
      int debug = 0;
  
-@@ -443,6 +453,9 @@ public:
+@@ -440,6 +450,9 @@ public:
      void set_input_kq_mask   (ggml_tensor * dst, const llama_ubatch * ubatch, bool causal_attn) const;
      void set_input_pos_bucket(ggml_tensor * dst, const llama_ubatch * ubatch) const;
  
