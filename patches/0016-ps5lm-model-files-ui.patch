@@ -1,0 +1,651 @@
+diff --git a/tools/ui/src/lib/constants/api-endpoints.constants.ts b/tools/ui/src/lib/constants/api-endpoints.constants.ts
+index 2f6efb9..b307084 100644
+--- a/tools/ui/src/lib/constants/api-endpoints.constants.ts
++++ b/tools/ui/src/lib/constants/api-endpoints.constants.ts
+@@ -8,6 +8,21 @@ export const API_MODELS = {
+ 	UNLOAD: '/models/unload'
+ };
+ 
++// PS5LM model files manager: list / upload / delete / rename / switch the
++// .gguf files in the app's models folder (no auth, LAN only)
++export const API_PS5LM_MODEL_FILES = {
++	/** List the model files and the free space (GET) */
++	LIST: '/ps5lm/models',
++	/** Upload one file, raw body, name in the query string (POST) */
++	UPLOAD: '/ps5lm/models/upload',
++	/** Delete one file (DELETE) */
++	DELETE: '/ps5lm/models',
++	/** Rename one file (POST) */
++	RENAME: '/ps5lm/models/rename',
++	/** Switch the running model (POST, restarts the app) */
++	SWITCH: '/ps5lm/models/switch'
++} as const;
++
+ // chat completion routes, the control route drives realtime inference (e.g. end reasoning)
+ export const API_CHAT = {
+ 	COMPLETIONS: './v1/chat/completions',
+diff --git a/tools/ui/src/lib/constants/routes.constants.ts b/tools/ui/src/lib/constants/routes.constants.ts
+index 9a475a1..8a2cbcd 100644
+--- a/tools/ui/src/lib/constants/routes.constants.ts
++++ b/tools/ui/src/lib/constants/routes.constants.ts
+@@ -15,6 +15,8 @@ export const ROUTES = {
+ 	MCP_SERVERS: '#/mcp-servers',
+ 	/** Models manager. */
+ 	MODELS: '#/models',
++	/** Model files manager (PS5LM: the .gguf files in the app's models folder). */
++	MODEL_FILES: '#/model-files',
+ 	/** Search — mobile-only full-page conversation search. */
+ 	SEARCH: '#/search',
+ 	/** Root — start of the app. */
+@@ -23,3 +25,6 @@ export const ROUTES = {
+ 
+ /** SvelteKit route id of the models manager, as `page.route.id` reports it. */
+ export const MODELS_ROUTE_ID = '/models';
++
++/** SvelteKit route id of the model files manager, as `page.route.id` reports it. */
++export const MODEL_FILES_ROUTE_ID = '/model-files';
+diff --git a/tools/ui/src/lib/constants/ui.constants.ts b/tools/ui/src/lib/constants/ui.constants.ts
+index 4b095ff..2df6c1e 100644
+--- a/tools/ui/src/lib/constants/ui.constants.ts
++++ b/tools/ui/src/lib/constants/ui.constants.ts
+@@ -5,8 +5,8 @@ import {
+ 	SHORTCUT_SEARCH,
+ 	SHORTCUT_SETTINGS
+ } from './keyboard-shortcuts.constants';
+-import { MODELS_ROUTE_ID } from './routes.constants';
+-import { Search, Settings, SquarePen } from '@lucide/svelte';
++import { MODELS_ROUTE_ID, MODEL_FILES_ROUTE_ID, ROUTES } from './routes.constants';
++import { Folder, Search, Settings, SquarePen } from '@lucide/svelte';
+ import McpLogo from '$lib/components/app/mcp/McpLogo.svelte';
+ import { SidebarAction, ToolSource } from '$lib/enums';
+ import type { DesktopIconStripItem } from '$lib/types';
+@@ -107,6 +107,12 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
+ 		keys: SHORTCUT_MODELS,
+ 		tooltip: '模型'
+ 	},
++	{
++		activeRouteId: MODEL_FILES_ROUTE_ID,
++		icon: Folder,
++		route: ROUTES.MODEL_FILES,
++		tooltip: '模型文件'
++	},
+ 	{
+ 		action: SidebarAction.MCP,
+ 		icon: McpLogo,
+diff --git a/tools/ui/src/lib/services/index.ts b/tools/ui/src/lib/services/index.ts
+index a8072e5..290482b 100644
+--- a/tools/ui/src/lib/services/index.ts
++++ b/tools/ui/src/lib/services/index.ts
+@@ -147,6 +147,15 @@ export { ConversationTransferService } from './conversation-transfer.service';
+  */
+ export { ModelsService } from './models.service';
+ 
++/**
++ * **Ps5lmModelFilesService** - PS5LM model files manager API layer
++ *
++ * Wraps the /ps5lm/models endpoints (list, upload, delete, rename, switch)
++ * added by the fork's 0015 patch. Only active on the PS5LM app; the plain
++ * llama-server answers 501.
++ */
++export { Ps5lmModelFilesService } from './ps5lm-model-files.service';
++
+ /**
+  * **HuggingFaceService** - Hugging Face Hub browsing and searching
+  *
+diff --git a/tools/ui/src/lib/services/ps5lm-model-files.service.ts b/tools/ui/src/lib/services/ps5lm-model-files.service.ts
+new file mode 100644
+index 0000000..97ef1e7
+--- /dev/null
++++ b/tools/ui/src/lib/services/ps5lm-model-files.service.ts
+@@ -0,0 +1,149 @@
++/**
++ * Ps5lmModelFilesService - PS5LM model files manager API layer
++ *
++ * Wraps the /ps5lm/models endpoints (list, upload, delete, rename, switch).
++ * Only active on the PS5LM app (the plain llama-server answers 501).
++ * No reactive state; consumed by the model files page.
++ */
++
++import { base } from '$app/paths';
++import { API_PS5LM_MODEL_FILES } from '$lib/constants';
++import { ApiError, apiDelete, apiFetch, apiPost } from '$lib/utils';
++import { getAuthHeaders } from '$lib/utils/api-headers';
++
++export interface Ps5lmModelFileEntry {
++	name: string;
++	size_bytes: number;
++	is_mmproj: boolean;
++	loadable: boolean;
++	mmproj: string | null;
++}
++
++export interface Ps5lmModelFilesList {
++	models_dir: string;
++	free_bytes: number | null;
++	total_bytes: number | null;
++	files: Ps5lmModelFileEntry[];
++}
++
++export class Ps5lmModelFilesService {
++	/**
++	 * List the .gguf files in the app's models folder, with the free space.
++	 */
++	static async list(): Promise<Ps5lmModelFilesList> {
++		return apiFetch<Ps5lmModelFilesList>(API_PS5LM_MODEL_FILES.LIST);
++	}
++
++	/**
++	 * Delete one file: DELETE /ps5lm/models/<name>.
++	 */
++	static async delete(name: string): Promise<{ deleted: string }> {
++		return apiDelete<{ deleted: string }>(
++			`${API_PS5LM_MODEL_FILES.DELETE}/${encodeURIComponent(name)}`
++		);
++	}
++
++	/**
++	 * Rename one file: POST /ps5lm/models/rename { from, to }.
++	 */
++	static async rename(from: string, to: string): Promise<{ from: string; to: string }> {
++		return apiPost<{ from: string; to: string }, { from: string; to: string }>(
++			API_PS5LM_MODEL_FILES.RENAME,
++			{ from, to }
++		);
++	}
++
++	/**
++	 * Switch the running model: POST /ps5lm/models/switch { name }.
++	 * The app restarts on the new model, so the page goes away after this.
++	 */
++	static async switch(name: string): Promise<{ restarting: boolean; model: string }> {
++		return apiPost<{ restarting: boolean; model: string }, { name: string }>(
++			API_PS5LM_MODEL_FILES.SWITCH,
++			{ name }
++		);
++	}
++
++	/**
++	 * Upload one .gguf file, raw body, name in the query string.
++	 * fetch has no upload progress, so this goes through XMLHttpRequest with
++	 * the same auth headers apiFetch would send; the server streams the body
++	 * straight to disk, it never sits in memory whole.
++	 */
++	static upload(
++		file: File,
++		onProgress: (loaded: number, total: number) => void
++	): Promise<Ps5lmModelFileEntry> {
++		return new Promise((resolve, reject) => {
++			const xhr = new XMLHttpRequest();
++
++			xhr.open(
++				'POST',
++				`${base}${API_PS5LM_MODEL_FILES.UPLOAD}?name=${encodeURIComponent(file.name)}`
++			);
++			xhr.setRequestHeader('Content-Type', 'application/octet-stream');
++
++			for (const [key, value] of Object.entries(getAuthHeaders())) {
++				xhr.setRequestHeader(key, value);
++			}
++
++			xhr.upload.onprogress = (event) => {
++				if (event.lengthComputable) {
++					onProgress(event.loaded, event.total);
++				}
++			};
++
++			xhr.onload = () => {
++				if (xhr.status >= 200 && xhr.status < 300) {
++					try {
++						resolve(JSON.parse(xhr.responseText) as Ps5lmModelFileEntry);
++					} catch {
++						reject(new Error('上传成功，但服务器返回无法解析'));
++					}
++
++					return;
++				}
++
++				reject(new Error(Ps5lmModelFilesService.errorMessage(xhr.responseText, xhr.status)));
++			};
++
++			xhr.onerror = () => reject(new Error('网络错误，上传中断'));
++			xhr.onabort = () => reject(new Error('上传已取消'));
++
++			xhr.send(file);
++		});
++	}
++
++	/**
++	 * The server answers errors as {"error": {"message": "..."}}; fall back to
++	 * the status when the body is not that shape.
++	 */
++	static errorMessage(responseText: string, status: number): string {
++		try {
++			const data = JSON.parse(responseText) as { error?: { message?: string } };
++
++			if (data.error?.message) {
++				return data.error.message;
++			}
++		} catch {
++			// not JSON, fall through to the status below
++		}
++
++		return `请求失败（${status}）`;
++	}
++
++	/**
++	 * ApiError already carries the server message; anything else gets its own.
++	 */
++	static messageOf(error: unknown): string {
++		if (error instanceof ApiError) {
++			return error.message;
++		}
++
++		if (error instanceof Error) {
++			return error.message;
++		}
++
++		return '请求失败';
++	}
++}
+diff --git a/tools/ui/src/routes/model-files/+page.svelte b/tools/ui/src/routes/model-files/+page.svelte
+new file mode 100644
+index 0000000..05738dc
+--- /dev/null
++++ b/tools/ui/src/routes/model-files/+page.svelte
+@@ -0,0 +1,386 @@
++<script lang="ts">
++	import { onMount } from 'svelte';
++	import DialogConfirmation from '$lib/components/app/dialogs/DialogConfirmation.svelte';
++	import { Button } from '$lib/components/ui/button';
++	import { PropsService, Ps5lmModelFilesService } from '$lib/services';
++	import type {
++		Ps5lmModelFileEntry,
++		Ps5lmModelFilesList
++	} from '$lib/services/ps5lm-model-files.service';
++	import { ApiError, formatFileSize } from '$lib/utils';
++
++	let loading = $state(true);
++	let error = $state<string | null>(null);
++	let notice = $state<string | null>(null);
++	let list = $state<Ps5lmModelFilesList | null>(null);
++	let currentModelName = $state<string | null>(null);
++
++	let uploading = $state(false);
++	let uploadName = $state('');
++	let uploadProgress = $state(0);
++	let uploadTotal = $state(0);
++	let fileInput: HTMLInputElement | undefined = $state();
++
++	// the row an action (switch / rename / delete) is running on, if any
++	let busyName = $state<string | null>(null);
++	let renamingName = $state<string | null>(null);
++	let renameValue = $state('');
++	let deleteName = $state<string | null>(null);
++	let switchingName = $state<string | null>(null);
++
++	const files = $derived(list?.files ?? []);
++	const freeText = $derived(list?.free_bytes != null ? formatFileSize(list.free_bytes) : '未知');
++	const totalText = $derived(list?.total_bytes != null ? formatFileSize(list.total_bytes) : null);
++
++	function isCurrent(entry: Ps5lmModelFileEntry): boolean {
++		return currentModelName !== null && entry.name === currentModelName;
++	}
++
++	async function refresh(): Promise<void> {
++		loading = true;
++		error = null;
++
++		try {
++			const [filesList, props] = await Promise.all([
++				Ps5lmModelFilesService.list(),
++				PropsService.fetch()
++			]);
++
++			list = filesList;
++
++			// model_path is a full path; the running model is the entry whose
++			// file name matches its last segment
++			const path = props.model_path ?? '';
++			const segments = path.split('/').filter(Boolean);
++			currentModelName = segments.length > 0 ? segments[segments.length - 1] : null;
++		} catch (err) {
++			if (err instanceof ApiError && err.status === 501) {
++				error = '当前服务不支持模型文件管理（需要 PS5LM 版）';
++			} else {
++				error = Ps5lmModelFilesService.messageOf(err);
++			}
++		} finally {
++			loading = false;
++		}
++	}
++
++	onMount(() => {
++		void refresh();
++	});
++
++	function pickFile(): void {
++		fileInput?.click();
++	}
++
++	async function onFilePicked(event: Event): Promise<void> {
++		const input = event.target as HTMLInputElement;
++		const file = input.files?.[0];
++
++		// clear so picking the same file again still fires the change event
++		input.value = '';
++
++		if (!file) {
++			return;
++		}
++
++		if (!file.name.toLowerCase().endsWith('.gguf')) {
++			error = '只接受 .gguf 文件';
++			return;
++		}
++
++		uploading = true;
++		uploadName = file.name;
++		uploadProgress = 0;
++		uploadTotal = file.size;
++		error = null;
++		notice = null;
++
++		try {
++			const entry = await Ps5lmModelFilesService.upload(file, (loaded, total) => {
++				uploadProgress = total > 0 ? loaded / total : 0;
++			});
++
++			notice = `已上传 ${entry.name}`;
++			await refresh();
++		} catch (err) {
++			error = Ps5lmModelFilesService.messageOf(err);
++		} finally {
++			uploading = false;
++		}
++	}
++
++	async function onSwitch(entry: Ps5lmModelFileEntry): Promise<void> {
++		if (busyName !== null || uploading) {
++			return;
++		}
++
++		busyName = entry.name;
++		error = null;
++		notice = null;
++
++		try {
++			await Ps5lmModelFilesService.switch(entry.name);
++			switchingName = entry.name;
++		} catch (err) {
++			// the server writes the switch request before answering, so a
++			// dropped connection here usually means the app is already
++			// restarting underneath; a real server error still reports itself
++			if (err instanceof ApiError) {
++				error = Ps5lmModelFilesService.messageOf(err);
++			} else {
++				switchingName = entry.name;
++			}
++		} finally {
++			busyName = null;
++		}
++	}
++
++	function startRename(entry: Ps5lmModelFileEntry): void {
++		renamingName = entry.name;
++		renameValue = entry.name;
++	}
++
++	async function confirmRename(entry: Ps5lmModelFileEntry): Promise<void> {
++		const to = renameValue.trim();
++
++		if (!to || to === entry.name) {
++			renamingName = null;
++			return;
++		}
++
++		busyName = entry.name;
++		error = null;
++		notice = null;
++
++		try {
++			await Ps5lmModelFilesService.rename(entry.name, to);
++			notice = `已重命名为 ${to}`;
++			renamingName = null;
++			await refresh();
++		} catch (err) {
++			error = Ps5lmModelFilesService.messageOf(err);
++		} finally {
++			busyName = null;
++		}
++	}
++
++	function askDelete(entry: Ps5lmModelFileEntry): void {
++		deleteName = entry.name;
++	}
++
++	async function confirmDelete(): Promise<void> {
++		const name = deleteName;
++
++		deleteName = null;
++
++		if (!name || busyName !== null || uploading) {
++			return;
++		}
++
++		busyName = name;
++		error = null;
++		notice = null;
++
++		try {
++			await Ps5lmModelFilesService.delete(name);
++			notice = `已删除 ${name}`;
++			await refresh();
++		} catch (err) {
++			error = Ps5lmModelFilesService.messageOf(err);
++		} finally {
++			busyName = null;
++		}
++	}
++</script>
++
++<div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
++	<h1 class="text-foreground text-2xl font-semibold">模型文件</h1>
++	<p class="text-muted-foreground mt-1 text-sm">
++		管理应用模型目录里的 .gguf 文件。切换模型会重启应用，重启后请重新打开页面。
++	</p>
++
++	{#if error}
++		<div
++			class="mt-4 rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive"
++		>
++			{error}
++		</div>
++	{/if}
++
++	{#if notice}
++		<div
++			class="mt-4 rounded-md border border-green-500/50 bg-green-500/10 px-4 py-3 text-sm text-green-700 dark:text-green-300"
++		>
++			{notice}
++		</div>
++	{/if}
++
++	{#if switchingName}
++		<div
++			class="mt-4 rounded-md border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300"
++		>
++			正在切换到 {switchingName}，应用即将重启。重启完成后请重新打开页面。
++		</div>
++	{/if}
++
++	<div class="mt-6 flex flex-wrap items-center gap-3">
++		<input
++			type="file"
++			accept=".gguf"
++			class="hidden"
++			bind:this={fileInput}
++			onchange={onFilePicked}
++		/>
++		<Button onclick={pickFile} disabled={uploading || switchingName !== null}>上传模型文件</Button>
++		<Button variant="outline" onclick={refresh} disabled={uploading || loading}>刷新</Button>
++		{#if list}
++			<span class="text-muted-foreground text-sm">
++				剩余空间：{freeText}{totalText ? `（共 ${totalText}）` : ''}
++			</span>
++		{/if}
++	</div>
++
++	{#if uploading}
++		<div class="mt-4 rounded-md border px-4 py-3">
++			<p class="text-sm">
++				正在上传 {uploadName}（{formatFileSize(uploadTotal)}），请勿关闭页面……
++			</p>
++			<div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
++				<div
++					class="h-full rounded-full bg-primary transition-[width]"
++					style="width: {Math.round(uploadProgress * 100)}%"
++				></div>
++			</div>
++			<p class="text-muted-foreground mt-1 text-xs">
++				{Math.round(uploadProgress * 100)}%
++			</p>
++		</div>
++	{/if}
++
++	{#if loading}
++		<p class="text-muted-foreground mt-6 text-sm">正在加载……</p>
++	{:else if list}
++		{#if currentModelName}
++			<p class="mt-6 text-sm">
++				当前模型：<span class="font-mono">{currentModelName}</span>
++			</p>
++		{/if}
++
++		<p class="text-muted-foreground mt-1 font-mono text-xs">
++			{list.models_dir}
++		</p>
++
++		{#if files.length === 0}
++			<p class="text-muted-foreground mt-6 text-sm">目录中还没有 .gguf 文件。</p>
++		{:else}
++			<ul class="mt-4 divide-y rounded-md border">
++				{#each files as entry (entry.name)}
++					<li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
++						<div class="min-w-0 flex-1">
++							{#if renamingName === entry.name}
++								<div class="flex flex-wrap items-center gap-2">
++									<input
++										type="text"
++										class="bg-background min-w-0 flex-1 rounded-md border px-2 py-1 text-sm"
++										bind:value={renameValue}
++										onkeydown={(event) => {
++											if (event.key === 'Enter') {
++												void confirmRename(entry);
++											} else if (event.key === 'Escape') {
++												renamingName = null;
++											}
++										}}
++									/>
++									<Button
++										size="sm"
++										onclick={() => void confirmRename(entry)}
++										disabled={busyName !== null}
++									>
++										保存
++									</Button>
++									<Button
++										size="sm"
++										variant="outline"
++										onclick={() => {
++											renamingName = null;
++										}}
++									>
++										取消
++									</Button>
++								</div>
++							{:else}
++								<p class="font-mono text-sm break-all">{entry.name}</p>
++								<p class="text-muted-foreground mt-0.5 text-xs">
++									{formatFileSize(entry.size_bytes)}
++									{#if entry.is_mmproj}
++										· mmproj（视觉投影文件，不可单独加载）
++									{:else if !entry.loadable}
++										· 分片文件（不可单独加载）
++									{:else if entry.mmproj}
++										· 配对 mmproj：{entry.mmproj}
++									{:else}
++										· 无配对 mmproj（纯文本模型）
++									{/if}
++									{#if isCurrent(entry)}
++										· 当前使用中
++									{/if}
++								</p>
++							{/if}
++						</div>
++						{#if renamingName !== entry.name}
++							<div class="flex items-center gap-2">
++								{#if !isCurrent(entry) && entry.loadable}
++									<Button
++										size="sm"
++										onclick={() => void onSwitch(entry)}
++										disabled={busyName !== null || uploading}
++									>
++										切换
++									</Button>
++								{/if}
++								{#if !isCurrent(entry)}
++									<Button
++										size="sm"
++										variant="outline"
++										onclick={() => startRename(entry)}
++										disabled={busyName !== null || uploading}
++									>
++										重命名
++									</Button>
++									<Button
++										size="sm"
++										variant="destructive"
++										onclick={() => askDelete(entry)}
++										disabled={busyName !== null || uploading}
++									>
++										删除
++									</Button>
++								{/if}
++							</div>
++						{/if}
++					</li>
++				{/each}
++			</ul>
++		{/if}
++	{/if}
++</div>
++
++<DialogConfirmation
++	bind:open={
++		() => deleteName !== null,
++		(value) => {
++			if (!value) {
++				deleteName = null;
++			}
++		}
++	}
++	title="删除模型文件"
++	description={deleteName ? `确定删除 ${deleteName} 吗？删除后无法恢复。` : ''}
++	confirmText="删除"
++	cancelText="取消"
++	variant="destructive"
++	onConfirm={() => void confirmDelete()}
++	onCancel={() => {
++		deleteName = null;
++	}}
++/>
+diff --git a/tools/ui/src/routes/model-files/+page.ts b/tools/ui/src/routes/model-files/+page.ts
+new file mode 100644
+index 0000000..3be3d5a
+--- /dev/null
++++ b/tools/ui/src/routes/model-files/+page.ts
+@@ -0,0 +1,4 @@
++import type { PageLoad } from './$types';
++import { loadAppRoute } from '$lib/stores/init';
++
++export const load: PageLoad = ({ fetch }) => loadAppRoute(fetch);

@@ -1,0 +1,602 @@
+diff --git a/tools/server/server-context.h b/tools/server/server-context.h
+index a88e1dd..2132a39 100644
+--- a/tools/server/server-context.h
++++ b/tools/server/server-context.h
+@@ -105,6 +105,12 @@ struct server_routes {
+         this->meta = std::make_unique<server_context_meta>(ctx_server.get_meta());
+     }
+ 
++    // PS5LM: path of the model the server currently has loaded, or empty when
++    // none is loaded (meta is refreshed after each load, see update_meta).
++    std::string loaded_model_path() const {
++        return meta ? meta->model_path : std::string();
++    }
++
+     // handlers using lambda function, so that they can capture `this` without `std::bind`
+     // they won't be called until ctx_http.is_ready is set to true
+     server_http_context::handler_t get_health;
+diff --git a/tools/server/server-http.cpp b/tools/server/server-http.cpp
+index ade1c4e..89214c0 100644
+--- a/tools/server/server-http.cpp
++++ b/tools/server/server-http.cpp
+@@ -15,6 +15,7 @@
+ #include <mutex>
+ #include <cerrno>
+ #include <cstdio>
++#include <cstdlib>
+ #include <sys/stat.h>
+ 
+ //
+@@ -293,6 +294,18 @@ bool server_http_context::init_listener(const common_params & params) {
+         }
+     });
+ 
++    // PS5LM: the model-file upload streams multi-gigabyte GGUF files through
++    // this same server, and httplib enforces payload_max_length_ (100 MB by
++    // default) even on content-reader routes. Raise it only when the app runs
++    // under PS5LM (PS5LM_DATA_ROOT is set by the app before the server
++    // starts); a plain llama-server keeps the 100 MB default. This also lifts
++    // the cap for the multipart endpoints, which buffer in memory - same
++    // LAN-trust model as the unauthenticated management endpoints.
++    if (std::getenv("PS5LM_DATA_ROOT") != nullptr) {
++        srv->set_payload_max_length(16ull << 30);
++        SRV_INF("%s", "PS5LM: model-file upload enabled, payload limit 16 GiB\n");
++    }
++
+     if (params.api_keys.size() == 1) {
+         const auto key = params.api_keys[0];
+         const std::string substr = key.substr(std::max(static_cast<int>(key.length() - 4), 0));
+@@ -845,6 +858,24 @@ void server_http_context::post(const std::string & path, const server_http_conte
+     }
+ }
+ 
++void server_http_context::post_stream(const std::string & path, const server_http_context::stream_handler_t & handler) const {
++    const std::string full_path = path_prefix + path;
++    for (const auto & srv : pimpl->servers) {
++        srv->Post(full_path, [handler](const httplib::Request & req, httplib::Response & res, const httplib::ContentReader & reader) {
++            // same activity feed as post(), but the body is streamed and never
++            // sits in memory, so there is nothing to hand to the hook
++            const int activity = ps5lm_activity_begin ? ps5lm_activity_next++ : -1;
++            if (activity >= 0) {
++                ps5lm_activity_begin(activity, "POST", req.path.c_str(), req.remote_addr.c_str(), "", 0);
++            }
++            handler(req, res, reader);
++            if (activity >= 0 && ps5lm_activity_end) {
++                ps5lm_activity_end(activity, res.status);
++            }
++        });
++    }
++}
++
+ void server_http_context::ws(const std::string & path, const server_http_context::ws_handler_t & handler) const {
+     const std::string full_path = path_prefix + path;
+ 
+diff --git a/tools/server/server-http.h b/tools/server/server-http.h
+index d123535..809ffc3 100644
+--- a/tools/server/server-http.h
++++ b/tools/server/server-http.h
+@@ -12,6 +12,13 @@
+ 
+ struct common_params;
+ 
++// httplib types, forward-declared: only server-http.cpp includes the header
++namespace httplib {
++class Request;
++class Response;
++class ContentReader;
++} // namespace httplib
++
+ // generator-like API for HTTP response generation
+ // this object response with one of the 2 modes:
+ // 1) normal response: `data` contains the full response body
+@@ -105,6 +112,15 @@ struct server_http_context {
+     void del(const std::string & path, const handler_t & handler) const;
+     void ws(const std::string & path, const ws_handler_t & handler) const;
+ 
++    // PS5LM: a POST route whose body is streamed to the handler in chunks
++    // instead of being buffered in memory first (post() buffers multipart
++    // bodies whole, which a multi-gigabyte model upload cannot afford).
++    // The handler gets the raw httplib request/response and a content reader
++    // and must read the body itself; it must never throw.
++    // (httplib types are only forward-declared here; the .cpp includes them.)
++    using stream_handler_t = std::function<void(const httplib::Request &, httplib::Response &, const httplib::ContentReader &)>;
++    void post_stream(const std::string & path, const stream_handler_t & handler) const;
++
+     // Register the Google Cloud Platform (Vertex AI) compat (AIP_PREDICT_ROUTE env var, or /predict)
+     // Must be called AFTER all other API routes are registered
+     void register_gcp_compat() const;
+diff --git a/tools/server/server.cpp b/tools/server/server.cpp
+index 1a6e67e..9c04137 100644
+--- a/tools/server/server.cpp
++++ b/tools/server/server.cpp
+@@ -13,12 +13,22 @@
+ #include "llama.h"
+ #include "log.h"
+ 
++#include <algorithm>
+ #include <atomic>
++#include <cctype>
++#include <cerrno>
+ #include <clocale>
++#include <cstdio>
++#include <cstdlib>
+ #include <exception>
++#include <filesystem>
++#include <fstream>
++#include <mutex>
+ #include <signal.h>
+ #include <thread> // for std::thread::hardware_concurrency
+ 
++#include <cpp-httplib/httplib.h>
++
+ #if defined(_WIN32)
+ #include <windows.h>
+ #endif
+@@ -167,6 +177,457 @@ static bool server_prepare_params(common_params & params, server_role_type role_
+ }
+ 
+ // the API of every server; a router points the handlers in routes at its proxies before calling this
++//
++// PS5LM model files: manage the .gguf files in the app's models folder from
++// the browser UI. Only active when PS5LM_DATA_ROOT is set by the app (the
++// plain llama-server answers 501). No authentication by design, same as the
++// rest of this server when it runs without an API key; LAN only.
++//
++// Writes stay inside $PS5LM_DATA_ROOT/models. Uploads stream straight to
++// disk through the content reader, never through memory.
++namespace ps5lm_model_files {
++
++static const char * kDataRootEnv = "PS5LM_DATA_ROOT";
++static const char * kSwitchFile  = "switch-request.txt";
++static const char * kChoiceFile  = "model.txt";
++// httplib still enforces its payload cap on content-reader routes; the raise
++// in server-http.cpp matches this, so a legitimate upload never trips it.
++static constexpr uint64_t kMaxUploadBytes = 16ull << 30;
++
++static std::string data_root() {
++    const char * root = std::getenv(kDataRootEnv);
++    return root != nullptr ? root : std::string();
++}
++
++static std::string models_dir() {
++    return data_root() + "/models";
++}
++
++static std::string lower(std::string s) {
++    for (auto & c : s) {
++        c = (char) std::tolower((unsigned char) c);
++    }
++    return s;
++}
++
++// a file name the endpoints accept: a plain .gguf name, nothing that can
++// escape the models folder (no separators, no leading dot, no "..")
++static bool valid_name(const std::string & name) {
++    if (name.empty() || name.size() > 255 || name[0] == '.') {
++        return false;
++    }
++    if (name.find_first_of("/\\") != std::string::npos) {
++        return false;
++    }
++    return name.size() >= 5 && lower(name).compare(name.size() - 5, 5, ".gguf") == 0;
++}
++
++static bool is_mmproj(const std::string & name) {
++    return lower(name).find("mmproj") != std::string::npos;
++}
++
++// a model the server can load: a .gguf that is not a projector and not a
++// later part of a split model (same rules as the app's model scan)
++static bool loadable(const std::string & name) {
++    if (!valid_name(name) || is_mmproj(name)) {
++        return false;
++    }
++    const size_t split = lower(name).find("-of-");
++    return split == std::string::npos || lower(name).find("-00001-of-") != std::string::npos;
++}
++
++// the vision projector for a model, same match as the app's find_mmproj:
++// an "mmproj" .gguf in the same folder whose name, with "mmproj" and the
++// separators set aside, shares the longest start with the model's name
++static std::string mmproj_key(std::string n) {
++    n = lower(n);
++    if (const size_t at = n.find("mmproj"); at != std::string::npos) {
++        n.erase(at, 6);
++    }
++    n.erase(std::remove_if(n.begin(), n.end(), [](char c) { return c == '-' || c == '_' || c == '.'; }), n.end());
++    return n;
++}
++
++static std::string find_mmproj(const std::string & dir, const std::string & model_name) {
++    const std::string want = mmproj_key(model_name);
++    std::string best;
++    size_t best_len = 0;
++    std::error_code ec;
++    for (const auto & e : std::filesystem::directory_iterator(dir, ec)) {
++        const std::string n = e.path().filename().string();
++        if (!is_mmproj(n) || !valid_name(n)) {
++            continue;
++        }
++        const std::string k = mmproj_key(n);
++        size_t common = 0;
++        while (common < k.size() && common < want.size() && k[common] == want[common]) {
++            ++common;
++        }
++        if (common >= 5 && common > best_len) {
++            best = n;
++            best_len = common;
++        }
++    }
++    return best;
++}
++
++static json file_entry(const std::string & dir, const std::string & name) {
++    std::error_code ec;
++    const uint64_t size = std::filesystem::file_size(dir + "/" + name, ec);
++    const bool proj = is_mmproj(name);
++    const std::string paired = proj ? std::string() : find_mmproj(dir, name);
++    return {
++        {"name", name},
++        {"size_bytes", ec ? 0 : size},
++        {"is_mmproj", proj},
++        {"loadable", loadable(name)},
++        {"mmproj", paired.empty() ? json(nullptr) : json(paired)},
++    };
++}
++
++static server_http_res_ptr error_res(int status, const std::string & message) {
++    auto res = std::make_unique<server_http_res>();
++    res->status = status;
++    res->data = safe_json_to_str({{"error", {{"message", message}, {"type", "ps5lm_model_files_error"}, {"code", status}}}});
++    return res;
++}
++
++static server_http_res_ptr unavailable_res() {
++    return error_res(501, "model file management is not available on this server");
++}
++
++static server_http_res_ptr list_models(const server_http_req &) {
++    const std::string root = data_root();
++    if (root.empty()) {
++        return unavailable_res();
++    }
++    const std::string dir = models_dir();
++    json files = json::array();
++    std::error_code ec;
++    std::vector<std::string> names;
++    for (const auto & e : std::filesystem::directory_iterator(dir, ec)) {
++        const std::string n = e.path().filename().string();
++        if (valid_name(n)) {
++            names.push_back(n);
++        }
++    }
++    std::sort(names.begin(), names.end());
++    for (const std::string & n : names) {
++        files.push_back(file_entry(dir, n));
++    }
++    json free_json = nullptr;
++    json total_json = nullptr;
++    ec.clear();
++    const std::filesystem::space_info space = std::filesystem::space(dir, ec);
++    if (!ec) {
++        free_json = space.available;
++        total_json = space.capacity;
++    }
++    auto res = std::make_unique<server_http_res>();
++    res->data = safe_json_to_str({
++        {"models_dir", dir},
++        {"free_bytes", free_json},
++        {"total_bytes", total_json},
++        {"files", files},
++    });
++    return res;
++}
++
++// one upload at a time: the console pool is small and two writers to the
++// same folder invite half-written files
++static std::mutex upload_mutex;
++static bool upload_busy = false;
++
++static void upload_model(const httplib::Request & req, httplib::Response & res, const httplib::ContentReader & reader) {
++    auto fail = [&res](int status, const std::string & message) {
++        res.status = status;
++        res.set_content(
++            safe_json_to_str({{"error", {{"message", message}, {"type", "ps5lm_model_files_error"}, {"code", status}}}}),
++            "application/json; charset=utf-8");
++    };
++
++    const std::string root = data_root();
++    if (root.empty()) {
++        fail(501, "model file management is not available on this server");
++        return;
++    }
++    const std::string name = req.get_param_value("name");
++    if (!valid_name(name)) {
++        fail(400, "invalid file name: a plain .gguf name is required");
++        return;
++    }
++    const std::string len_s = req.get_header_value("Content-Length");
++    if (len_s.empty()) {
++        fail(411, "upload needs a Content-Length header");
++        return;
++    }
++    errno = 0;
++    char * end = nullptr;
++    const unsigned long long declared = std::strtoull(len_s.c_str(), &end, 10);
++    if (errno != 0 || end == len_s.c_str() || *end != '\0') {
++        fail(411, "upload needs a valid Content-Length header");
++        return;
++    }
++    if (declared > kMaxUploadBytes) {
++        fail(413, "file is larger than the 16 GiB upload limit");
++        return;
++    }
++
++    const std::string dir = models_dir();
++    std::error_code ec;
++    std::filesystem::create_directories(dir, ec);
++    ec.clear();
++    const std::filesystem::space_info space = std::filesystem::space(dir, ec);
++    if (ec) {
++        fail(500, "cannot stat the models folder");
++        return;
++    }
++    // keep a little headroom so the drive never fills to the last byte
++    if (declared > space.available || space.available - declared < (1ull << 20)) {
++        fail(507, "not enough free space for this file");
++        return;
++    }
++
++    {
++        std::lock_guard<std::mutex> lock(upload_mutex);
++        if (upload_busy) {
++            fail(409, "another upload is in progress");
++            return;
++        }
++        upload_busy = true;
++    }
++    struct busy_guard {
++        ~busy_guard() {
++            std::lock_guard<std::mutex> lock(upload_mutex);
++            upload_busy = false;
++        }
++    } guard;
++
++    const std::string tmp_path = dir + "/" + name + ".part";
++    const std::string final_path = dir + "/" + name;
++    if (std::filesystem::exists(final_path, ec)) {
++        fail(409, "a file with this name already exists");
++        return;
++    }
++    // a stale temp file from an interrupted upload must not block a retry
++    std::filesystem::remove(tmp_path, ec);
++
++    FILE * file = std::fopen(tmp_path.c_str(), "wb");
++    if (!file) {
++        fail(500, "cannot create the upload file");
++        return;
++    }
++    // stream the body to disk in chunks; the first four bytes must be the GGUF magic
++    bool magic_checked = false;
++    bool magic_ok = false;
++    bool write_failed = false;
++    uint64_t written = 0;
++    std::string head;
++    const bool read_ok = reader([&](const char * data, size_t len) {
++        if (write_failed) {
++            return false;
++        }
++        if (!magic_checked) {
++            head.append(data, len);
++            if (head.size() < 4) {
++                return true; // wait for more bytes
++            }
++            magic_checked = true;
++            if (head.compare(0, 4, "GGUF") != 0) {
++                return false; // not a GGUF file, stop the stream
++            }
++            magic_ok = true;
++            data = head.data();
++            len = head.size();
++        }
++        if (len > 0 && std::fwrite(data, 1, len, file) != len) {
++            write_failed = true;
++            return false;
++        }
++        // free the buffered first chunk only now that it is on disk:
++        // clear() writes a terminator over head[0], which data still points at
++        head.clear();
++        written += len;
++        if (written > declared) {
++            write_failed = true;
++            return false;
++        }
++        return true;
++    });
++    std::fclose(file);
++    if (!read_ok || !magic_checked || !magic_ok || write_failed || written != declared) {
++        std::filesystem::remove(tmp_path, ec);
++        if (magic_checked && !magic_ok) {
++            fail(400, "not a GGUF file");
++        } else if (write_failed) {
++            fail(500, "cannot write the upload file");
++        } else {
++            fail(400, "upload was interrupted");
++        }
++        return;
++    }
++    ec.clear();
++    std::filesystem::rename(tmp_path, final_path, ec);
++    if (ec) {
++        std::filesystem::remove(tmp_path, ec);
++        fail(500, "cannot move the upload into place");
++        return;
++    }
++    res.status = 201;
++    res.set_content(safe_json_to_str(file_entry(dir, name)), "application/json; charset=utf-8");
++}
++
++static server_http_res_ptr delete_model(const server_http_req & req, const server_routes & routes) {
++    const std::string root = data_root();
++    if (root.empty()) {
++        return unavailable_res();
++    }
++    const std::string name = req.get_param("name");
++    if (!valid_name(name)) {
++        return error_res(400, "invalid file name");
++    }
++    const std::string path = models_dir() + "/" + name;
++    if (path == routes.loaded_model_path()) {
++        return error_res(409, "the running model cannot be deleted");
++    }
++    std::error_code ec;
++    if (!std::filesystem::exists(path, ec)) {
++        return error_res(400, "no such file");
++    }
++    if (!std::filesystem::remove(path, ec) || ec) {
++        return error_res(500, "cannot delete the file");
++    }
++    auto res = std::make_unique<server_http_res>();
++    res->data = safe_json_to_str({{"deleted", name}});
++    return res;
++}
++
++static std::string json_string(const json & body, const char * key) {
++    if (!body.is_object() || !body.contains(key) || !body[key].is_string()) {
++        return std::string();
++    }
++    return body[key].get<std::string>();
++}
++
++static server_http_res_ptr rename_model(const server_http_req & req, const server_routes & routes) {
++    const std::string root = data_root();
++    if (root.empty()) {
++        return unavailable_res();
++    }
++    json body;
++    try {
++        body = json::parse(req.body);
++    } catch (const std::exception &) {
++        return error_res(400, "invalid JSON body");
++    }
++    const std::string from = json_string(body, "from");
++    const std::string to = json_string(body, "to");
++    if (!valid_name(from) || !valid_name(to)) {
++        return error_res(400, "invalid file name: plain .gguf names are required");
++    }
++    const std::string from_path = models_dir() + "/" + from;
++    const std::string to_path = models_dir() + "/" + to;
++    if (from_path == routes.loaded_model_path()) {
++        return error_res(409, "the running model cannot be renamed");
++    }
++    std::error_code ec;
++    if (!std::filesystem::exists(from_path, ec)) {
++        return error_res(400, "no such file");
++    }
++    if (std::filesystem::exists(to_path, ec)) {
++        return error_res(409, "a file with the new name already exists");
++    }
++    std::filesystem::rename(from_path, to_path, ec);
++    if (ec) {
++        return error_res(500, "cannot rename the file");
++    }
++    auto res = std::make_unique<server_http_res>();
++    res->data = safe_json_to_str({{"from", from}, {"to", to}});
++    return res;
++}
++
++static server_http_res_ptr switch_model(const server_http_req & req, const server_routes & routes) {
++    const std::string root = data_root();
++    if (root.empty()) {
++        return unavailable_res();
++    }
++    json body;
++    try {
++        body = json::parse(req.body);
++    } catch (const std::exception &) {
++        return error_res(400, "invalid JSON body");
++    }
++    const std::string name = json_string(body, "name");
++    if (!valid_name(name) || !loadable(name)) {
++        return error_res(400, "not a loadable model file");
++    }
++    {
++        std::lock_guard<std::mutex> lock(upload_mutex);
++        if (upload_busy) {
++            return error_res(409, "an upload is in progress");
++        }
++    }
++    const std::string path = models_dir() + "/" + name;
++    if (path == routes.loaded_model_path()) {
++        return error_res(409, "this model is already running");
++    }
++    std::error_code ec;
++    if (!std::filesystem::exists(path, ec)) {
++        return error_res(400, "no such file");
++    }
++    // app-args.txt overrides model.txt at boot (see the app's model choice):
++    // a web switch is the library's choice, the same as a TV-UI load, so the
++    // manual override goes first, or the restart would load the old model
++    {
++        std::error_code ec2;
++        std::filesystem::remove(root + "/app-args.txt", ec2);
++        if (ec2) {
++            return error_res(500, "cannot clear the manual model override");
++        }
++    }
++    // write the choice first, then the trigger the app polls for; if the
++    // trigger fails, drop the choice so a later restart does not pick up a
++    // switch nobody asked for
++    {
++        std::ofstream choice(root + "/" + kChoiceFile, std::ios::trunc);
++        if (!choice) {
++            return error_res(500, "cannot write the model choice");
++        }
++        choice << path << "\n";
++        choice.close();
++        if (!choice) {
++            return error_res(500, "cannot write the model choice");
++        }
++    }
++    {
++        std::ofstream trigger(root + "/" + kSwitchFile, std::ios::trunc);
++        if (!trigger) {
++            std::filesystem::remove(root + "/" + kChoiceFile, ec);
++            return error_res(500, "cannot write the switch request");
++        }
++        // the trigger carries the name, so the app can name the switch in its log
++        trigger << name << "\n";
++        trigger.close();
++        if (!trigger) {
++            std::filesystem::remove(root + "/" + kChoiceFile, ec);
++            return error_res(500, "cannot write the switch request");
++        }
++    }
++    auto res = std::make_unique<server_http_res>();
++    res->data = safe_json_to_str({{"restarting", true}, {"model", name}});
++    return res;
++}
++
++static void register_routes(server_http_context & ctx_http, server_routes & routes) {
++    ctx_http.get ("/ps5lm/models",        ex_wrapper(list_models));
++    ctx_http.post_stream("/ps5lm/models/upload", upload_model);
++    ctx_http.del ("/ps5lm/models/:name",  ex_wrapper([&routes](const server_http_req & req) { return delete_model(req, routes); }));
++    ctx_http.post("/ps5lm/models/rename", ex_wrapper([&routes](const server_http_req & req) { return rename_model(req, routes); }));
++    ctx_http.post("/ps5lm/models/switch", ex_wrapper([&routes](const server_http_req & req) { return switch_model(req, routes); }));
++}
++
++} // namespace ps5lm_model_files
++
+ static void server_register_routes(server_http_context & ctx_http, server_routes & routes) {
+     ctx_http.get ("/health",                   ex_wrapper(routes.get_health)); // public endpoint (no API key check)
+     ctx_http.get ("/v1/health",                ex_wrapper(routes.get_health)); // public endpoint (no API key check)
+@@ -216,6 +677,9 @@ static void server_register_routes(server_http_context & ctx_http, server_routes
+     ctx_http.get ("/slots",                    ex_wrapper(routes.get_slots));
+     ctx_http.post("/slots/:id_slot",           ex_wrapper(routes.post_slots));
+ 
++    // PS5LM model files (only active when PS5LM_DATA_ROOT is set, see above)
++    ps5lm_model_files::register_routes(ctx_http, routes);
++
+     // Google Cloud Platform (Vertex AI) compat
+     ctx_http.register_gcp_compat();
+ }

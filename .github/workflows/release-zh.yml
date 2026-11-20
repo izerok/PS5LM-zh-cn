@@ -186,15 +186,15 @@ jobs:
                   continue
               if data:
                   assets += 1
-                  for word in ('说点什么', '新聊天', '设置', '模型'):
+                  for word in ('说点什么', '新聊天', '设置', '模型', '模型文件'):
                       if word.encode() in data:
                           chinese.add(word)
               i += 3
           print(f'eboot 里的网页 UI：{assets} 个资源，中文命中 {sorted(chinese)}')
           if assets < 10:
               raise SystemExit(f'eboot 里只有 {assets} 个网页资源，UI 没编进去')
-          if not {'说点什么', '新聊天'} <= chinese:
-              raise SystemExit('eboot 里的网页 UI 不是汉化版（patches/0014 没打上？）')
+          if not {'说点什么', '新聊天', '模型文件'} <= chinese:
+              raise SystemExit('eboot 里的网页 UI 不是汉化版（patches/0014/0016 没打上？）')
           PY
           ls -l build/release/
 

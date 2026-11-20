@@ -116,13 +116,14 @@ using namespace ps5lm;
 // The app's files, in /data/PS5LM with full storage, else in the app's own
 // storage (storage.hpp). Set once at start, before any thread starts.
 struct Files {
-    std::string log, args, choice, env, text_only, quit, settings, scratch, llama_log, models;
+    std::string log, args, choice, env, text_only, quit, settings, scratch, llama_log, models, switch_request;
     explicit Files(const std::string & root)
         : log(root + "/app.log"), args(root + "/app-args.txt"), choice(root + "/model.txt"),
           env(root + "/env.txt"),              // driver and ggml switches, for measuring
           text_only(root + "/text-only"),      // the last load's projector failed: load without it once
           quit(root + "/quit"), settings(root + "/settings.json"), scratch(root + "/scratch"),
-          llama_log(root + "/llama.log"), models(root + "/models") {}
+          llama_log(root + "/llama.log"), models(root + "/models"),
+          switch_request(root + "/switch-request.txt") {}  // web UI switch: model.txt names the new model
 };
 Files g_files(kFullRoot);
 constexpr const char * kFleetWorker = "/data/PS5LM/fleet-worker.txt";  // fleet needs full storage
@@ -886,6 +887,9 @@ int main(int, char **) {
     const bool full = data.rfind("closed", 0) != 0;
     set_data_root(full ? kFullRoot : kAppRoot);
     g_files = Files(data_root());
+    // The in-process llama-server reads the models folder from this, for the
+    // web UI's model file manager (its /ps5lm/models endpoints).
+    setenv("PS5LM_DATA_ROOT", data_root().c_str(), 1);
     mkdir(data_root().c_str(), 0777);
     // stdout and stderr to a file the PC can fetch over FTP, through the log
     // sink (log_sink.hpp): a print never waits for /data. If the sink cannot
@@ -1257,6 +1261,20 @@ int main(int, char **) {
         was_serving = serving;
         if (n % 30 == 0) {
             models.publish(stats);
+            // A model switch asked for from the web UI (POST /ps5lm/models/switch):
+            // model.txt already names the new model, so restart the way a TV-UI
+            // load does, with the busy screen up for a few frames first.
+            if (restart_at == 0) {
+                const std::string switched = take_request_file(g_files.switch_request);
+                if (!switched.empty()) {
+                    const bool loaded = !models.running.empty();
+                    dash.set_busy(loaded ? "切换模型" : "正在加载新模型",
+                                  loaded ? "正在卸载 " + base_name(models.running) + "，然后 app 带着新模型重启"
+                                         : "app 将重启，把整块内存让给模型");
+                    ps5lm::log_line("web UI: switching model to %s\n", switched.c_str());
+                    restart_at = n + 3;
+                }
+            }
         }
         dash.set_live(live);
         feedback.clear();
