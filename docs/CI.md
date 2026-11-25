@@ -24,7 +24,7 @@ The second job downloads build tools, source dependencies and checksum-verified
 public SDK archives. It does **not** download a trained model or proprietary
 console firmware, and it does not fetch assets from the network at configure
 time: `LLAMA_USE_PREBUILT_UI=OFF` is always set, so llama.cpp's UI comes only from
-`patches/0014-webui-chinese.patch` and its own `npm` build.
+`patches/0024-webui-chinese.patch` and its own `npm` build.
 
 The build needs node/npm for that UI (`LLAMA_BUILD_UI=ON`, which is the default;
 `scripts/build-app.sh` stops with a message when npm is missing rather than making

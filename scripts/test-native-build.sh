@@ -61,6 +61,23 @@ fetch_pinned https://github.com/mihawk-99/PS5_PayloadSDK.git "$sdk_fork" "$sdk_r
 
 # Upstream scripts verify the v0.42 SDK release and zlib archive SHA-256s.
 # These are public homebrew sources/tools, not proprietary firmware dumps.
+# zlib.net sometimes answers the pinned archive with something else, which fails
+# that check. The setup skips its download when the archive is already there with
+# the right hash, so take it from zlib's GitHub release first; on any failure the
+# setup downloads it from zlib.net as before.
+zlib_archive="$vk/.deps/native/zlib/zlib-1.3.2.tar.gz"
+zlib_sha=bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16
+if [[ ! -f "$zlib_archive" ]]; then
+    mkdir -p "$(dirname "$zlib_archive")"
+    if wget -q --tries=3 -O "$zlib_archive.download" \
+            https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz &&
+        printf '%s  %s\n' "$zlib_sha" "$zlib_archive.download" | sha256sum --check --strict --quiet; then
+        mv "$zlib_archive.download" "$zlib_archive"
+    else
+        rm -f "$zlib_archive.download"
+        echo "native-check: zlib from GitHub failed; the setup downloads it from zlib.net" >&2
+    fi
+fi
 export PS5_PAYLOAD_SDK_FORK="$sdk_fork"
 # zlib.net sometimes serves a truncated archive, and then upstream's script
 # aborts the whole build with "sha256sum: WARNING: 1 computed checksum did NOT
@@ -144,13 +161,13 @@ fi
 glsdk=$(bash "$ui/tools/fetch-opengl-sdk.sh")
 export PS5_OPENGL_SDK="$glsdk"
 # This is also what the release workflow builds, so it builds llama.cpp's browser
-# UI too (patches/0014 makes it Chinese, and build-app.sh needs node/npm for it).
-# A `tools/ui/dist` in the submodule would win over that and hide a broken npm
+# UI too (patches/0024 makes it Chinese, and build-app.sh needs node/npm for it).
+# A `ui/apps/chat/dist` in the submodule would win over that and hide a broken npm
 # build, so refuse a checkout that carries one.
-[[ ! -e "$root/third_party/llama.cpp/tools/ui/dist/index.html" ]] || {
+[[ ! -e "$root/third_party/llama.cpp/ui/apps/chat/dist/index.html" ]] || {
     echo 'title-check: remove custom source-tree browser assets or use a clean checkout' >&2; exit 2;
 }
-rm -rf -- "$root/build/app-ps5/llama/tools/ui/dist"
+rm -rf -- "$root/build/app-ps5/llama/ui/apps/chat/dist"
 # b9bf94ff... : llama.cpp's web UI (vite) needs more heap than node's default on a
 # 2-CPU container -- "FATAL ERROR: Reached heap limit" kills the UI build, and the
 # package then ships without a page. Give it a fixed 4 GiB.

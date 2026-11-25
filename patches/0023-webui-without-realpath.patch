@@ -1,18 +1,17 @@
 diff --git a/tools/server/server-http.cpp b/tools/server/server-http.cpp
-index 8017afe..ade1c4e 100644
+index e06144b..63b31c6 100644
 --- a/tools/server/server-http.cpp
 +++ b/tools/server/server-http.cpp
-@@ -13,6 +13,9 @@
+@@ -16,6 +16,8 @@
  #include <atomic>
  #include <thread>
  #include <mutex>
 +#include <cerrno>
-+#include <cstdio>
 +#include <sys/stat.h>
  
  //
  // HTTP implementation using cpp-httplib
-@@ -168,6 +171,57 @@ bool server_http_context::init(const common_params & params) {
+@@ -254,6 +256,57 @@ bool server_http_context::init(const common_params & params) {
      return true;
  }
  
@@ -70,7 +69,7 @@ index 8017afe..ade1c4e 100644
  bool server_http_context::init_listener(const common_params & params) {
      auto & srv = pimpl->servers.back();
  
-@@ -390,8 +444,12 @@ bool server_http_context::init_listener(const common_params & params) {
+@@ -508,8 +561,12 @@ bool server_http_context::init_listener(const common_params & params) {
          if (!params.public_path.empty()) {
              // Set the base directory for serving static files
              if (const auto is_found = srv->set_mount_point(params.api_prefix + "/", params.public_path); !is_found) {

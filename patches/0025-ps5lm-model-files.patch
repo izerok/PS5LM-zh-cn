@@ -1,8 +1,8 @@
 diff --git a/tools/server/server-context.h b/tools/server/server-context.h
-index a88e1dd..2132a39 100644
+index cf2b97f..62e96a2 100644
 --- a/tools/server/server-context.h
 +++ b/tools/server/server-context.h
-@@ -105,6 +105,12 @@ struct server_routes {
+@@ -111,6 +111,12 @@ struct server_routes {
          this->meta = std::make_unique<server_context_meta>(ctx_server.get_meta());
      }
  
@@ -16,18 +16,18 @@ index a88e1dd..2132a39 100644
      // they won't be called until ctx_http.is_ready is set to true
      server_http_context::handler_t get_health;
 diff --git a/tools/server/server-http.cpp b/tools/server/server-http.cpp
-index ade1c4e..89214c0 100644
+index 63b31c6..57b715f 100644
 --- a/tools/server/server-http.cpp
 +++ b/tools/server/server-http.cpp
-@@ -15,6 +15,7 @@
- #include <mutex>
- #include <cerrno>
+@@ -9,6 +9,7 @@
+ #include <algorithm>
+ #include <cctype>
  #include <cstdio>
 +#include <cstdlib>
- #include <sys/stat.h>
- 
- //
-@@ -293,6 +294,18 @@ bool server_http_context::init_listener(const common_params & params) {
+ #include <functional>
+ #include <future>
+ #include <memory>
+@@ -378,6 +379,18 @@ bool server_http_context::init_listener(const common_params & params) {
          }
      });
  
@@ -46,7 +46,7 @@ index ade1c4e..89214c0 100644
      if (params.api_keys.size() == 1) {
          const auto key = params.api_keys[0];
          const std::string substr = key.substr(std::max(static_cast<int>(key.length() - 4), 0));
-@@ -845,6 +858,24 @@ void server_http_context::post(const std::string & path, const server_http_conte
+@@ -966,6 +979,24 @@ void server_http_context::post(const std::string & path, const server_http_conte
      }
  }
  
@@ -106,14 +106,12 @@ index d123535..809ffc3 100644
      // Must be called AFTER all other API routes are registered
      void register_gcp_compat() const;
 diff --git a/tools/server/server.cpp b/tools/server/server.cpp
-index 1a6e67e..9c04137 100644
+index adfb30c..30dc88a 100644
 --- a/tools/server/server.cpp
 +++ b/tools/server/server.cpp
-@@ -13,12 +13,22 @@
- #include "llama.h"
- #include "log.h"
+@@ -15,13 +15,21 @@
  
-+#include <algorithm>
+ #include <algorithm>
  #include <atomic>
 +#include <cctype>
 +#include <cerrno>
@@ -123,16 +121,17 @@ index 1a6e67e..9c04137 100644
  #include <exception>
 +#include <filesystem>
 +#include <fstream>
-+#include <mutex>
+ #include <mutex>
  #include <signal.h>
  #include <thread> // for std::thread::hardware_concurrency
+ #include <unordered_map>
  
 +#include <cpp-httplib/httplib.h>
 +
  #if defined(_WIN32)
  #include <windows.h>
  #endif
-@@ -167,6 +177,457 @@ static bool server_prepare_params(common_params & params, server_role_type role_
+@@ -171,6 +179,457 @@ static bool server_prepare_params(common_params & params, server_role_type role_
  }
  
  // the API of every server; a router points the handlers in routes at its proxies before calling this
@@ -590,7 +589,7 @@ index 1a6e67e..9c04137 100644
  static void server_register_routes(server_http_context & ctx_http, server_routes & routes) {
      ctx_http.get ("/health",                   ex_wrapper(routes.get_health)); // public endpoint (no API key check)
      ctx_http.get ("/v1/health",                ex_wrapper(routes.get_health)); // public endpoint (no API key check)
-@@ -216,6 +677,9 @@ static void server_register_routes(server_http_context & ctx_http, server_routes
+@@ -222,6 +681,9 @@ static void server_register_routes(server_http_context & ctx_http, server_routes
      ctx_http.get ("/slots",                    ex_wrapper(routes.get_slots));
      ctx_http.post("/slots/:id_slot",           ex_wrapper(routes.post_slots));
  

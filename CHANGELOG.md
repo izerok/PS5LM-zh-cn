@@ -94,15 +94,158 @@ N 次发布；`contentVersion` 仍是 `01.011.000`（主机用它判断装的是
   - Qwen3.8 27B (Q4_K_XL) ran with a 128k context, q4_0 cache, over one PS5 and an
     RTX 3080. With a q8_0 cache, 80k fits.
 - Manual layer splits in the planner (`layer_counts`). A split can have one node.
+- **A fleet worker without its screen**: `PS5LM_WORKER_SCREEN=off` in `env.txt`
+  starts a worker without its screen and dashboard. That leaves about 350 MiB more
+  for the model: on a console the worker reported 12,217 MiB free instead of 11,854.
+- **A fleet worker restarts on request**: `/data/PS5LM/unload`, which restarts the
+  app, restarts a worker as a worker. It reads `env.txt` again, so its settings
+  change without anyone at the console.
+- A worker logs its memory once it has started, and when `/data/PS5LM/memory` is there.
+- **A fleet worker can keep the weights hosts send** (`PS5LM_RPC_CACHE_GB` in
+  `env.txt`, off by default): up to that many GiB in `/data/PS5LM/rpc-cache`, the
+  least recently used dropped first. A host loading the same weights again sends
+  only their hashes. On a console, Ornith 1.5 9B loaded in 17.6 s from the
+  cache against 48.9 s without it (its first load, saving the cache, took
+  113 s).
+  - `patches/fleet/0005`: a cache file is written whole under a temporary name,
+    used only when it hashes to what the host sent, and read in 8 MiB reads.
+    Before, a write cut short left a file that later loaded as the weights.
+  - The files are written through ftpsrv: a title's own writes slow to about
+    1.2 MB/s after 2 GB.
+- **Parked state stays on the console** (`PS5LM_PARK_GB` in `env.txt`, 128 GiB
+  unless set, 0 for off; `--slot-park-path` on the host): a host that serves
+  many conversations on one slot parks the one leaving in files on the worker,
+  in `/data/PS5LM/park`, instead of fetching it into its own memory, and loads
+  it back from the console's storage. `POST /slots/N?action=save|restore` with
+  the conversation's name; `park-list`, `park-delete`, `park-status`
+  ([FLEET.md](docs/FLEET.md#parked-state)). On a console serving Qwen3.8-27B
+  a 153K-token conversation came back in 4.6 s (65 s through the host prompt
+  cache) and a hand-over's save took 2.2 s.
+  - A save writes only what was added: the attention cells of the new tokens
+    and one recurrent state. For Qwen3.8-27B that is 18 MiB per 1,000 new tokens
+    plus 150 MiB, where the host prompt cache moved 2.8 GiB each way for a 153K
+    history. The host keeps 28 bytes a token.
+  - The worker drops the least recently used key when the folder is full, by
+    its own record of saves and restores (a console's file times do not move
+    when a key is read), and files are read with `read()` (the console's libc
+    reads an unbuffered stream a byte per call).
+  - `patches/fleet/0009`: park commands in the RPC worker, offered in its
+    handshake, every byte through one 8 MiB buffer, files whole or absent, the
+    folder kept to its size by dropping the key used longest ago.
+    `patches/0015`: a sequence's state in parts, the tensor data left on the
+    device. `patches/0016`: the server's side and its bookkeeping.
+  - A history changed before its parked end is rewritten from the change, never
+    resumed as it was; a save that dies half way leaves the one before loadable.
+  - `scripts/ps5lm-app.sh bench-park` measures the write path: sustained writes
+    through ftpsrv with the speed of every GiB.
+- **Large tensors go to a fleet worker in 8 MiB pieces** (`patches/fleet/0007`).
+  A worker took every tensor write, and built every answer to a read, in one
+  buffer of its size. A host that saved or restored a slot moved whole KV layers
+  that way, and every prompt batch sent an attention mask that grows with the
+  depth: a console serving Qwen3.8-27B with 60 MiB to spare died saving a
+  100K-token history. Split by the host, the same saves and restores ran to
+  153K tokens with the console's free memory unmoved. `GGML_RPC_CHUNK_MB` sets
+  the piece size (0 for off).
+
+- **A host keeps its idle connection to a worker alive** (`patches/fleet/0008`):
+  TCP keepalive on the RPC link, first probe after `GGML_RPC_KEEPALIVE_S`
+  seconds idle (60; 0 for off). A host behind a NAT (WSL2) lost the connection
+  after about half an hour without a request, and llama-server aborted on the
+  next one although the worker was fine.
 
 ### Changed
+- **The app without its screen**: `PS5LM_SCREEN=off` in `env.txt` starts the app
+  without its screen and dashboard, as `PS5LM_WORKER_SCREEN=off` does for a fleet
+  worker. The server answers as before and the TV keeps the system's splash; the
+  controller does nothing, and the PC's request files (`load`, `unload`, `memory`,
+  `quit`) still work. The screen's memory goes to the model: on a PS5 with
+  Qwen3.8-27B UD-Q2_K_XL and its projector at 8k, 0.57 GiB free when ready instead
+  of 0.22.
+- **More memory for models**: `sce_sys/param.json` declares a 256 MiB flexible pool
+  (the system's default is 448 MiB), so the direct pool, where models go, is
+  12.1875 GiB instead of 12. It applies when the app starts from the home screen,
+  not when it restarts for a model.
+- **llama.cpp moves to d2bceda3d** (39 commits after b12602, 2026-11-22), 816 commits on from
+  b11827, for Inkling 2 Mini (`inkling2_loop`, ggml-org/llama.cpp 32694, and the fixes it needed on
+  a console: 32669, 32704, 32735, 32799). Proven on one PS5 with Qwen3.8-27B at 1 x 155,648 against
+  the build before it (same loads, parked conversations restored identically, writing 19.1 tokens a
+  second where it was 18.6, memory no lower), and Inkling 2 Mini runs on the console
+  ([FLEET.md](docs/FLEET.md#inkling-2-mini)).
+  - A host and a worker must both be on this pin. llama.cpp's RPC protocol went from 8 to
+    10 and a handshake between the two refuses, so a console and its host change together.
+  - Replies are not token for token what the old pin wrote: the same prompt diverges after a few
+    dozen tokens, greedy included (new attention kernels in ggml-vulkan).
+  - `patches/0011` (the KV cache's rotation matrices kept on its device) is gone: llama.cpp
+    does it itself (31073). `tests/server_kv_rotation_test.py` stays and holds llama.cpp to
+    it.
+  - `patches/0012` (the causal mask built on the KV cache's device) is written anew on
+    llama.cpp's `llm_attn_mask`. It now also covers the full-attention half of a
+    sliding-window model's cache (Gemma 3); a model whose attention has relative
+    positions (Inkling 2) makes a dense mask itself and keeps the host mask.
+  - The worker's handshake bits moved: llama.cpp took the byte they were in for flags of
+    its own, counted up from bit 0, so graph-free (`patches/fleet/0006`) is bit 6 and
+    parking (`patches/fleet/0009`) bit 7.
+  - `GGML_RPC_GRAPH_KEEP` (host, `patches/fleet/0006`): how many graphs the host leaves on a
+    worker for reuse, 8 by default. On this llama.cpp a 27B model's graph costs a console about
+    6.5 MiB (it was 4): with 8 a console at 1 x 155,648 settled at 41 MiB of free pool where it
+    had 61, with 1 it keeps 72 or more, at the same speed. A host that serves one slot should
+    set 1.
+  - `patches/fleet/0010`, new: an RPC device no longer claims flash attention over K/V
+    rows, which llama.cpp now uses for a unified KV cache when a device says it can. The
+    RPC device said yes for every op without asking its worker, and ggml-vulkan has no
+    such kernel, so a console would have been sent an op it cannot run.
+    `GGML_RPC_KV_ROWS=1` on the host offers it again.
+  - The other patches are re-based; `0016`, `fleet/0005`, `fleet/0007` and `fleet/0009`
+    with small changes for llama.cpp's reference-counted checkpoints and its new RPC
+    send path. `--defrag-thold` is gone from llama-server.
+  - Limits for Inkling 2 Mini: its state cannot be parked on the worker yet, and its context is
+    bounded by the batch size (108K at `--ubatch-size 128`, 352K at 8).
+- **A fleet host keeps sampling on the worker with a reasoning budget and with tools**
+  (`patches/0018`, host only): with `--backend-sampling` the worker samples and the
+  scores of the whole vocabulary stay there, 970 KiB a token for Qwen3.8-27B. A
+  reasoning budget or a tool-call grammar switched that off for the request ("backend
+  sampling is not compatible with reasoning budget, disabling"), and every agent
+  request has both: a PS5 wrote 16.3 tokens a second that way against 18.8 without
+  the budget. For such a request the worker now returns the top-k plus one candidate
+  and the host runs its chain, the budget and the grammar on those. The whole
+  vocabulary is fetched only for a token the budget forces, a token the grammar
+  rejects, and two equal scores among the candidates. The tokens are the ones host
+  sampling gives for the same seed. On a CPU worker with Qwen3.5-0.8B a token cost
+  184 bytes from the worker instead of 993,288, and 19,179 of 19,354 tokens of
+  budget-and-tools replies never needed more. It needs a top-k of at most 1024 as the
+  first active sampler (no logit bias or penalties before it), no mirostat, token
+  probabilities or speculative decoding; otherwise, and with
+  `LLAMA_BACKEND_SAMPLING_CHECKS=0`, a request is sampled on the host as before.
+  `LLAMA_BACKEND_SAMPLING_CHECKS=verify` chooses every token both ways and counts
+  the ones that differ, for testing a build on a worker.
+  `tests/server_backend_sampling_test.py` checks it
+  ([FLEET.md](docs/FLEET.md#sampling-on-the-worker)).
+- **A reply sent back is not read again** (`patches/0017`): a chat client sends the
+  previous reply back as a message, and the template and the tokeniser do not always
+  give the tokens the model wrote. The same text can be split into other tokens
+  (` book` `marks` written, ` bookmarks` on the way back), and the whitespace around
+  the end of the reasoning is the template's: what a reasoning budget left before the
+  end-of-reasoning marker, or the model wrote after it, is not what comes back. A hybrid
+  model cannot step back a few tokens, so the slot returned to its checkpoint and read
+  the whole reply again, or the whole last firing after a parked restore, and the
+  parked key was rewritten from there. Qwen3.8-27B serving agents did this on 10 of
+  227 follow-up turns, 84 to 10,508 tokens each. The server now compares the slot's
+  remaining tokens with the prompt as text, and as far as they say the same the prompt
+  continues from the slot's tokens. Whitespace is compared like any text, except right
+  before and right after the marker that closes the thinking block the template opened
+  in an assistant turn. A history that was really changed is read again as
+  before. `prompt_tokens` then counts the kept tokens, a token or two away from a
+  fresh tokenisation. It is off unless `LLAMA_REPLY_AS_GENERATED` is `1` (or `true`, `on`,
+  `yes`); the fleet controller sets it for its hosts, so the app's own server is unchanged.
+  `tests/server_reply_as_generated_test.py` checks it on a host build
+  ([FLEET.md](docs/FLEET.md#a-reply-sent-back)).
 
 - **The page at `http://<console>:8081` is llama.cpp's own web UI, in Chinese.**
   Upstream's package carries it inside `eboot.bin` (the UI's `index.html`,
   `manifest.webmanifest`, `sw.js` and `build.json` are all in there), so replacing
   it with a hand-written page was not a translation but a different program: no
   conversation list, settings, model library, MCP or attachment preview.
-  `patches/0014-webui-chinese.patch` translates what the UI shows — 882 strings
+  `patches/0024-webui-chinese.patch` translates what the UI shows — 1125 strings
   in `tools/ui/src` (template text, `placeholder`/`title`/`aria-label`/`alt`, and
   the `label`/`title`/`description` fields, the settings page's `help`
   text, and the UPPER_SNAKE label constants), plus `lang="zh-CN"` — and
@@ -118,7 +261,7 @@ N 次发布；`contentVersion` 仍是 `01.011.000`（主机用它判断装的是
   that directory while `stat()` accepts it. A `--path` used to make llama-server
   print `static assets path not found` and exit **before loading the model**:
   port 8081 never opened, the dashboard said the server had stopped, and the
-  browser could only report a dead connection. `patches/0013-webui-without-realpath.patch`
+  browser could only report a dead connection. `patches/0023-webui-without-realpath.patch`
   serves the directory's files with plain stdio when the mount fails, and a page
   it cannot read costs the notice, never the server. The default build needs no
   `--path` at all (the UI is embedded); the app also asks `GET /` itself once the
@@ -177,6 +320,62 @@ N 次发布；`contentVersion` 仍是 `01.011.000`（主机用它判断装的是
   build against one CPU RPC worker, with and without flash attention.
 
 ### Fixed
+- **Suggested downloads no longer fail their checksum when a repository re-uploads a file**
+  (#105). The entries pin each file's size and sha256 but were fetched from `resolve/main/`, so
+  once a repository replaced a file, the download got the new one, failed "the checksum does not
+  match", and every retry fetched it again. Four had moved: Qwen 3.8 27B, Gemma 4 E4B's vision
+  module, MiniCPM-V 4.7 1B and Clef Flash. Each entry now carries the commit its files are pinned
+  at and is fetched from `resolve/<revision>/`; the saved download queue keeps the revision, and a
+  queued file of a Suggested entry from before this update moves to its revision when the app
+  starts. A compile-time check requires a full commit id on every entry, and
+  `scripts/check-suggested.py` checks that each revision serves the pinned size and sha256 (with
+  `--find`, it names the newest commit that does).
+- **A chat no longer breaks once its text holds the media marker.** `/props` publishes the
+  marker that stands for an image in the prompt, so a tool that read `/props` put it into the
+  chat. mtmd then expected one image more than the request had, and that request and every later
+  one in the chat failed with "Failed to tokenize prompt" (HTTP 400). `patches/0022` writes the
+  marker as `[media marker]` in all message text and tool definitions, before the images get
+  theirs, on the OpenAI, Anthropic and Responses endpoints. On the console (Qwen3.5-9B with its
+  mmproj, 64k), `/props` in a message, `/props` as a tool result, an image, and an image with the
+  marker in its text were all answered. `tests/server_media_marker_test.py` checks that the marker
+  reaches no prompt as text. From @MCsumz's fork,
+  [PS5LM-memfix](https://github.com/MCsumz/PS5LM-memfix) (#98).
+- **A new message after a Qwen3.5 turn no longer processes the whole turn again** (#84). Qwen3.5's
+  chat template renders an assistant message's thinking only after the last user message, so the
+  next user message rendered the turn before it differently and the cache no longer matched: on the
+  console, a 37k-token chat took 190 s before its answer started. llama.cpp keeps the thinking of
+  earlier turns by default (`--reasoning-preserve`) for templates that support it; Qwen3.5's
+  template ignored it, and now honours it (`patches/0013`, in the same place llama.cpp already
+  fixes up other templates): a message has its thinking block wherever it is in the history, and
+  only when it has thinking. A client that sends the thinking back keeps it in the context; Open
+  WebUI without a provider set sends none, and its turns render as Qwen3.5 sees past turns, with no
+  block. `--no-reasoning-preserve` (or `LLAMA_ARG_REASONING_PRESERVE=false` in `env.txt`) restores
+  the template's own behaviour. Measured on the console with the template as shipped, a 4.7k-token
+  agent turn followed by a new message processed all 4,684 tokens again in 10.5 s; with the thinking
+  kept, 52 tokens in 0.2 s; in an Open WebUI chat, a follow-up after an 8.4k-token agent turn
+  processed 37 tokens in 0.2 s. Keeping an empty block on every earlier turn instead made Qwen3.5
+  leave its visible reply empty in 4 of 6 Open WebUI follow-ups, so no empty block is rendered.
+  `tests/test-chat.cpp` checks that a new message only appends and that no empty block is rendered.
+  From @MCsumz's fork, [PS5LM-memfix](https://github.com/MCsumz/PS5LM-memfix).
+- **A fleet worker no longer loses memory with every prompt batch**: llama.cpp's
+  RPC server kept a copy of every graph a host sent (about 4 MiB for a 27B
+  model) until 1,024 had come, and a host sends a new one for nearly every batch
+  of a prompt. A console serving Qwen3.8-27B lost 7.5 to 9 MiB per 1,000 prompt
+  tokens and died after about 175K. `patches/fleet/0006`: the host keeps the 8
+  graphs it used last on each device and tells the worker to free the others.
+  Both the host build and the title need the patch; either alone behaves as
+  before.
+- **A worker restart waits for the restarted worker**: the control server took the
+  worker port accepting as the restart being over, but the old worker goes on
+  accepting for some seconds after it takes the request. A host started right after
+  `ctl device restart --wait` could then find nothing listening and stop with
+  `Failed to connect`. The port cannot tell the two apart (a worker that has just
+  lost a host also refuses connections for some seconds while it frees what the
+  host held, then accepts again), so the wait is now for PS5LM to have started
+  anew, read from the first line of its `app.log`, and then for the port to accept;
+  the job's result gives both times. A console set to be a worker that reads as
+  idle or busy at that moment is looked at again and restarted as a worker, with
+  the same wait, where before the restart returned at once.
 - **Generation no longer flatlines on a log write**: the GPU driver prints a stats line from its
   submission path, and a write to `app.log` on `/data` could block for 9-26 s with the driver's
   lock held; each blocked print made the next one due, so generation stayed stopped until the app

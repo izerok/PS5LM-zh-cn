@@ -125,7 +125,7 @@ curl http://<主机>:8081/v1/systemone -H 'Content-Type: application/json' -d '{
    指过来。
 
 `http://<主机>:8081` 上那一页就是 llama.cpp 自带的那套 web UI（会话列表、设置、模型库、MCP），
-只是界面文字汉化了。它由 `patches/0014-webui-chinese.patch` 换字，构建时用 npm 编进
+只是界面文字汉化了。它由 `patches/0024-webui-chinese.patch` 换字，构建时用 npm 编进
 `llama-server`，细节见 [docs/WEBUI.md](docs/WEBUI.md)。OpenAI / Anthropic 客户端不受影响，
 它们走 `/v1/...`。
 

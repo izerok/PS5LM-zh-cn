@@ -19,7 +19,7 @@ import sys
 from .models import ModelError, fetch_model, inspect_file
 from .planner import CACHE_TYPES, FleetError, MIB, UBATCH, inventory, plan
 
-LLAMA_REVISION = '970b51ce7c9ba5fff0726c5e9994f1c2f0e4eedc'
+LLAMA_REVISION = 'd2bceda3de6d61429b885f4f012bc983c6dcfd50'
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BINARY = ROOT / 'build/fleet-host/bin/llama-server'
 
@@ -30,6 +30,9 @@ def child_environment():
     env = {k: v for k, v in os.environ.items() if not k.startswith('LLAMA_ARG_')}
     env['GGML_RPC_NO_RDMA'] = '1'
     env['GGML_RPC_NO_COMM'] = '1'
+    # patches/0017 is off by default, as it changes how every PS5LM server matches a
+    # request against its slot; a fleet host keeps replies as generated unless told not to.
+    env.setdefault('LLAMA_REPLY_AS_GENERATED', '1')
     return env
 
 

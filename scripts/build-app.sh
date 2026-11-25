@@ -67,9 +67,7 @@ fi
 # The PS5 changes to llama.cpp (patches/), as scripts/build-llama.sh applies them,
 # then patches/fleet for the RPC worker (docs/FLEET.md), the same set the fleet
 # host build applies.
-for p in "$root"/patches/*.patch "$root"/patches/fleet/*.patch; do
-    git -C "$llama" apply --reverse --check "$p" 2>/dev/null || git -C "$llama" apply "$p"
-done
+"$root/scripts/apply-patches.sh" "$llama" "$root"/patches/*.patch "$root"/patches/fleet/*.patch
 
 # ftpsrv (drakmor's 1.16-ng-stable), PS5LM's copy: a payload the app sends to
 # elfldr when no ftpsrv answers (connect_ftp_writer in ps5/app/ftp_writer.hpp).
@@ -83,8 +81,8 @@ make -C "$ftpsrv" -f Makefile.ps5 PS5_PAYLOAD_SDK="$sdk" ELF="$out/ftpsrv/ps5lm-
     { tail -30 "$out/ftpsrv.build.log" >&2; exit 1; }
 
 # CI may omit the optional browser UI download; the console dashboard is unaffected.
-# 浏览器打开 :8081 的那一页就是 llama.cpp 自己的 UI（tools/ui），由
-# patches/0014-webui-chinese.patch 换成中文，LLAMA_BUILD_UI=ON 让 CMake 跑 npm
+# 浏览器打开 :8081 的那一页就是 llama.cpp 自己的 UI（ui/apps/chat），由
+# patches/0024-webui-chinese.patch 换成中文，LLAMA_BUILD_UI=ON 让 CMake 跑 npm
 # 构建并把它编进 llama-server。没有 node/npm 时它只会安静地产出一个没有页面的
 # server，所以这里先停下来说清楚。
 if [ "${PS5LM_BUILD_UI:-ON}" != OFF ] && ! command -v npm >/dev/null 2>&1; then
@@ -131,6 +129,8 @@ cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/probes.cpp" -o "$
 cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/fetch.cpp" -o "$obj/fetch.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -I "$llama/vendor" -c "$root/ps5/app/market.cpp" -o "$obj/market.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/ftp_writer.cpp" -o "$obj/ftp_writer.o"
+cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/rpc_cache_writer.cpp" -o "$obj/rpc_cache_writer.o"
+cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/rpc_park_writer.cpp" -o "$obj/rpc_park_writer.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -I "$llama/vendor" -I "$root/ps5/app" -I "$root/third_party/ps5-homebrew-ui/src" -c "$root/ps5/app/activity.cpp" -o "$obj/activity.o"
 "$root/ps5/app/ps5cc" -O2 -I "$llama/vendor/hash" -c "$llama/vendor/hash/sha256/sha256.c" -o "$obj/sha256.o"
 "$root/ps5/app/ps5cc" -O2 -c "$root/ps5/app/compat_app.c" -o "$obj/compat_app.o"
@@ -235,7 +235,7 @@ mapfile -t libs < <(find "$out/llama" -name '*.a' | sort)
 "$sdk/bin/prospero-lld" "${radv_linker_script[@]}" --eh-frame-hdr "${radv_link_flags[@]}" \
     --version-script "$vk/tooling/native/app-symbols.map" --exclude-libs=ALL \
     -e _start -o "$out/llvm-pie.elf" \
-    "$obj/app_crt.o" "$obj/app_cpp_runtime.o" "$obj/main.o" "$obj/display.o" "$obj/model_plan.o" "$obj/fleet_worker.o" "$obj/settings.o" "$obj/report.o" "$obj/storage.o" "$obj/log_sink.o" "$obj/probes.o" "$obj/fetch.o" "$obj/market.o" "$obj/ftp_writer.o" "$obj/activity.o" "$obj/sha256.o" "$obj/dashboard.o" "$obj/stats.o" \
+    "$obj/app_crt.o" "$obj/app_cpp_runtime.o" "$obj/main.o" "$obj/display.o" "$obj/model_plan.o" "$obj/fleet_worker.o" "$obj/settings.o" "$obj/report.o" "$obj/storage.o" "$obj/log_sink.o" "$obj/probes.o" "$obj/fetch.o" "$obj/market.o" "$obj/ftp_writer.o" "$obj/rpc_cache_writer.o" "$obj/rpc_park_writer.o" "$obj/activity.o" "$obj/sha256.o" "$obj/dashboard.o" "$obj/stats.o" \
     --start-group "${libs[@]}" "$obj/libps5lm_kit.a" "$obj/libps5app_compat.a" "$out/gl/libps5lm_gl.a" --end-group \
     "$out/stubs/libSceAgc.so" "$out/stubs/libSceAgcDriver.so" \
     "${radv_link_inputs[@]}" \
@@ -278,7 +278,7 @@ cp "$root/third_party/ps5-homebrew-ui/assets/fonts/"{dejavu-sans-mono.huifont,De
 mkdir -p "$app/assets/audio/sfx/glass"
 cp "$root/ps5/app/assets/audio/sfx/"* "$app/assets/audio/sfx/glass/"
 # 浏览器打开 :8081 看到的那一页不再往包里放文件：它是 llama.cpp 自带的 UI
-# （tools/ui，已汉化），上面 LLAMA_BUILD_UI=ON 已经把它编进 llama-server 里了。
+# （ui/apps/chat，已汉化），上面 LLAMA_BUILD_UI=ON 已经把它编进 llama-server 里了。
 # ps5-exporter (Marice, GPL-3.0): a title may not read the temperature, fan or
 # SoC power sensors, a payload may. The app sends it to elfldr when it is not
 # running. Pinned by version and hash, downloaded once into .deps.

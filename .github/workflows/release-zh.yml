@@ -9,7 +9,7 @@ name: 打包汉化版（PS5 title zip）
 on:
   workflow_dispatch:
   push:
-    branches: [main, master, 'zh-cn']
+    branches: [main, master, 'zh-cn', 'feat/upstream-sync-9766ad9']
     tags: ['v*']
     # 只改文档不重打（45 分钟一次的构建不该被一段说明触发）
     paths-ignore:
@@ -61,7 +61,7 @@ jobs:
           git submodule update --init --depth 1
 
       - name: node/npm（构建网页 UI 用）
-        # :8081 那一页是 llama.cpp 的 tools/ui，CMake 在 LLAMA_BUILD_UI=ON 时用 npm 构建它。
+        # :8081 那一页是 llama.cpp 的 ui/apps/chat，CMake 在 LLAMA_BUILD_UI=ON 时用 npm 构建它。
         # b11972 的 UI 依赖 chromatic@18.12.2 要求 node >= 22；trixie 自带的 node 20
         # 会让 npm ci 报 EBADENGINE，CMake 只警告、继续编出没有页面的 server，
         # 到打包检查 manifest.webmanifest 时才失败。上游 CI 自己也用 node 24，
@@ -103,9 +103,9 @@ jobs:
             echo "第 $attempt 次构建失败，清掉下载缓存后重试" >&2
             # test-native-build.sh 会把 patches/ 打到 third_party/llama.cpp（与
             # ftpsrv）的工作树上；已打的补丁靠 `git apply --reverse --check` 跳过，
-            # 但 0005 的上下文被后来的 0007 改过、0011 的被 0012 改过，反向检查失败、
+            # 但 0005 的上下文被后来的 0007 改过，反向检查失败、
             # 重打会直接 abort。重试前把两个子模块的工作树复位回钉版提交，未跟踪的
-            # 构建产物也清掉（tools/ui/dist 之类，否则下一步的 title-check 会拒掉
+            # 构建产物也清掉（ui/apps/chat/dist 之类，否则下一步的 title-check 会拒掉
             # 这次检出）。checkout 只动工作树，不动子模块钉住的提交。
             git -C "$GITHUB_WORKSPACE/third_party/llama.cpp" checkout -- . || true
             git -C "$GITHUB_WORKSPACE/third_party/llama.cpp" clean -fd || true
@@ -194,7 +194,7 @@ jobs:
           if assets < 10:
               raise SystemExit(f'eboot 里只有 {assets} 个网页资源，UI 没编进去')
           if not {'说点什么', '新聊天', '模型文件'} <= chinese:
-              raise SystemExit('eboot 里的网页 UI 不是汉化版（patches/0014/0016 没打上？）')
+              raise SystemExit('eboot 里的网页 UI 不是汉化版（patches/0024/0026 没打上？）')
           PY
           ls -l build/release/
 

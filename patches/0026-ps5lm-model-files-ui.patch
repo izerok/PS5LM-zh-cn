@@ -1,7 +1,7 @@
-diff --git a/tools/ui/src/lib/constants/api-endpoints.constants.ts b/tools/ui/src/lib/constants/api-endpoints.constants.ts
+diff --git a/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts b/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts
 index 2f6efb9..b307084 100644
---- a/tools/ui/src/lib/constants/api-endpoints.constants.ts
-+++ b/tools/ui/src/lib/constants/api-endpoints.constants.ts
+--- a/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts
++++ b/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts
 @@ -8,6 +8,21 @@ export const API_MODELS = {
  	UNLOAD: '/models/unload'
  };
@@ -24,10 +24,10 @@ index 2f6efb9..b307084 100644
  // chat completion routes, the control route drives realtime inference (e.g. end reasoning)
  export const API_CHAT = {
  	COMPLETIONS: './v1/chat/completions',
-diff --git a/tools/ui/src/lib/constants/routes.constants.ts b/tools/ui/src/lib/constants/routes.constants.ts
-index 9a475a1..8a2cbcd 100644
---- a/tools/ui/src/lib/constants/routes.constants.ts
-+++ b/tools/ui/src/lib/constants/routes.constants.ts
+diff --git a/ui/apps/chat/src/lib/constants/routes.constants.ts b/ui/apps/chat/src/lib/constants/routes.constants.ts
+index a5d4ad3..3c3b222 100644
+--- a/ui/apps/chat/src/lib/constants/routes.constants.ts
++++ b/ui/apps/chat/src/lib/constants/routes.constants.ts
 @@ -15,6 +15,8 @@ export const ROUTES = {
  	MCP_SERVERS: '#/mcp-servers',
  	/** Models manager. */
@@ -36,46 +36,99 @@ index 9a475a1..8a2cbcd 100644
 +	MODEL_FILES: '#/model-files',
  	/** Search — mobile-only full-page conversation search. */
  	SEARCH: '#/search',
- 	/** Root — start of the app. */
-@@ -23,3 +25,6 @@ export const ROUTES = {
- 
+ 	/** Settings - a page on a phone, a dialog elsewhere. */
+@@ -26,6 +28,9 @@ export const ROUTES = {
  /** SvelteKit route id of the models manager, as `page.route.id` reports it. */
  export const MODELS_ROUTE_ID = '/models';
-+
+ 
 +/** SvelteKit route id of the model files manager, as `page.route.id` reports it. */
 +export const MODEL_FILES_ROUTE_ID = '/model-files';
-diff --git a/tools/ui/src/lib/constants/ui.constants.ts b/tools/ui/src/lib/constants/ui.constants.ts
-index 4b095ff..2df6c1e 100644
---- a/tools/ui/src/lib/constants/ui.constants.ts
-+++ b/tools/ui/src/lib/constants/ui.constants.ts
-@@ -5,8 +5,8 @@ import {
++
+ /** SvelteKit route id of the MCP servers page, as `page.route.id` reports it. */
+ export const MCP_SERVERS_ROUTE_ID = '/mcp-servers';
+ 
+diff --git a/ui/apps/chat/src/lib/constants/ui.constants.ts b/ui/apps/chat/src/lib/constants/ui.constants.ts
+index 5ac2adf..12d5e68 100644
+--- a/ui/apps/chat/src/lib/constants/ui.constants.ts
++++ b/ui/apps/chat/src/lib/constants/ui.constants.ts
+@@ -5,7 +5,14 @@ import {
  	SHORTCUT_SEARCH,
  	SHORTCUT_SETTINGS
  } from './keyboard-shortcuts.constants';
--import { MODELS_ROUTE_ID } from './routes.constants';
--import { Search, Settings, SquarePen } from '@lucide/svelte';
-+import { MODELS_ROUTE_ID, MODEL_FILES_ROUTE_ID, ROUTES } from './routes.constants';
-+import { Folder, Search, Settings, SquarePen } from '@lucide/svelte';
- import McpLogo from '$lib/components/app/mcp/McpLogo.svelte';
- import { SidebarAction, ToolSource } from '$lib/enums';
- import type { DesktopIconStripItem } from '$lib/types';
-@@ -107,6 +107,12 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
- 		keys: SHORTCUT_MODELS,
- 		tooltip: '模型'
+-import { MCP_SERVERS_ROUTE_ID, MODELS_ROUTE_ID, SETTINGS_ROUTE_ID } from './routes.constants';
++import {
++	MCP_SERVERS_ROUTE_ID,
++	MODEL_FILES_ROUTE_ID,
++	MODELS_ROUTE_ID,
++	ROUTES,
++	SETTINGS_ROUTE_ID
++} from './routes.constants';
++import Folder from '@lucide/svelte/icons/folder';
+ import Search from '@lucide/svelte/icons/search';
+ import Settings from '@lucide/svelte/icons/settings';
+ import SquarePen from '@lucide/svelte/icons/square-pen';
+@@ -54,7 +61,7 @@ export const SIDEBAR_SECTION_IDS = {
+ } as const;
+ 
+ export const FORK_TREE_DEPTH_PADDING = 8;
+-export const SYSTEM_MESSAGE_PLACEHOLDER = 'System message';
++export const SYSTEM_MESSAGE_PLACEHOLDER = '系统消息';
+ 
+ /** Data attributes for app-level DOM contracts. */
+ export const UI_DATA_ATTRS = {
+@@ -76,9 +83,9 @@ export const TOOL_GROUP_LABELS = {
+ } as const;
+ 
+ export const TOOL_SERVER_LABELS = {
+-	[ToolSource.BROWSER]: 'Browser Tools',
+-	[ToolSource.CUSTOM]: 'Custom Tools',
+-	[ToolSource.SERVER]: 'Server Tools'
++	[ToolSource.BROWSER]: '浏览器工具',
++	[ToolSource.CUSTOM]: '自定义工具',
++	[ToolSource.SERVER]: '服务器工具'
+ } as const;
+ 
+ export const TOOLTIP_DELAY_DURATION = 500;
+@@ -160,9 +167,9 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
+ 		action: SidebarAction.NEW_CHAT,
+ 		icon: SquarePen,
+ 		keys: SHORTCUT_NEW_CHAT,
+-		tooltip: 'New chat'
++		tooltip: '新聊天'
  	},
+-	{ action: SidebarAction.SEARCH, icon: Search, keys: SHORTCUT_SEARCH, tooltip: 'Search' }
++	{ action: SidebarAction.SEARCH, icon: Search, keys: SHORTCUT_SEARCH, tooltip: '搜索' }
+ ];
+ 
+ /** The sidebar's footer: managing the app around the chats. */
+@@ -172,7 +179,13 @@ export const SIDEBAR_FOOTER_ITEMS: DesktopIconStripItem[] = [
+ 		activeRouteId: MODELS_ROUTE_ID,
+ 		icon: MODEL_ICON,
+ 		keys: SHORTCUT_MODELS,
+-		tooltip: 'Models'
++		tooltip: '模型'
++	},
 +	{
 +		activeRouteId: MODEL_FILES_ROUTE_ID,
 +		icon: Folder,
 +		route: ROUTES.MODEL_FILES,
 +		tooltip: '模型文件'
-+	},
+ 	},
  	{
  		action: SidebarAction.MCP,
- 		icon: McpLogo,
-diff --git a/tools/ui/src/lib/services/index.ts b/tools/ui/src/lib/services/index.ts
-index a8072e5..290482b 100644
---- a/tools/ui/src/lib/services/index.ts
-+++ b/tools/ui/src/lib/services/index.ts
+@@ -185,7 +198,7 @@ export const SIDEBAR_FOOTER_ITEMS: DesktopIconStripItem[] = [
+ 		activeRouteId: SETTINGS_ROUTE_ID,
+ 		icon: Settings,
+ 		keys: SHORTCUT_SETTINGS,
+-		tooltip: 'Settings'
++		tooltip: '设置'
+ 	}
+ ];
+ 
+diff --git a/ui/apps/chat/src/lib/services/index.ts b/ui/apps/chat/src/lib/services/index.ts
+index 243d77a..5b1a21e 100644
+--- a/ui/apps/chat/src/lib/services/index.ts
++++ b/ui/apps/chat/src/lib/services/index.ts
 @@ -147,6 +147,15 @@ export { ConversationTransferService } from './conversation-transfer.service';
   */
  export { ModelsService } from './models.service';
@@ -84,7 +137,7 @@ index a8072e5..290482b 100644
 + * **Ps5lmModelFilesService** - PS5LM model files manager API layer
 + *
 + * Wraps the /ps5lm/models endpoints (list, upload, delete, rename, switch)
-+ * added by the fork's 0015 patch. Only active on the PS5LM app; the plain
++ * added by the fork's 0025 patch. Only active on the PS5LM app; the plain
 + * llama-server answers 501.
 + */
 +export { Ps5lmModelFilesService } from './ps5lm-model-files.service';
@@ -92,11 +145,11 @@ index a8072e5..290482b 100644
  /**
   * **HuggingFaceService** - Hugging Face Hub browsing and searching
   *
-diff --git a/tools/ui/src/lib/services/ps5lm-model-files.service.ts b/tools/ui/src/lib/services/ps5lm-model-files.service.ts
+diff --git a/ui/apps/chat/src/lib/services/ps5lm-model-files.service.ts b/ui/apps/chat/src/lib/services/ps5lm-model-files.service.ts
 new file mode 100644
-index 0000000..97ef1e7
+index 0000000..07c1666
 --- /dev/null
-+++ b/tools/ui/src/lib/services/ps5lm-model-files.service.ts
++++ b/ui/apps/chat/src/lib/services/ps5lm-model-files.service.ts
 @@ -0,0 +1,149 @@
 +/**
 + * Ps5lmModelFilesService - PS5LM model files manager API layer
@@ -106,10 +159,10 @@ index 0000000..97ef1e7
 + * No reactive state; consumed by the model files page.
 + */
 +
-+import { base } from '$app/paths';
-+import { API_PS5LM_MODEL_FILES } from '$lib/constants';
-+import { ApiError, apiDelete, apiFetch, apiPost } from '$lib/utils';
-+import { getAuthHeaders } from '$lib/utils/api-headers';
++import { withBase } from '#lib/utils/base-path.ts';
++import { API_PS5LM_MODEL_FILES } from '#lib/constants/index.ts';
++import { ApiError, apiDelete, apiFetch, apiPost } from '#lib/utils/index.ts';
++import { getAuthHeaders } from '#lib/utils/api-headers.ts';
 +
 +export interface Ps5lmModelFileEntry {
 +	name: string;
@@ -179,7 +232,7 @@ index 0000000..97ef1e7
 +
 +			xhr.open(
 +				'POST',
-+				`${base}${API_PS5LM_MODEL_FILES.UPLOAD}?name=${encodeURIComponent(file.name)}`
++				`${withBase(API_PS5LM_MODEL_FILES.UPLOAD)}?name=${encodeURIComponent(file.name)}`
 +			);
 +			xhr.setRequestHeader('Content-Type', 'application/octet-stream');
 +
@@ -247,22 +300,22 @@ index 0000000..97ef1e7
 +		return '请求失败';
 +	}
 +}
-diff --git a/tools/ui/src/routes/model-files/+page.svelte b/tools/ui/src/routes/model-files/+page.svelte
+diff --git a/ui/apps/chat/src/routes/model-files/+page.svelte b/ui/apps/chat/src/routes/model-files/+page.svelte
 new file mode 100644
-index 0000000..05738dc
+index 0000000..7745639
 --- /dev/null
-+++ b/tools/ui/src/routes/model-files/+page.svelte
++++ b/ui/apps/chat/src/routes/model-files/+page.svelte
 @@ -0,0 +1,386 @@
 +<script lang="ts">
 +	import { onMount } from 'svelte';
-+	import DialogConfirmation from '$lib/components/app/dialogs/DialogConfirmation.svelte';
-+	import { Button } from '$lib/components/ui/button';
-+	import { PropsService, Ps5lmModelFilesService } from '$lib/services';
++	import DialogConfirmation from '#lib/components/app/dialogs/DialogConfirmation.svelte';
++	import { Button } from '@ggml-org/llama-ui/ui/button';
++	import { PropsService, Ps5lmModelFilesService } from '#lib/services/index.ts';
 +	import type {
 +		Ps5lmModelFileEntry,
 +		Ps5lmModelFilesList
-+	} from '$lib/services/ps5lm-model-files.service';
-+	import { ApiError, formatFileSize } from '$lib/utils';
++	} from '#lib/services/ps5lm-model-files.service.ts';
++	import { ApiError, formatFileSize } from '#lib/utils/index.ts';
 +
 +	let loading = $state(true);
 +	let error = $state<string | null>(null);
@@ -639,13 +692,13 @@ index 0000000..05738dc
 +		deleteName = null;
 +	}}
 +/>
-diff --git a/tools/ui/src/routes/model-files/+page.ts b/tools/ui/src/routes/model-files/+page.ts
+diff --git a/ui/apps/chat/src/routes/model-files/+page.ts b/ui/apps/chat/src/routes/model-files/+page.ts
 new file mode 100644
-index 0000000..3be3d5a
+index 0000000..3c3deac
 --- /dev/null
-+++ b/tools/ui/src/routes/model-files/+page.ts
++++ b/ui/apps/chat/src/routes/model-files/+page.ts
 @@ -0,0 +1,4 @@
 +import type { PageLoad } from './$types';
-+import { loadAppRoute } from '$lib/stores/init';
++import { loadAppRoute } from '#lib/stores/init.ts';
 +
 +export const load: PageLoad = ({ fetch }) => loadAppRoute(fetch);

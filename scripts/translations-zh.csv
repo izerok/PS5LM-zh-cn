@@ -383,3 +383,4 @@ preview_main.cpp,"backend runs unchanged: every matrix product becomes a compute
 preview_main.cpp,the weights sit in the 12 GB the GPU and CPU share,权重就待在 GPU 和 CPU 共用的那 12 GB 里
 preview_main.cpp,Saved to /data/PS5LM/models/SmolLM2-135M-Instruct-F16.gguf,已保存到 /data/PS5LM/models/SmolLM2-135M-Instruct-F16.gguf
 preview_main.cpp,"Connection lost (sceHttp2ReadData 0x804101a3); trying again in 12 s, attempt 2",连接断开（sceHttp2ReadData 0x804101a3）；12 秒后重试，第 2 次
+fleet_worker.cpp,Cannot set the folder for parked state; refusing to start,无法设置驻留状态的文件夹；拒绝启动

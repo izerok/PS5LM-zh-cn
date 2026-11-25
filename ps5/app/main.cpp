@@ -921,12 +921,13 @@ int main(int, char **) {
     setenv("HOME", data_root().c_str(), 0);
     setenv("LLAMA_CACHE", data_path("cache").c_str(), 0);
     // Driver and backend switches to measure with, one NAME=value a line in
-    // env.txt, set before the GPU opens; only the driver's, ggml's and llama's.
+    // env.txt, set before the GPU opens; only the driver's, ggml's, llama's and
+    // the app's own (PS5LM_SCREEN and PS5LM_WORKER_SCREEN, below).
     for (const auto & line : read_lines(g_files.env)) {
         const size_t eq = line.find('=');
         const std::string name = line.substr(0, eq == std::string::npos ? 0 : eq);
         bool known = false;
-        for (const char * prefix : { "RADV_", "MESA_", "ACO_", "GGML_", "LLAMA_" }) {
+        for (const char * prefix : { "RADV_", "MESA_", "ACO_", "GGML_", "LLAMA_", "PS5LM_" }) {
             known = known || name.rfind(prefix, 0) == 0;
         }
         if (known && eq != std::string::npos) {
@@ -940,21 +941,37 @@ int main(int, char **) {
     // of it: the pool size follows sce_sys/param.json.
     log_memory("at start", false);
 
+    // Fleet worker or not, before the screen: a worker started with
+    // PS5LM_WORKER_SCREEN=off in env.txt opens no screen at all, and the app
+    // started with PS5LM_SCREEN=off neither. The screen and the dashboard take
+    // about 350 MiB of the pool (measured), which a console that only serves
+    // can give to the model instead.
+    const FleetWorkerConfig fleet = read_fleet_worker_config(kFleetWorker);
+    const bool worker = fleet.state == FleetWorkerConfig::enabled;
+    const char * screen_switch = getenv(worker ? "PS5LM_WORKER_SCREEN" : "PS5LM_SCREEN");
+    const bool headless = (worker || fleet.state == FleetWorkerConfig::disabled) && screen_switch &&
+                          std::strcmp(screen_switch, "off") == 0;
+
     // The screen first: it takes from the same memory as the model.
     Display display;
-    if (!display.open(1920, 1080)) {
+    if (headless) {
+        ps5lm::log_line(worker ? "fleet worker without a screen (PS5LM_WORKER_SCREEN=off)\n"
+                               : "no screen (PS5LM_SCREEN=off): the TV keeps the system's splash\n");
+    } else if (!display.open(1920, 1080)) {
         ps5lm::log_line("no display\n");
     }
     hui::gfx::Renderer renderer;
     hui::gfx::Font regular, semibold, headline, mono;
     hui::ui::Fonts fonts;
-    const bool ui_ok = renderer.init() && load_font(renderer, "manrope-500.huifont", &regular, &fonts.regular) &&
+    const bool ui_ok = !headless && renderer.init() && load_font(renderer, "manrope-500.huifont", &regular, &fonts.regular) &&
                        load_font(renderer, "manrope-600.huifont", &semibold, &fonts.semibold) &&
                        load_font(renderer, "manrope-200.huifont", &headline, &fonts.display) &&
                        load_font(renderer, "dejavu-sans-mono.huifont", &mono, &fonts.mono);
     fonts.pixel = fonts.mono;
     fonts.hand = fonts.regular;
-    ps5lm::log_line("dashboard %s\n", ui_ok ? "ready" : "failed");
+    ps5lm::log_line("dashboard %s\n", ui_ok ? "ready" : headless ? "off" : "failed");
+    // What the screen and the dashboard took, apart from the GPU's own start-up.
+    log_memory("after the screen", false);
 
     Dashboard dash(fonts);
     DashboardFrame frame;
@@ -980,19 +997,56 @@ int main(int, char **) {
         render();
         display.swap();
     }
-    sceSystemServiceHideSplashScreen();
+    // A worker or the app without a screen leaves the system's splash up:
+    // something on the TV, drawn by the system, from none of the app's memory.
+    if (!headless) {
+        sceSystemServiceHideSplashScreen();
+    } else if (!worker) {
+        char text[128];
+        std::snprintf(text, sizeof(text), "PS5LM：屏幕已关闭（env.txt 中的 PS5LM_SCREEN）；服务在 %d 端口应答",
+                      kPort);
+        notify(text);
+    }
 
     // Fleet is a mutually exclusive startup mode, not another local model.
     // In particular, do not start StatsCollector (its HTTP probes), model
     // auto-load, downloads, or controller/file commands that could restart or
     // allocate memory behind the remote controller's back. Malformed config
     // stays here, with no listener and no fallback into normal model mode.
-    const FleetWorkerConfig fleet = read_fleet_worker_config(kFleetWorker);
     if (fleet.state != FleetWorkerConfig::disabled) {
+        // The weight cache, if env.txt asks for one: what cut-off writes left is
+        // removed and the rest kept to its size before the worker starts.
+        const RpcCache cache = rpc_cache_config(getenv("PS5LM_RPC_CACHE_GB"), "/data/PS5LM/rpc-cache");
+        const auto log_cache = [&](const RpcCacheUse & use, const char * when) {
+            ps5lm::log_line("fleet: weight cache %s: %.2f of %.0f GiB in %s, %llu files%s", when, use.bytes / 1073741824.0,
+                            cache.limit / 1073741824.0, cache.dir.c_str(), (unsigned long long) use.files,
+                            use.dropped ? "" : "\n");
+            if (use.dropped) {
+                std::printf(" (dropped %llu, %.2f GiB)\n", (unsigned long long) use.dropped, use.dropped_bytes / 1073741824.0);
+            }
+        };
+        if (!cache.error.empty()) {
+            ps5lm::log_line("fleet: %s\n", cache.error.c_str());
+        } else if (cache.dir.empty()) {
+            ps5lm::log_line("fleet: no weight cache (PS5LM_RPC_CACHE_GB in env.txt)\n");
+        } else if (fleet.state == FleetWorkerConfig::enabled) {
+            log_cache(prune_rpc_cache(cache, true), "at start");
+        }
+        // Parked state: on unless env.txt says PS5LM_PARK_GB=0. The RPC server
+        // keeps the folder to its size itself (it knows which key is in use).
+        const RpcPark park = rpc_park_config(getenv("PS5LM_PARK_GB"), "/data/PS5LM/park");
+        if (!park.error.empty()) {
+            ps5lm::log_line("fleet: %s\n", park.error.c_str());
+        } else if (park.dir.empty()) {
+            ps5lm::log_line("fleet: no parked state (PS5LM_PARK_GB=0 in env.txt)\n");
+        } else {
+            ps5lm::log_line("fleet: parked state in %s, up to %u GiB, now %.2f GiB\n", park.dir.c_str(), park.gib,
+                            folder_bytes(park.dir) / 1073741824.0);
+        }
         std::atomic<bool> stopped{ false };
         std::string worker_error = fleet.error;
         std::function<void()> worker = [&] {
-            worker_error = run_fleet_worker(fleet);
+            worker_error = run_fleet_worker(fleet, cache, park);
             std::printf("ps5lm-fleet: %s\n", worker_error.c_str());
             stopped.store(true, std::memory_order_release);
         };
@@ -1025,13 +1079,17 @@ int main(int, char **) {
         hui::ui::Feedback quiet;
         // Upstream's blocking API has no readiness callback: do not label this
         // as Ready. The host's successful RPC handshake verifies availability.
+        if (headless) {
+            ps5lm::log_line("fleet worker on %s, no screen: no authentication, isolated LAN only\n",
+                            fleet.endpoint.c_str());
+        }
         for (uint64_t n = 0;; ++n) {
             const bool failed = stopped.load(std::memory_order_acquire);
-            dash.set_busy(failed ? "fleet worker 已停止" : "实验性 fleet RPC worker",
-                failed ? worker_error : fleet.endpoint + " — 无认证；仅限隔离局域网");
-            quiet.clear();
-            dash.update(hui::InputFrame{}, 1.0f / 60.0f, quiet);
             if (ui_ok) {
+                dash.set_busy(failed ? "fleet worker 已停止" : "实验性 fleet RPC worker",
+                    failed ? worker_error : fleet.endpoint + " — 无认证；仅限隔离局域网");
+                quiet.clear();
+                dash.update(hui::InputFrame{}, 1.0f / 60.0f, quiet);
                 render();
                 if (n % 60 == 45 && !take_request_file("/data/PS5LM/screenshot").empty()) {
                     save_screen("/data/PS5LM/screen.bmp", display.width(), display.height());
@@ -1039,6 +1097,26 @@ int main(int, char **) {
                 display.swap();
             } else {
                 sceKernelUsleep(16667);
+            }
+            if (n == 120 || (n % 60 == 30 && !take_request_file("/data/PS5LM/memory").empty())) {
+                // What the worker holds: once it has started, and when asked
+                // (fleet's memory request, with a model loaded by the host).
+                // The pool figures only; asking ggml here could race the worker.
+                log_memory(n == 120 ? "worker started" : "worker asked", false);
+            }
+            // The write path parked state takes, measured beside a running worker
+            // (scripts/ps5lm-app.sh bench-park [GiB]).
+            if (n % 60 == 40) {
+                if (std::string g = take_request_file("/data/PS5LM/bench-park"); !g.empty()) {
+                    std::thread(probe_park, g).detach();
+                }
+            }
+            // Every 30 s: what the host's loads saved goes over the limit until then.
+            if (n % 1800 == 900 && !cache.dir.empty() && !failed) {
+                const RpcCacheUse use = prune_rpc_cache(cache, false);
+                if (use.dropped) {
+                    log_cache(use, "kept to size");
+                }
             }
             if (n % 60 == 0) {
                 quit_if_asked();  // Existing safe title-close path; not cancellation in a GPU call.
@@ -1051,6 +1129,15 @@ int main(int, char **) {
                 if (!take_request_file("/data/PS5LM/leave-worker").empty()) {
                     unlink(kFleetWorker);
                     ps5lm::log_line("fleet: leaving worker mode, restarting as the app\n");
+                    std::fflush(nullptr);
+                    log_sink_flush(1000);
+                    sceSystemServiceLoadExec("/app0/eboot.bin", nullptr);
+                }
+                // `unload`, as it restarts the app: here it restarts the worker,
+                // which reads env.txt again (its screen and cache settings) and
+                // gives back everything a host left allocated.
+                if (!take_request_file("/data/PS5LM/unload").empty()) {
+                    ps5lm::log_line("fleet: restarting the worker\n");
                     std::fflush(nullptr);
                     log_sink_flush(1000);
                     sceSystemServiceLoadExec("/app0/eboot.bin", nullptr);
@@ -1205,9 +1292,11 @@ int main(int, char **) {
     // Sound, as ps5-homebrew-ui's own app does.
     hui::audio::Mixer mixer;
     hui::ps5::AudioOut audio_out;
-    audio_out.start(mixer);
     hui::audio::SoundBank sounds;
-    sounds.load(sandbox_path(kAssets) + "/audio/sfx");
+    if (ui_ok) {  // without a screen, no dashboard to make sounds
+        audio_out.start(mixer);
+        sounds.load(sandbox_path(kAssets) + "/audio/sfx");
+    }
 
     dash.set_busy("");
     Market    market;
@@ -1309,7 +1398,12 @@ int main(int, char **) {
                 }
             }
         }
-        dash.update(in, dt, feedback);
+        // Without a screen the controller steers nothing: a press on a page
+        // nobody sees could load or unload a model. The PC's request files
+        // below still work.
+        if (ui_ok) {
+            dash.update(in, dt, feedback);
+        }
         for (const auto & cue : feedback.cues) {
             if (!models.settings.sounds) {
                 break;
@@ -1416,7 +1510,7 @@ int main(int, char **) {
                 std::vector<MarketJob> jobs;
                 for (const SuggestedFile * f : { &s.model, &s.mmproj }) {
                     if (f->file) {
-                        jobs.push_back({ s.repo, f->file, f->sha256, dir, f->bytes, f->save_as ? f->save_as : "" });
+                        jobs.push_back({ s.repo, f->file, f->sha256, dir, f->bytes, f->save_as ? f->save_as : "", s.revision });
                     }
                 }
                 if (!market.enqueue(jobs, free_gib(dir))) {
@@ -1495,6 +1589,8 @@ int main(int, char **) {
                 std::thread(probe_fetch, u).detach();
             } else if (!take_request_file(data_path("bench-write")).empty()) {
                 std::thread(probe_write).detach();
+            } else if (std::string g = take_request_file(data_path("bench-park")); !g.empty()) {
+                std::thread(probe_park, g).detach();
             } else if (!take_request_file(data_path("memory")).empty()) {
                 log_memory("asked");  // scripts/bench-ubatch.py: what a prompt left allocated
             } else if (std::string f = take_request_file(data_path("bench-read")); !f.empty()) {
@@ -1546,8 +1642,10 @@ int main(int, char **) {
                 const bool ok = save_screen(data_path("screen.bmp").c_str(), display.width(), display.height());
                 ps5lm::log_line("screenshot %s\n", ok ? "saved" : "failed");
             }
+            display.swap();  // paces the loop at the TV's 60 Hz
+        } else {
+            sceKernelUsleep(16667);  // the same pace without a screen
         }
-        display.swap();
         if (n % 60 == 0) {
             quit_if_asked();
         }
