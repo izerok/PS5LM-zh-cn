@@ -7,6 +7,26 @@ v0.1.x are the upstream payload releases by cobanov.
 
 ## [Unreleased]
 
+## [0.11.0-zh.3] - 2026-12-01
+
+这一版把同步上游与一个模型加载修复一起发出，并把版本号对齐回来：zh.2、zh.3 先前只打了
+git tag、没按规矩 bump `ps5/app/version.hpp`，包名与 app 内显示的版本一直停在 zh.1，现已
+改正。`contentVersion` 仍是 `01.011.000`。
+
+### Changed
+- **同步上游 PS5LM main `9766ad9`**：llama.cpp 钉版由 b11972 升到 `d2bceda3d`；网页 UI
+  汉化按新位置（`ui/apps/chat`）重做，共 1125 条；fork 补丁顺延重编号为 0023–0026
+  （realpath 修复、网页汉化、模型文件服务、模型文件界面），模型文件在线管理保留
+  （列表、上传、删除、重命名、切换）。
+
+### Fixed
+- **A model loads again with File tools on** (#122; upstream #127, commit `d9852df`). Since
+  llama.cpp d2bceda3d, llama-server refuses to start server tools on a non-loopback address
+  without an API key, and the app serves on the LAN with File tools on by default, so every
+  model load failed. The app now passes `--allow-unauthenticated-tools` with `--tools`, which
+  is what 0.11.0 did: the tools were reachable from the LAN without a key, inside the scratch
+  folder (patches/0003). An API key in Settings is #78.
+
 ## [0.11.0-zh.1] - 2026-11-19
 
 这个 fork 的第一个带后缀的包。名字里的 `0.11.0` 是它基于的上游版本，`zh.N` 是汉化自己的第
@@ -320,12 +340,6 @@ N 次发布；`contentVersion` 仍是 `01.011.000`（主机用它判断装的是
   build against one CPU RPC worker, with and without flash attention.
 
 ### Fixed
-- **A model loads again with File tools on** (#122). Since llama.cpp d2bceda3d, llama-server
-  refuses to start server tools on a non-loopback address without an API key, and the app
-  serves on the LAN with File tools on by default, so every model load failed. The app now
-  passes `--allow-unauthenticated-tools` with `--tools`, which is what 0.11.0 did: the tools
-  were reachable from the LAN without a key, inside the scratch folder (patches/0003). An API
-  key in Settings is #78.
 - **Suggested downloads no longer fail their checksum when a repository re-uploads a file**
   (#105). The entries pin each file's size and sha256 but were fetched from `resolve/main/`, so
   once a repository replaced a file, the download got the new one, failed "the checksum does not
