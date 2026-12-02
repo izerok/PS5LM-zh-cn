@@ -7,6 +7,24 @@ v0.1.x are the upstream payload releases by cobanov.
 
 ## [Unreleased]
 
+## [0.11.0-zh.6] - 2026-12-03
+
+这一版把 fork 对齐到上游 dfcde17，并补回之前漏掉的上游堆内存改动。`contentVersion`
+仍是 `01.011.000`。
+
+### Changed
+- **对齐上游 dfcde17**：Inkling 2 Mini 进推荐列表；混合模型只按 KV 层算规划
+  （LFM2/Jamba 这类混合架构受益）；MiniCPM-V 4.7 多轮保留此前的思考
+  （补丁 0013）；解码 OOM 恢复（0014）与低内存 grammar（0019）；
+  GGUF 头扫描加速。llama.cpp 钉版仍是 d2bceda3d。
+- **补回 title 堆内存归还**（上游 5e96235，之前只移植了 d9852df 单个修复时漏
+  掉）：`patches/sdk` 是 SDK 作者后来的 4 个堆补丁（2 MiB 一段、段与段之间
+  留空隙不再粘连、空段归还、`ps5_heap_trim`），构建时打到钉住的 SDK 上编
+  成 `libps5lm_heap.a` 优先链接；`ps5/app/heap_info.cpp` 在每次请求结束
+  0.25 秒后和每 10 秒做一次归还，内存行现在带精确 MiB（最大空闲块、堆已映
+  射/段数/在用量、归还耗时、在途请求数）。之前多轮看图请求会让 CPU 堆越长
+  越大、池子最大空闲块越缩越小，这一版把它还回去。
+
 ## [0.11.0-zh.5] - 2026-12-02
 
 这一版给常驻节点加了风扇目标温度管理：风扇的自动闭环只有一个可调量——目标
