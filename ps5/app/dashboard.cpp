@@ -1857,11 +1857,11 @@ void Dashboard::draw_console(gfx::DrawList & l) const {
         { "SoC 传感器", soc_hi > -100 ? format("%.0f", soc_lo) + " 至 " + deg(soc_hi) : std::string(kDash) },
         { "风扇", live_.fan >= 0 ? format("%.0f%%", 100.0 * live_.fan) : std::string(kDash) },
         { "目标温度",
-          live_.fan_factory < 0
-              ? std::string(kDash)
-              : live_.fan_custom && live_.fan_target > 0
-                    ? format("自定义 %d\xC2\xB0" "C（出厂 %d\xC2\xB0" "C）", live_.fan_target, live_.fan_factory)
-                    : format("出厂 %d\xC2\xB0" "C", live_.fan_factory) },
+          live_.fan_factory < 0 ? std::string(kDash)
+                                : live_.fan_custom && live_.fan_target > 0
+                                      ? "自定义 " + deg((float) live_.fan_target) + "（出厂 " +
+                                            deg((float) live_.fan_factory) + "）"
+                                      : "出厂 " + deg((float) live_.fan_factory) },
         { "", "" },
         { "功耗", live_.soc_power_w > 0 ? format("%.0f W", live_.soc_power_w) : std::string(kDash) },
         { "启动以来耗电", format("%.1f Wh", live_.energy_wh) },
