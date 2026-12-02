@@ -1,0 +1,22 @@
+# ps5lm-fan.elf: PS5LM's fan target keeper payload (fan_payload.c), built the
+# way third_party/ftpsrv's payload is: the payload SDK's prospero toolchain,
+# one C file. scripts/build-app.sh invokes this with PS5_PAYLOAD_SDK set and
+# ELF pointing at the build output.
+
+ifdef PS5_PAYLOAD_SDK
+    include $(PS5_PAYLOAD_SDK)/toolchain/prospero.mk
+else
+    $(error PS5_PAYLOAD_SDK is undefined)
+endif
+
+ELF := ps5lm-fan.elf
+
+CFLAGS := $(CFLAGS) -Wall -Werror -O2 -DNDEBUG
+
+all: $(ELF)
+
+$(ELF): fan_payload.c
+	$(CC) $(CFLAGS) -o $@ $^
+
+clean:
+	rm -f $(ELF)

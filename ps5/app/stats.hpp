@@ -91,7 +91,13 @@ struct Live {
     float soc_power_w = 0;
     float cpu_ghz = 0;
     float fan = -1;              // fan duty 0..1, below 0 when unread
-    bool  sensors_from_exporter = false;  // read from ps5-exporter, not the kernel
+    // The fan's target temperature, kept by fan_control: the factory target
+    // read back this boot and the one in effect now, -1 when unknown;
+    // fan_custom says the one in effect is the user's setting.
+    int  fan_factory = -1;
+    int  fan_target = -1;
+    bool fan_custom = false;
+    bool sensors_from_exporter = false;  // read from ps5-exporter, not the kernel
     std::vector<float> temp_history;  // SoC degrees C per second
     std::vector<float> power_history; // SoC watts per second
     // The same four over the last hour, a point per 30 seconds (their mean).
@@ -133,6 +139,7 @@ class StatsCollector {
     void set_model(const Live & model_part);   // model_* , ctx, kv_*, preset
     void set_models(const std::vector<ModelRow> & rows);
     void set_state(ServerState s);
+    void set_fan(int factory, int target, bool custom);  // from fan_control's watcher
     void set_scratch(double gib);
     void set_phase(std::string phase);
     // From llama-server's HTTP threads, through activity.cpp.

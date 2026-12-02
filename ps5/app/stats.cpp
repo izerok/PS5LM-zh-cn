@@ -338,6 +338,13 @@ void StatsCollector::activity_end(int id, int status) {
     }
 }
 
+void StatsCollector::set_fan(int factory, int target, bool custom) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    live_.fan_factory = factory;
+    live_.fan_target = target;
+    live_.fan_custom = custom;
+}
+
 void StatsCollector::set_scratch(double gib) {
     std::lock_guard<std::mutex> lock(mutex_);
     live_.scratch_gib = gib;

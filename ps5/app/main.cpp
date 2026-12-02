@@ -48,6 +48,7 @@
 #include <GL/glcorearb.h>
 
 #include "app_http.hpp"
+#include "fan_control.hpp"
 #include "dashboard.hpp"
 #include "log.hpp"
 #include "log_sink.hpp"
@@ -1178,6 +1179,11 @@ int main(int, char **) {
     // binds loopback behind it; the stats probes and ask_self above keep
     // asking 8081 and are forwarded like any other client.
     app_http_start(&stats);
+    // Fan target management (fan_control.cpp): probe /dev/icc_fan read-only,
+    // then keep a user-set target temperature applied -- in this process when
+    // the probe allows it, through the bundled fan payload when it does not.
+    // The dashboard's Console page and the 8081 service both report it.
+    fan_control_start(&stats);
     // The model about to load, by name, for Home while the GPU opens.
     {
         std::vector<std::string> next = read_lines(g_files.args);

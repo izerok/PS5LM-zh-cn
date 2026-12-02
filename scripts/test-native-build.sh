@@ -25,6 +25,10 @@ clang++ -std=c++17 -O1 ps5/app/ftp_writer_test.cpp ps5/app/ftp_writer.cpp -o "$o
 # Host check, no console or server: app_http's name rules, JSON and head parsing.
 clang++ -std=c++17 -O1 ps5/app/app_http_test.cpp -o "$output/tools/app_http_test"
 "$output/tools/app_http_test"
+# Host check, no console or server: fan_control's clamp, settings parsing and
+# the autoservo object's target byte.
+clang++ -std=c++17 -O1 ps5/app/fan_control_test.cpp -o "$output/tools/fan_control_test"
+"$output/tools/fan_control_test"
 ui="$root/third_party/ps5-homebrew-ui"
 ui_revision=$(git ls-tree HEAD third_party/ps5-homebrew-ui | awk '{print $3}')
 [[ -f "$ui/tools/fetch-opengl-sdk.sh" && $(git -C "$ui" rev-parse HEAD) == "$ui_revision" ]] || {

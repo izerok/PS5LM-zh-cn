@@ -80,6 +80,12 @@ mkdir -p "$out/ftpsrv"
 make -C "$ftpsrv" -f Makefile.ps5 PS5_PAYLOAD_SDK="$sdk" ELF="$out/ftpsrv/ps5lm-ftpsrv.elf" > "$out/ftpsrv.build.log" 2>&1 ||
     { tail -30 "$out/ftpsrv.build.log" >&2; exit 1; }
 
+# ps5lm-fan (ps5/payloads/fan): the fan target keeper payload. The app sends
+# it to elfldr when the title itself may not open /dev/icc_fan (fan_control.cpp).
+mkdir -p "$out/fan"
+make -C "$root/ps5/payloads/fan" -f Makefile.ps5 PS5_PAYLOAD_SDK="$sdk" ELF="$out/fan/ps5lm-fan.elf" > "$out/fan.build.log" 2>&1 ||
+    { tail -30 "$out/fan.build.log" >&2; exit 1; }
+
 # CI may omit the optional browser UI download; the console dashboard is unaffected.
 # 浏览器打开 :8081 的那一页就是 llama.cpp 自己的 UI（ui/apps/chat），由
 # patches/0024-webui-chinese.patch 换成中文，LLAMA_BUILD_UI=ON 让 CMake 跑 npm
@@ -128,6 +134,7 @@ cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/log_sink.cpp" -o 
 cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/probes.cpp" -o "$obj/probes.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/fetch.cpp" -o "$obj/fetch.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/app_http.cpp" -o "$obj/app_http.o"
+cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/fan_control.cpp" -o "$obj/fan_control.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -I "$llama/vendor" -c "$root/ps5/app/market.cpp" -o "$obj/market.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/ftp_writer.cpp" -o "$obj/ftp_writer.o"
 cxx -std=c++20 -fexceptions -fcxx-exceptions -c "$root/ps5/app/rpc_cache_writer.cpp" -o "$obj/rpc_cache_writer.o"
@@ -236,7 +243,7 @@ mapfile -t libs < <(find "$out/llama" -name '*.a' | sort)
 "$sdk/bin/prospero-lld" "${radv_linker_script[@]}" --eh-frame-hdr "${radv_link_flags[@]}" \
     --version-script "$vk/tooling/native/app-symbols.map" --exclude-libs=ALL \
     -e _start -o "$out/llvm-pie.elf" \
-    "$obj/app_crt.o" "$obj/app_cpp_runtime.o" "$obj/main.o" "$obj/display.o" "$obj/model_plan.o" "$obj/fleet_worker.o" "$obj/settings.o" "$obj/report.o" "$obj/storage.o" "$obj/log_sink.o" "$obj/probes.o" "$obj/fetch.o" "$obj/app_http.o" "$obj/market.o" "$obj/ftp_writer.o" "$obj/rpc_cache_writer.o" "$obj/rpc_park_writer.o" "$obj/activity.o" "$obj/sha256.o" "$obj/dashboard.o" "$obj/stats.o" \
+    "$obj/app_crt.o" "$obj/app_cpp_runtime.o" "$obj/main.o" "$obj/display.o" "$obj/model_plan.o" "$obj/fleet_worker.o" "$obj/settings.o" "$obj/report.o" "$obj/storage.o" "$obj/log_sink.o" "$obj/probes.o" "$obj/fetch.o" "$obj/app_http.o" "$obj/fan_control.o" "$obj/market.o" "$obj/ftp_writer.o" "$obj/rpc_cache_writer.o" "$obj/rpc_park_writer.o" "$obj/activity.o" "$obj/sha256.o" "$obj/dashboard.o" "$obj/stats.o" \
     --start-group "${libs[@]}" "$obj/libps5lm_kit.a" "$obj/libps5app_compat.a" "$out/gl/libps5lm_gl.a" --end-group \
     "$out/stubs/libSceAgc.so" "$out/stubs/libSceAgcDriver.so" \
     "${radv_link_inputs[@]}" \
@@ -301,5 +308,10 @@ printf '%s\n' "ftpsrv by John Törnblom and drakmor, GPL-3.0-or-later: https://g
     "Source: https://github.com/drakmor/ftpsrv/tree/$(git -C "$ftpsrv" rev-parse HEAD) (1.16-ng-stable)," \
     "with PS5LM's patches/ftpsrv/0001-loopback-only-for-ps5lm.patch: 127.0.0.1:2123 only, as ps5lm-ftpsrv." \
     > "$app/payloads/ps5lm-ftpsrv-NOTICE.txt"
+# ps5lm-fan, this project's own payload, with where its source lives.
+cp "$out/fan/ps5lm-fan.elf" "$app/payloads/ps5lm-fan.elf"
+printf '%s\n' "ps5lm-fan, part of PS5LM, GPL-3.0-or-later: keeps a user-set fan target temperature applied" \
+    "when the title may not open /dev/icc_fan itself. Source: ps5/payloads/fan/ in the PS5LM repository." \
+    > "$app/payloads/ps5lm-fan-NOTICE.txt"
 "$tool" self --inspect --file "$app/eboot.bin" > /dev/null
 echo "build-app: $app ($(stat -c %s "$app/eboot.bin") bytes)"

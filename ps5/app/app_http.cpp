@@ -13,6 +13,7 @@
 
 #include "app_http.hpp"
 
+#include "fan_control.hpp"
 #include "log.hpp"
 #include "stats.hpp"
 #include "storage.hpp"
@@ -747,6 +748,92 @@ void handle_stop(int fd) {
     send_json(fd, 200, "{\"restarting\":true,\"model\":null}");
 }
 
+// ---- /ps5lm/fan* handlers ------------------------------------------------------------
+// The fan's one knob (fan_control.cpp): the autoservo target temperature.
+// Temperatures and the duty come from the stats snapshot (read through
+// ps5-exporter, as the dashboard's are); the targets and the executor are
+// fan_control's own state.
+
+const char * executor_text(FanExecutor e) {
+    switch (e) {
+        case FanExecutor::title: return "title";
+        case FanExecutor::payload: return "payload";
+        default: return "none";
+    }
+}
+
+std::string fan_status_json() {
+    const FanStatus fs = fan_status();
+    const Live live = g_stats ? g_stats->snapshot() : Live();
+    const auto num = [](int v) { return v < 0 ? std::string("null") : std::to_string(v); };
+    const auto temp = [](float t) {
+        if (t < -100) {
+            return std::string("null");
+        }
+        char buf[32];
+        std::snprintf(buf, sizeof(buf), "%.0f", (double) t);
+        return std::string(buf);
+    };
+    const auto duty = [](float f) {
+        if (f < 0) {
+            return std::string("null");
+        }
+        char buf[32];
+        std::snprintf(buf, sizeof(buf), "%.3f", (double) f);
+        return std::string(buf);
+    };
+    return "{\"executor\":\"" + std::string(executor_text(fs.executor)) +
+           "\",\"factory_celsius\":" + num(fs.factory_c) + ",\"current_celsius\":" + num(fs.current_c) +
+           ",\"custom_celsius\":" + num(fs.custom_c) + ",\"custom_active\":" + (fs.custom_active ? "true" : "false") +
+           ",\"soc_celsius\":" + temp(live.soc_temp) + ",\"cpu_celsius\":" + temp(live.cpu_temp) +
+           ",\"fan_duty\":" + duty(live.fan) + "}";
+}
+
+void handle_fan(int fd) {
+    if (data_root().empty()) {
+        send_error(fd, 501, "fan control is not available on this server");
+        return;
+    }
+    send_json(fd, 200, fan_status_json());
+}
+
+void handle_fan_target(int fd, const Head & head, SocketBuf & in) {
+    if (data_root().empty()) {
+        send_error(fd, 501, "fan control is not available on this server");
+        return;
+    }
+    std::string body;
+    if (!read_json_body(fd, head, in, body)) {
+        return;
+    }
+    long long celsius = 0;
+    if (!fan_detail::json_get_int(body, "celsius", celsius)) {
+        send_error(fd, 400, "a JSON body with an integer \"celsius\" is required");
+        return;
+    }
+    std::string error;
+    const int rc = fan_set_target((int) celsius, error);
+    if (rc != 200) {
+        send_error(fd, rc, error);
+        return;
+    }
+    send_json(fd, 200, fan_status_json());
+}
+
+void handle_fan_reset(int fd) {
+    if (data_root().empty()) {
+        send_error(fd, 501, "fan control is not available on this server");
+        return;
+    }
+    std::string error;
+    const int rc = fan_reset(error);
+    if (rc != 200) {
+        send_error(fd, rc, error);
+        return;
+    }
+    send_json(fd, 200, fan_status_json());
+}
+
 // ---- the management page -------------------------------------------------------------
 // One page, no assets, drawn only from this service's own endpoints. It is
 // what "/" shows while no model runs, and it stays reachable at /ps5lm.
@@ -759,7 +846,8 @@ const char kPage[] = R"HTML(<!DOCTYPE html>
 <title>PS5LM 模型管理</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:2em auto;max-width:56em;padding:0 1em;color:#222}
-h1{font-size:1.4em} table{border-collapse:collapse;width:100%}
+h1{font-size:1.4em} h2{font-size:1.15em;margin-top:1.4em}
+table{border-collapse:collapse;width:100%}
 td,th{border-bottom:1px solid #ddd;padding:.45em .5em;text-align:left;vertical-align:top}
 button{margin-right:.4em;padding:.35em .9em;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
@@ -783,6 +871,14 @@ progress{width:100%;height:1.1em}
 <tbody id="rows"></tbody>
 </table>
 <p class="mut">启动、停止、切换都会让 app 重启一次（约半分钟），页面会自动恢复刷新。聊天界面在模型就绪后回到根路径。</p>
+<h2>风扇</h2>
+<div id="fan">正在读取风扇状态…</div>
+<p>
+  <label>目标温度 <input type="number" id="fanTarget" min="60" step="1" style="width:6em"> °C</label>
+  <button id="fanSet">设置目标</button>
+  <button id="fanReset">恢复自动</button>
+</p>
+<p class="mut">目标温度只能设在 60 °C 到出厂目标之间：设得越低，风扇越早介入，机器更凉也更吵。设置由 app 持续巡检保持，app 重启后自动恢复；「恢复自动」回到出厂目标。没设置过时这里只显示状态。</p>
 <script>
 const $ = id => document.getElementById(id);
 let cur = { state: 'no_model', running: null };
@@ -852,12 +948,36 @@ async function refresh(){
   } catch (e) {
     $('status').textContent = '服务暂时不应答（app 可能正在重启），稍后自动重试…';
   }
+  refreshFan();
+}
+async function refreshFan(){
+  try {
+    const f = await api('/ps5lm/fan');
+    const deg = v => v == null ? '未知' : v + ' °C';
+    $('fan').textContent = 'SoC ' + deg(f.soc_celsius) + '；CPU ' + deg(f.cpu_celsius)
+      + '；风扇占空比 ' + (f.fan_duty == null ? '未知' : Math.round(f.fan_duty * 100) + '%')
+      + '；当前目标 ' + deg(f.current_celsius) + '（出厂 ' + deg(f.factory_celsius) + '）'
+      + (f.custom_celsius != null
+          ? (f.custom_active ? '；自定义 ' + f.custom_celsius + ' °C 生效中' : '；自定义 ' + f.custom_celsius + ' °C 已设置，等待生效')
+          : '；自动（出厂目标）')
+      + '；执行：' + (f.executor === 'title' ? 'app 直写' : f.executor === 'payload' ? '随包 payload' : '未就绪');
+    if (f.factory_celsius != null) $('fanTarget').max = f.factory_celsius;
+    if (document.activeElement !== $('fanTarget') && f.custom_celsius != null) $('fanTarget').value = f.custom_celsius;
+  } catch (e) {
+    $('fan').textContent = '风扇状态暂时不可用。';
+  }
 }
 async function act(fn){
   try { await fn(); } catch (e) { alert(e.message); }
   setTimeout(refresh, 800);
 }
 $('stop').onclick = () => { if (confirm('停止当前模型？app 将不带模型重启。')) act(() => api('/ps5lm/models/stop', { method: 'POST' })); };
+$('fanSet').onclick = () => {
+  const v = parseInt($('fanTarget').value, 10);
+  if (!Number.isFinite(v)) { alert('先填一个目标温度'); return; }
+  act(() => api('/ps5lm/fan/target', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ celsius: v }) }));
+};
+$('fanReset').onclick = () => { if (confirm('恢复自动（出厂目标温度）？')) act(() => api('/ps5lm/fan/reset', { method: 'POST' })); };
 $('upload').onclick = () => {
   const file = $('file').files[0];
   if (!file) { alert('先选择一个 .gguf 文件'); return; }
@@ -1033,6 +1153,12 @@ void handle_conn(int cfd) {
         handle_stop(cfd);
     } else if (path.rfind("/ps5lm/models/", 0) == 0 && method == "DELETE") {
         handle_delete(cfd, pct_decode(path.substr(std::strlen("/ps5lm/models/"))));
+    } else if (path == "/ps5lm/fan" && method == "GET") {
+        handle_fan(cfd);
+    } else if (path == "/ps5lm/fan/target" && method == "POST") {
+        handle_fan_target(cfd, head, in);
+    } else if (path == "/ps5lm/fan/reset" && method == "POST") {
+        handle_fan_reset(cfd);
     } else if (path == "/ps5lm" && method == "GET") {
         handle_page(cfd);
     } else if (path.rfind("/ps5lm/", 0) == 0 || path == "/ps5lm") {
