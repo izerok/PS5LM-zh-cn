@@ -3,9 +3,11 @@
 //
 // A title gets the console's direct memory (12 GiB) where a payload gets none,
 // and RADV turns it into Vulkan device memory, so the whole model sits on the
-// GPU. llama-server runs on its own thread on port 8081 (chat page and OpenAI
-// API); the main thread draws the dashboard, reads the controller and plays
-// the interface sounds. Models come from /data/PS5LM/models and USB drives; the
+// GPU. The app's own HTTP service listens on port 8081 from the start
+// (app_http.cpp: management page, the model files, start/stop) and forwards
+// the chat page and the OpenAI API to llama-server, which runs on its own
+// thread bound to loopback; the main thread draws the dashboard, reads the
+// controller and plays the interface sounds. Models come from /data/PS5LM/models and USB drives; the
 // planner (model_plan.cpp) picks each one's context and cache for the memory
 // free. /data/PS5LM/app-args.txt, one argument per line, overrides all of it.
 // The app logs to /data/PS5LM/app.log and llama.log. When the HEN keeps /data
@@ -45,6 +47,7 @@
 
 #include <GL/glcorearb.h>
 
+#include "app_http.hpp"
 #include "dashboard.hpp"
 #include "log.hpp"
 #include "log_sink.hpp"
@@ -791,6 +794,19 @@ struct Models {
     }
 
     void start(const std::string & path, std::vector<std::string> args, StatsCollector & stats, const Live & model_part) {
+        // The server binds loopback on the internal port: the app's own HTTP
+        // service owns 8081 from the moment the app starts and forwards to
+        // it (app_http.cpp), so the management page is up before any model
+        // loads and the chat page keeps its address. A --host/--port from
+        // the planner or app-args.txt gives way to that.
+        for (auto it = args.begin(); it != args.end();) {
+            if (*it == "--host" || *it == "--port") {
+                it = args.erase(it, std::min(it + 2, args.end()));
+            } else {
+                ++it;
+            }
+        }
+        args.insert(args.end(), { "--host", "127.0.0.1", "--port", std::to_string(kBackendPort) });
         // llama.cpp's own log, written as it goes (it survives a crash), and
         // the metrics the dashboard reads.
         args.insert(args.begin(), { "--log-file", g_files.llama_log });
@@ -1157,6 +1173,11 @@ int main(int, char **) {
     if (app_storage() && models.settings.download_dir.rfind(kFullRoot, 0) == 0) {
         models.settings.download_dir = g_files.models;
     }
+    // The app's own HTTP service: listening on 8081 from now until the
+    // process exits, before any model loads (app_http.cpp). llama-server
+    // binds loopback behind it; the stats probes and ask_self above keep
+    // asking 8081 and are forwarded like any other client.
+    app_http_start(&stats);
     // The model about to load, by name, for Home while the GPU opens.
     {
         std::vector<std::string> next = read_lines(g_files.args);
