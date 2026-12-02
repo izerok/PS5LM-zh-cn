@@ -322,8 +322,10 @@ model_plan.cpp,"%s%uk context, %s cache%s: %.1f of %.1f GiB",%s%uk 上下文，%
 model_plan.cpp,decision model (,决策模型（
 model_plan.cpp,"), ",），
 model_plan.cpp,", images",，图像
+model_plan.cpp,"26B MoE, 3.4B active, looped; UD-Q2_K_XL leaves room for a long context",26B MoE，3.4B 激活，循环结构；UD-Q2_K_XL 能留出长上下文空间
 suggested.hpp,"The strongest model that fits, with a 64k context",能放下的最强模型，64k 上下文
 suggested.hpp,"Qwen 3.8 27B in ternary weights, with a 64k context",Qwen 3.8 27B 三值权重，64k 上下文
+suggested.hpp,"Looped MoE, strong at code, with a 64k context",循环 MoE，代码强，64k 上下文
 suggested.hpp,Fast all-rounder that leaves room for long chats,全能又快，留足长对话空间
 suggested.hpp,"Reads images, quick replies",能看图，回复快
 suggested.hpp,"Small and very fast, reads images",又小又快，能看图
