@@ -7,6 +7,20 @@ v0.1.x are the upstream payload releases by cobanov.
 
 ## [Unreleased]
 
+## [0.11.0-zh.7] - 2026-12-03
+
+这一版把 fork 对齐到上游 7d00301：流式回复的 keep-alive 守卫测试。`contentVersion`
+仍是 `01.011.000`。
+
+### Changed
+- **对齐上游 7d00301**：上游加了一个测试，守住流式回复不断 keep-alive 连接
+  （两个流式请求加一个普通请求走同一条连接，chat、messages、responses、
+  completion 四个端点都测）。修复本身在 llama.cpp 钉版 d2bceda3d 里
+  （ggml-org/llama.cpp#30492）：之前流式回复结束时 chunk 提供方调了 `done()`
+  又返回 false，cpp-httplib 当成取消处理，直接关了标着 Keep-Alive 的连接；
+  复用连接的客户端立刻断连，Open WebUI 的 agent 多轮调工具会在第一次工具
+  调用后停住。钉版不变，补丁也不用加。
+
 ## [0.11.0-zh.6] - 2026-12-03
 
 这一版把 fork 对齐到上游 dfcde17，并补回之前漏掉的上游堆内存改动。`contentVersion`
