@@ -7,6 +7,44 @@ v0.1.x are the upstream payload releases by cobanov.
 
 ## [Unreleased]
 
+## [0.11.0-zh.8] - 2026-12-04
+
+这一版把 vendored 的 llama.cpp 钉版从 d2bceda3d（2026-11-22）bump 到
+2026-12-04 的最新 master 017c3a78（343 个提交之后）。`contentVersion`
+仍是 `01.011.000`。上游 cobanov/PS5LM 仍在 7d00301，这次是 fork 单方面
+往前 bump，树组装方式不变，以后上游对齐还能合进来。
+
+### Added
+- **MiniCPM5 能进了**：新钉版含 llama.cpp #32644（MiniCPM5 MoE 支持，
+  b12847），MiniCPM5-15B-A2.5B 的 Q4_K_M（约 9.1 GB）现在可以加载，小
+  上下文下能进 12 GiB 的 title 池子。注意：主机沙箱只有 6 GiB 内存，
+  9.1 GB 的模型在沙箱里加载三次都被 OOM 杀掉，加载与问答还没在主机上
+  实跑过，待真机验证；文件本身已核对（GGUF 元数据：28 层、512K 上下
+  文、160 专家/每 token 用 16，与官方规格一致）。
+
+### Changed
+- **全部 31 个补丁重贴到新底子上**：上游 0001–0022、fork 自有
+  0023–0026、fleet 0001–0009（0010 见下）。网页 UI 汉化、模型文件管
+  理、风扇控制、App 常驻 8081 服务、heap 回吐都在。主机验证：构建
+  206/206，keep-alive 流式测试通过，--rpc 套件 11 项全部通过（这是
+  第一次在主机上跑全 --rpc，zh.7 时没跑过），旧模型 LFM3-VL-2B 加载
+  与生成正常。
+- **RPC 协议大版本 10 → 11**：上游在这 12 天里升了
+  `RPC_PROTO_MAJOR_VERSION`。主机与 PS5 worker 必须一起升到 zh.8，
+  v11 拒绝 v10 的握手；反之亦然。测试里硬编码的版本号与 GRAPH_FREE
+  命令号（23 → 24，上游在 23 位插了 SUPPORTS_OP）已跟上。
+- **PARK 分发修了一个重贴 bug**：上游把 RPC 服务端分发改成表驱动加
+  `ok` 标志，0009 的 PARK case 原样搬过来后成功也不设 `ok`，第一个
+  PARK 请求回包后连接就被关掉，slot save 在第二次 park 调用时断开。
+  现已补 `ok = true`，park 测试 11 个 case 在真模型 Qwen3.5-0.8B 上
+  全部通过。
+
+### Removed
+- **撤掉 `patches/fleet/0010`**：上游新加的 `RPC_CMD_SUPPORTS_OP`
+  会向 worker 逐个问 op（探针图 + 每种布局缓存），正是 0010 想绕过
+  的事；留着它会让有能力的 worker（CPU/CUDA）也被迫报不支持，是行
+  为倒退。下面 zh.1 那条 0010 的说明已加注。
+
 ## [0.11.0-zh.7] - 2026-12-03
 
 这一版把 fork 对齐到上游 7d00301：流式回复的 keep-alive 守卫测试。`contentVersion`
@@ -303,6 +341,9 @@ N 次发布；`contentVersion` 仍是 `01.011.000`（主机用它判断装的是
     RPC device said yes for every op without asking its worker, and ggml-vulkan has no
     such kernel, so a console would have been sent an op it cannot run.
     `GGML_RPC_KV_ROWS=1` on the host offers it again.
+    **Dropped in 0.11.0-zh.8**: upstream's `RPC_CMD_SUPPORTS_OP` now asks the worker
+    per op, which is what this patch worked around; keeping it would force capable
+    workers to report unsupported.
   - The other patches are re-based; `0016`, `fleet/0005`, `fleet/0007` and `fleet/0009`
     with small changes for llama.cpp's reference-counted checkpoints and its new RPC
     send path. `--defrag-thold` is gone from llama-server.
