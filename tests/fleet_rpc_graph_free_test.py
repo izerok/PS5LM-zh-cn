@@ -83,7 +83,7 @@ def connect(port):
     sock = socket.create_connection(('127.0.0.1', port), timeout=5)
     sock.settimeout(30)
     hello = request(sock, HELLO, bytes(24), 28)
-    assert hello[0] == 10, hello[:3]
+    assert hello[0] == 11, hello[:3]  # upstream bumped the major version 10 -> 11 (d2bceda3d -> 017c3a78)
     remote, _ = struct.unpack('<QQ', request(sock, ALLOC_BUFFER, struct.pack('<IQ', 0, 4096), 16))
     base, = struct.unpack('<Q', request(sock, BUFFER_GET_BASE, struct.pack('<Q', remote), 8))
     return sock, hello, remote, base
