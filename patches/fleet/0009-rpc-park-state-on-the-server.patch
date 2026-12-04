@@ -121,7 +121,7 @@ index 998cdfe..e2b1f03 100644
  }
  #endif
 diff --git a/ggml/src/ggml-rpc/ggml-rpc.cpp b/ggml/src/ggml-rpc/ggml-rpc.cpp
-index 802fdc7..e99aeeb 100644
+index 802fdc7..1978914 100644
 --- a/ggml/src/ggml-rpc/ggml-rpc.cpp
 +++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
 @@ -27,6 +27,8 @@
@@ -424,7 +424,7 @@ index 802fdc7..e99aeeb 100644
  // graph compute is asynchronous; commands that read or write buffer data synchronize first
  void rpc_server::sync_all_backends() {
      for (ggml_backend_t backend : backends) {
-@@ -2932,6 +3148,36 @@ static void rpc_serve_client(const std::vector<ggml_backend_t> & backends, const
+@@ -2932,6 +3148,37 @@ static void rpc_serve_client(const std::vector<ggml_backend_t> & backends, const
                  case RPC_CMD_COPY_TENSOR:       ok = rpc_serve<RPC_CMD_COPY_TENSOR>      (sock, server, &rpc_server::copy_tensor);       break;
                  case RPC_CMD_GRAPH_RECOMPUTE:   ok = rpc_serve<RPC_CMD_GRAPH_RECOMPUTE>  (sock, server, &rpc_server::graph_recompute);   break;
                  case RPC_CMD_GRAPH_FREE:        ok = rpc_serve<RPC_CMD_GRAPH_FREE>       (sock, server, &rpc_server::graph_free);        break;
@@ -456,12 +456,13 @@ index 802fdc7..e99aeeb 100644
 +                        (out_size > 0 && !sock->send_data(server.park_buffer(), out_size)) || !sock->flush()) {
 +                        return;
 +                    }
++                    ok = true;
 +                    break;
 +                }
                  case RPC_CMD_COMM_INIT:         ok = rpc_serve<RPC_CMD_COMM_INIT>        (sock, server, &rpc_server::comm_init);         break;
                  case RPC_CMD_COMM_ALLREDUCE:    ok = rpc_serve<RPC_CMD_COMM_ALLREDUCE>   (sock, server, &rpc_server::comm_allreduce);    break;
                  case RPC_CMD_COMM_FREE:         ok = rpc_serve<RPC_CMD_COMM_FREE>        (sock, server, &rpc_server::comm_free);         break;
-@@ -3359,6 +3605,9 @@ static void * ggml_backend_rpc_get_proc_address(ggml_backend_reg_t reg, const ch
+@@ -3359,6 +3606,9 @@ static void * ggml_backend_rpc_get_proc_address(ggml_backend_reg_t reg, const ch
      if (std::strcmp(name, "ggml_backend_rpc_start_server") == 0) {
          return (void *)ggml_backend_rpc_start_server;
      }
