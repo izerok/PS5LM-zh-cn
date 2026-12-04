@@ -28,10 +28,10 @@ about 4), so eight came to 20 MiB more than before; a host that serves one
 slot needs two or three.
 
 diff --git a/ggml/src/ggml-rpc/ggml-rpc.cpp b/ggml/src/ggml-rpc/ggml-rpc.cpp
-index 631a56d49..790c54596 100644
+index fc2b39e..1e1a7f5 100644
 --- a/ggml/src/ggml-rpc/ggml-rpc.cpp
 +++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
-@@ -16,6 +16,7 @@
+@@ -17,6 +17,7 @@
  #include <condition_variable>
  #include <future>
  #include <memory>
@@ -39,23 +39,23 @@ index 631a56d49..790c54596 100644
  #include <mutex>
  #include <unordered_map>
  #include <unordered_set>
-@@ -84,6 +85,7 @@ enum rpc_cmd {
-     RPC_CMD_COMM_INIT,
+@@ -86,6 +87,7 @@ enum rpc_cmd {
      RPC_CMD_COMM_ALLREDUCE,
      RPC_CMD_COMM_FREE,
+     RPC_CMD_SUPPORTS_OP,
 +    RPC_CMD_GRAPH_FREE,
      RPC_CMD_NONE,
      RPC_CMD_COUNT,
  };
-@@ -115,6 +117,7 @@ static const char * rpc_cmd_name(enum rpc_cmd cmd) {
-         case RPC_CMD_COMM_INIT:         return "COMM_INIT";
+@@ -118,6 +120,7 @@ static const char * rpc_cmd_name(enum rpc_cmd cmd) {
          case RPC_CMD_COMM_ALLREDUCE:    return "COMM_ALLREDUCE";
          case RPC_CMD_COMM_FREE:         return "COMM_FREE";
+         case RPC_CMD_SUPPORTS_OP:       return "SUPPORTS_OP";
 +        case RPC_CMD_GRAPH_FREE:        return "GRAPH_FREE";
          case RPC_CMD_NONE:              return "NONE";
          default:                        return "UNKNOWN";
      }
-@@ -127,6 +130,18 @@ const size_t HASH_THRESHOLD = 10 * 1024 * 1024;
+@@ -130,6 +133,18 @@ const size_t HASH_THRESHOLD = 10 * 1024 * 1024;
  // so that both sides clear their caches at the same point in the message stream
  const size_t GRAPH_CACHE_MAX = 1024;
  
@@ -74,7 +74,7 @@ index 631a56d49..790c54596 100644
  struct rpc_msg_hello_req {
      uint8_t conn_caps[RPC_CONN_CAPS_SIZE];
  };
-@@ -251,6 +266,11 @@ struct rpc_msg_graph_recompute_req {
+@@ -254,6 +269,11 @@ struct rpc_msg_graph_recompute_req {
      uint64_t uid;
  };
  
@@ -83,10 +83,18 @@ index 631a56d49..790c54596 100644
 +    uint64_t uid;
 +};
 +
- struct rpc_msg_get_tensor_2d_req {
+ // GET_TENSOR_2D request and SET_TENSOR_2D header
+ struct rpc_msg_tensor_2d_req {
      rpc_tensor tensor;
-     uint64_t offset;
-@@ -568,6 +588,9 @@ private:
+@@ -324,6 +344,7 @@ RPC_MSG_TYPES(RPC_CMD_GRAPH_RECOMPUTE,   rpc_msg_graph_recompute_req,   void);
+ RPC_MSG_TYPES(RPC_CMD_COMM_INIT,         rpc_msg_comm_init_req,         rpc_msg_comm_init_rsp);
+ RPC_MSG_TYPES(RPC_CMD_COMM_ALLREDUCE,    rpc_msg_comm_allreduce_req,    void);
+ RPC_MSG_TYPES(RPC_CMD_COMM_FREE,         rpc_msg_comm_free_req,         void);
++RPC_MSG_TYPES(RPC_CMD_GRAPH_FREE,        rpc_msg_graph_free_req,        void);
+ 
+ #undef RPC_MSG_TYPES
+ 
+@@ -731,6 +752,9 @@ private:
      socket_ptr    sock;
  
      rpc_dispatcher_flags flags = {};
@@ -96,7 +104,7 @@ index 631a56d49..790c54596 100644
  
      std::atomic_uint busy_spin_users = 0;
      std::atomic_bool running;
-@@ -671,6 +694,7 @@ bool rpc_dispatcher::start(const std::string & endpoint) {
+@@ -834,6 +858,7 @@ bool rpc_dispatcher::start(const std::string & endpoint) {
          LOG_ERROR("RPC handshake failed for %s\n", endpoint.c_str());
          return false;
      }
@@ -104,7 +112,7 @@ index 631a56d49..790c54596 100644
      LOG_DBG("[%s] connected to %s\n", __func__, endpoint.c_str());
      running = true;
      thread = std::thread(rpc_dispatcher_trampoline, this);
-@@ -1280,6 +1304,27 @@ void rpc_dispatcher::graph_compute(uint32_t device, const ggml_cgraph * cgraph)
+@@ -1341,6 +1366,24 @@ void rpc_dispatcher::graph_compute(uint32_t device, const ggml_cgraph * cgraph)
      auto & device_graph_uids = graph_uids[device];
      bool reuse = cgraph->uid != 0 && device_graph_uids.count(cgraph->uid) > 0;
      LOG_DBG("[%s] device: %u, uid: %" PRIu64 ", n_nodes: %u, reuse: %s\n", __func__, device, cgraph->uid, cgraph->n_nodes, reuse ? "yes" : "no");
@@ -121,18 +129,15 @@ index 631a56d49..790c54596 100644
 +            return v > 0 ? (size_t) v : GRAPH_CACHE_KEEP;
 +        }();
 +        while (lru.size() > keep) {
-+            auto request = std::make_shared<rpc_msg_graph_free_req>();
-+            request->device = device;
-+            request->uid    = lru.back();
 +            device_graph_uids.erase(lru.back());
++            call_async<RPC_CMD_GRAPH_FREE>({ device, lru.back() });
 +            lru.pop_back();
-+            send_async(RPC_CMD_GRAPH_FREE, request, sizeof(*request));
 +        }
 +    }
      if (reuse) {
-         auto request = std::make_shared<rpc_msg_graph_recompute_req>();
-         request->device = device;
-@@ -1291,6 +1336,7 @@ void rpc_dispatcher::graph_compute(uint32_t device, const ggml_cgraph * cgraph)
+         call_async<RPC_CMD_GRAPH_RECOMPUTE>({ device, cgraph->uid });
+     } else {
+@@ -1349,6 +1392,7 @@ void rpc_dispatcher::graph_compute(uint32_t device, const ggml_cgraph * cgraph)
                  LOG_DBG("[%s] clearing graph cache for device %u (%zu entries)\n",
                          __func__, device, device_graph_uids.size());
                  device_graph_uids.clear();
@@ -140,7 +145,7 @@ index 631a56d49..790c54596 100644
              }
              device_graph_uids.insert(cgraph->uid);
          }
-@@ -1441,6 +1487,7 @@ public:
+@@ -1589,6 +1633,7 @@ public:
      ~rpc_server();
  
      void hello(rpc_msg_hello_rsp & response);
@@ -148,7 +153,7 @@ index 631a56d49..790c54596 100644
      bool alloc_buffer(const rpc_msg_alloc_buffer_req & request, rpc_msg_alloc_buffer_rsp & response);
      bool get_alignment(const rpc_msg_get_alignment_req & request, rpc_msg_get_alignment_rsp & response);
      bool get_max_size(const rpc_msg_get_max_size_req & request, rpc_msg_get_max_size_rsp & response);
-@@ -1518,6 +1565,9 @@ void rpc_server::hello(rpc_msg_hello_rsp & response) {
+@@ -1676,6 +1721,9 @@ void rpc_server::hello(rpc_msg_hello_rsp & response) {
      response.minor = RPC_PROTO_MINOR_VERSION;
      response.patch = RPC_PROTO_PATCH_VERSION;
      response.flags = cache_dir ? RPC_DISPATCHER_FLAGS_SEND_TENSOR_HASH : 0;
@@ -158,7 +163,7 @@ index 631a56d49..790c54596 100644
      LOG_DBG("[%s] version: %d.%d.%d\n", __func__, response.major, response.minor, response.patch);
  }
  
-@@ -2347,6 +2397,19 @@ bool rpc_server::graph_recompute(const rpc_msg_graph_recompute_req & request) {
+@@ -2336,6 +2384,19 @@ bool rpc_server::graph_recompute(const rpc_msg_graph_recompute_req & request) {
      return true;
  }
  
@@ -178,20 +183,11 @@ index 631a56d49..790c54596 100644
  // graph compute is asynchronous; commands that read or write buffer data synchronize first
  void rpc_server::sync_all_backends() {
      for (ggml_backend_t backend : backends) {
-@@ -2993,6 +3056,16 @@ static void rpc_serve_client(const std::vector<ggml_backend_t> & backends, const
-                 }
-                 break;
-             }
-+            case RPC_CMD_GRAPH_FREE: {
-+                rpc_msg_graph_free_req request;
-+                if (!recv_msg(sock, &request, sizeof(request))) {
-+                    return;
-+                }
-+                if (!server.graph_free(request)) {
-+                    return;
-+                }
-+                break;
-+            }
-             case RPC_CMD_COMM_INIT: {
-                 rpc_msg_comm_init_req request;
-                 if (!recv_msg(sock, &request, sizeof(request))) {
+@@ -2816,6 +2877,7 @@ static void rpc_serve_client(const std::vector<ggml_backend_t> & backends, const
+                 case RPC_CMD_GET_TENSOR_2D:     ok = rpc_serve<RPC_CMD_GET_TENSOR_2D>    (sock, server, &rpc_server::get_tensor_2d);     break;
+                 case RPC_CMD_COPY_TENSOR:       ok = rpc_serve<RPC_CMD_COPY_TENSOR>      (sock, server, &rpc_server::copy_tensor);       break;
+                 case RPC_CMD_GRAPH_RECOMPUTE:   ok = rpc_serve<RPC_CMD_GRAPH_RECOMPUTE>  (sock, server, &rpc_server::graph_recompute);   break;
++                case RPC_CMD_GRAPH_FREE:        ok = rpc_serve<RPC_CMD_GRAPH_FREE>       (sock, server, &rpc_server::graph_free);        break;
+                 case RPC_CMD_COMM_INIT:         ok = rpc_serve<RPC_CMD_COMM_INIT>        (sock, server, &rpc_server::comm_init);         break;
+                 case RPC_CMD_COMM_ALLREDUCE:    ok = rpc_serve<RPC_CMD_COMM_ALLREDUCE>   (sock, server, &rpc_server::comm_allreduce);    break;
+                 case RPC_CMD_COMM_FREE:         ok = rpc_serve<RPC_CMD_COMM_FREE>        (sock, server, &rpc_server::comm_free);         break;

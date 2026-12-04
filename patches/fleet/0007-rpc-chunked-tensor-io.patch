@@ -19,10 +19,10 @@ problem is bounded there too. It still builds every GET_TENSOR answer in one
 buffer, and the 2-D variants in one message, so the split stays, at 8 MiB.
 
 diff --git a/ggml/src/ggml-rpc/ggml-rpc.cpp b/ggml/src/ggml-rpc/ggml-rpc.cpp
-index ad6f7484a..099177848 100644
+index 1e1a7f5..802fdc7 100644
 --- a/ggml/src/ggml-rpc/ggml-rpc.cpp
 +++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
-@@ -895,7 +895,27 @@ static bool rpc_use_hash_cache(const rpc_dispatcher & dispatcher, const ggml_ten
+@@ -1032,6 +1032,20 @@ static bool rpc_use_hash_cache(const rpc_dispatcher & dispatcher, const ggml_ten
      return dispatcher.get_send_tensor_hash() && size > HASH_THRESHOLD && tensor->buffer->usage == GGML_BACKEND_BUFFER_USAGE_WEIGHTS;
  }
  
@@ -40,6 +40,12 @@ index ad6f7484a..099177848 100644
 +    return v;
 +}
 +
+ // true if the server loaded the data from its cache; on a miss, cache_flag asks it to cache the data sent next
+ static bool rpc_set_tensor_from_cache(rpc_dispatcher & dispatcher, const ggml_tensor * tensor, const rpc_tensor & wire,
+                                       const void * data, size_t offset, size_t size, uint8_t & cache_flag) {
+@@ -1049,6 +1063,12 @@ static bool rpc_set_tensor_from_cache(rpc_dispatcher & dispatcher, const ggml_te
+ }
+ 
  static void ggml_backend_rpc_buffer_set_tensor(ggml_backend_buffer_t buffer, ggml_tensor * tensor, const void * data, size_t offset, size_t size) {
 +    if (const size_t chunk = rpc_chunk_bytes(); chunk && size > chunk && !rpc_use_hash_cache(*((ggml_backend_rpc_buffer_context *) buffer->context)->dispatcher, tensor, size)) {
 +        for (size_t o = 0; o < size; o += chunk) {
@@ -48,9 +54,9 @@ index ad6f7484a..099177848 100644
 +        return;
 +    }
      ggml_backend_rpc_buffer_context * ctx = (ggml_backend_rpc_buffer_context *)buffer->context;
-     rpc_tensor rpc_tensor = serialize_tensor(tensor);
-     uint8_t cache_flag = 0;
-@@ -924,6 +944,14 @@ static void ggml_backend_rpc_buffer_set_tensor(ggml_backend_buffer_t buffer, ggm
+     const rpc_tensor wire = serialize_tensor(tensor);
+     LOG_DBG2("[%s] tensor: %s, offset: %zu, size: %s\n", __func__, rpc_log_format_tensor(tensor).c_str(), offset,
+@@ -1064,6 +1084,14 @@ static void ggml_backend_rpc_buffer_set_tensor(ggml_backend_buffer_t buffer, ggm
  
  static void ggml_backend_rpc_buffer_set_tensor_2d(ggml_backend_buffer_t buffer, ggml_tensor * tensor, const void * data,
          size_t offset, size_t size, size_t n_copies, size_t stride_tensor, size_t stride_data) {
@@ -63,9 +69,9 @@ index ad6f7484a..099177848 100644
 +        return;
 +    }
      ggml_backend_rpc_buffer_context * ctx = (ggml_backend_rpc_buffer_context *)buffer->context;
-     rpc_tensor rpc_tensor = serialize_tensor(tensor);
      LOG_DBG2("[%s] tensor: %s, offset: %zu, size: %s, n_copies: %zu, stride: %zu\n", __func__,
-@@ -946,6 +974,14 @@ static void ggml_backend_rpc_buffer_set_tensor_2d(ggml_backend_buffer_t buffer,
+              rpc_log_format_tensor(tensor).c_str(), offset, rpc_log_format_size(size).c_str(), n_copies, stride_tensor);
+@@ -1078,6 +1106,14 @@ static void ggml_backend_rpc_buffer_set_tensor_2d(ggml_backend_buffer_t buffer,
  
  static void ggml_backend_rpc_buffer_get_tensor_2d(ggml_backend_buffer_t buffer, const ggml_tensor * tensor, void * data,
          size_t offset, size_t size, size_t n_copies, size_t stride_tensor, size_t stride_data) {
@@ -80,7 +86,7 @@ index ad6f7484a..099177848 100644
      ggml_backend_rpc_buffer_context * ctx = (ggml_backend_rpc_buffer_context *)buffer->context;
      LOG_DBG2("[%s] tensor: %s, offset: %zu, size: %s, n_copies: %zu, stride: %zu\n", __func__,
               rpc_log_format_tensor(tensor).c_str(), offset, rpc_log_format_size(size).c_str(), n_copies, stride_tensor);
-@@ -967,6 +1003,12 @@ static void ggml_backend_rpc_buffer_get_tensor_2d(ggml_backend_buffer_t buffer,
+@@ -1099,6 +1135,12 @@ static void ggml_backend_rpc_buffer_get_tensor_2d(ggml_backend_buffer_t buffer,
  }
  
  static void ggml_backend_rpc_buffer_get_tensor(ggml_backend_buffer_t buffer, const ggml_tensor * tensor, void * data, size_t offset, size_t size) {
@@ -93,7 +99,7 @@ index ad6f7484a..099177848 100644
      ggml_backend_rpc_buffer_context * ctx = (ggml_backend_rpc_buffer_context *)buffer->context;
      LOG_DBG2("[%s] tensor: %s, offset: %zu, size: %s\n", __func__, rpc_log_format_tensor(tensor).c_str(), offset,
               rpc_log_format_size(size).c_str());
-@@ -1205,6 +1247,12 @@ static void ggml_backend_rpc_free(ggml_backend_t backend) {
+@@ -1289,6 +1331,12 @@ static void ggml_backend_rpc_free(ggml_backend_t backend) {
  }
  
  static void ggml_backend_rpc_set_tensor_async(ggml_backend_t backend, ggml_tensor * tensor, const void * data, size_t offset, size_t size) {
@@ -104,9 +110,9 @@ index ad6f7484a..099177848 100644
 +        return;
 +    }
      ggml_backend_rpc_context * ctx = (ggml_backend_rpc_context *)backend->context;
-     rpc_tensor rpc_tensor = serialize_tensor(tensor);
-     uint8_t cache_flag = 0;
-@@ -1233,6 +1281,12 @@ static void ggml_backend_rpc_set_tensor_async(ggml_backend_t backend, ggml_tenso
+     const rpc_tensor wire = serialize_tensor(tensor);
+     LOG_DBG2("[%s] tensor: %s, offset: %zu, size: %s\n", __func__, rpc_log_format_tensor(tensor).c_str(), offset,
+@@ -1305,6 +1353,12 @@ static void ggml_backend_rpc_set_tensor_async(ggml_backend_t backend, ggml_tenso
  }
  
  static void ggml_backend_rpc_get_tensor_async(ggml_backend_t backend, const ggml_tensor * tensor, void * data, size_t offset, size_t size) {

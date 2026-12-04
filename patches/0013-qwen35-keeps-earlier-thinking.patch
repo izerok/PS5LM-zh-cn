@@ -275,12 +275,13 @@ index 11fa68f6a..9612624d7 100644
  // Verify that consecutive tool results are rendered in the tool call order of the
  // preceding assistant message (matched by tool call id), as required by the reference
  // DeepSeek-V4 implementation.
-@@ -9107,6 +9185,8 @@ int main(int argc, char ** argv) {
+@@ -10070,7 +10070,9 @@ int main(int argc, char ** argv) {
          test_deepseek_v4_tool_result_ordering();
          test_deepseek_v4_1_message_fields();
          test_inkling2_media_blocks();
 +        test_qwen35_preserve_reasoning();
 +        test_minicpmv_preserve_reasoning();
+         test_raon_prompt();
          test_template_generation_prompt();
          test_reasoning_effort_caps();
          test_prompt_parts();

@@ -19,7 +19,7 @@ import sys
 from .models import ModelError, fetch_model, inspect_file
 from .planner import CACHE_TYPES, FleetError, MIB, UBATCH, inventory, plan
 
-LLAMA_REVISION = 'd2bceda3de6d61429b885f4f012bc983c6dcfd50'
+LLAMA_REVISION = '017c3a785bf2118947b3593f5f7696d4225f0306'
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BINARY = ROOT / 'build/fleet-host/bin/llama-server'
 

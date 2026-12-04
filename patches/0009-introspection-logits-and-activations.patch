@@ -183,8 +183,7 @@ index bfade25d7..7d1ed3ae9 100644
  #ifdef DEBUG_TIMINGS
                  llama_synchronize(ctx_tgt);
  #endif
-@@ -4431,13 +4528,21 @@ private:
-                             break;
+@@ -4890,11 +4890,19 @@ private:
                          }
  
 +                        // PS5LM fork: an introspection request may want the logits and
@@ -204,8 +203,7 @@ index bfade25d7..7d1ed3ae9 100644
 -                            /* output    = */ slot.need_embd(),
 +                            /* output    = */ slot.need_embd() || introspect_all,
                              /* is_prompt = */ true);
-                         if (!slot.task->decision.order.empty()) {
-                             batch.set_decision_order(batch.size() - 1, slot.task->decision.order[slot.prompt.n_tokens()]);
+                         slot.set_batch_decision(batch, slot.prompt.n_tokens());
 @@ -4750,6 +4855,159 @@ private:
          return true;
      }

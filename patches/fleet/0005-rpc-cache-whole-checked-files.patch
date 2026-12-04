@@ -21,10 +21,10 @@ without ftpsrv, which says why once instead of an error for every tensor. Other
 builds do not define it and write the files themselves.
 
 diff --git a/ggml/src/ggml-rpc/ggml-rpc.cpp b/ggml/src/ggml-rpc/ggml-rpc.cpp
-index eeead7b8e..631a56d49 100644
+index e221d84..fc2b39e 100644
 --- a/ggml/src/ggml-rpc/ggml-rpc.cpp
 +++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
-@@ -27,6 +27,12 @@
+@@ -28,6 +28,12 @@
  
  namespace fs = std::filesystem;
  
@@ -37,16 +37,16 @@ index eeead7b8e..631a56d49 100644
  // macro for nicer error messages on server crash
  #define RPC_STATUS_ASSERT(x) if (!(x)) GGML_ABORT("Remote RPC server crashed or returned malformed response")
  
-@@ -1467,7 +1473,7 @@ private:
+@@ -1626,7 +1632,7 @@ private:
      void comm_free_device(uint32_t dev_id);
      static bool comm_allreduce_pairwise(void * comm_ctx_v, ggml_tensor ** tensors);
      static bool comm_bootstrap_exchange(void * user_data, const void * send_buf, void * recv_buf, size_t size);
 -    bool get_cached_file(uint64_t hash, std::vector<uint8_t> & data);
 +    bool get_cached_file(uint64_t hash, size_t max_size, std::vector<uint8_t> & data);
      ggml_tensor * deserialize_tensor(struct ggml_context * ctx, const rpc_tensor * tensor);
-     ggml_tensor * create_node(uint64_t id,
-                               struct ggml_context * ctx,
-@@ -1806,11 +1812,38 @@ bool rpc_server::set_tensor(socket_ptr sock, uint64_t input_size) {
+     bool deserialize_tensors(struct ggml_context * ctx, const rpc_tensor * tensors, uint32_t n_tensors,
+                              std::vector<ggml_tensor *> & created, std::unordered_map<uint64_t, uint32_t> & tensor_idx);
+@@ -2002,11 +2008,38 @@ bool rpc_server::set_tensor(socket_ptr sock, uint64_t input_size) {
          uint64_t hash = fnv_hash(data.data(), size);
          char hash_str[17];
          snprintf(hash_str, sizeof(hash_str), "%016" PRIx64, hash);
@@ -89,7 +89,7 @@ index eeead7b8e..631a56d49 100644
          ggml_backend_tensor_set(tensor, data.data(), offset, size);
          return true;
      }
-@@ -1893,7 +1926,7 @@ bool rpc_server::set_tensor_2d(const std::vector<uint8_t> & input) {
+@@ -2053,7 +2086,7 @@ bool rpc_server::set_tensor_2d(const std::vector<uint8_t> & input) {
      return true;
  }
  
@@ -98,7 +98,7 @@ index eeead7b8e..631a56d49 100644
      if (!cache_dir) {
          return false;
      }
-@@ -1904,12 +1937,31 @@ bool rpc_server::get_cached_file(uint64_t hash, std::vector<uint8_t> & data) {
+@@ -2064,12 +2097,31 @@ bool rpc_server::get_cached_file(uint64_t hash, std::vector<uint8_t> & data) {
      if (!fs::exists(cache_file, ec)) {
          return false;
      }
@@ -136,7 +136,7 @@ index eeead7b8e..631a56d49 100644
      return true;
  }
  
-@@ -1930,8 +1982,13 @@ bool rpc_server::set_tensor_hash(const rpc_msg_set_tensor_hash_req & request, rp
+@@ -2081,8 +2133,13 @@ bool rpc_server::set_tensor_hash(const rpc_msg_set_tensor_hash_req & request, rp
          return false;
      }
  

@@ -1,5 +1,5 @@
 diff --git a/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts b/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts
-index 2f6efb9..b307084 100644
+index 9b79752..9b9c93b 100644
 --- a/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts
 +++ b/ui/apps/chat/src/lib/constants/api-endpoints.constants.ts
 @@ -8,6 +8,21 @@ export const API_MODELS = {
@@ -25,49 +25,37 @@ index 2f6efb9..b307084 100644
  export const API_CHAT = {
  	COMPLETIONS: './v1/chat/completions',
 diff --git a/ui/apps/chat/src/lib/constants/routes.constants.ts b/ui/apps/chat/src/lib/constants/routes.constants.ts
-index a5d4ad3..3c3b222 100644
+index 0dfb7ae..7e9b249 100644
 --- a/ui/apps/chat/src/lib/constants/routes.constants.ts
 +++ b/ui/apps/chat/src/lib/constants/routes.constants.ts
-@@ -15,6 +15,8 @@ export const ROUTES = {
- 	MCP_SERVERS: '#/mcp-servers',
+@@ -20,6 +20,8 @@ export const ROUTES = {
+ 	CHAT: '/(chat)/chat/[id]',
  	/** Models manager. */
- 	MODELS: '#/models',
+ 	MODELS: '/models',
 +	/** Model files manager (PS5LM: the .gguf files in the app's models folder). */
-+	MODEL_FILES: '#/model-files',
++	MODEL_FILES: '/model-files',
  	/** Search — mobile-only full-page conversation search. */
- 	SEARCH: '#/search',
+ 	SEARCH: '/search',
  	/** Settings - a page on a phone, a dialog elsewhere. */
-@@ -26,6 +28,9 @@ export const ROUTES = {
- /** SvelteKit route id of the models manager, as `page.route.id` reports it. */
- export const MODELS_ROUTE_ID = '/models';
- 
-+/** SvelteKit route id of the model files manager, as `page.route.id` reports it. */
-+export const MODEL_FILES_ROUTE_ID = '/model-files';
-+
- /** SvelteKit route id of the MCP servers page, as `page.route.id` reports it. */
- export const MCP_SERVERS_ROUTE_ID = '/mcp-servers';
- 
 diff --git a/ui/apps/chat/src/lib/constants/ui.constants.ts b/ui/apps/chat/src/lib/constants/ui.constants.ts
-index 5ac2adf..12d5e68 100644
+index 60afa36..f38be71 100644
 --- a/ui/apps/chat/src/lib/constants/ui.constants.ts
 +++ b/ui/apps/chat/src/lib/constants/ui.constants.ts
-@@ -5,7 +5,14 @@ import {
- 	SHORTCUT_SEARCH,
+@@ -6,11 +6,13 @@ import {
  	SHORTCUT_SETTINGS
  } from './keyboard-shortcuts.constants';
--import { MCP_SERVERS_ROUTE_ID, MODELS_ROUTE_ID, SETTINGS_ROUTE_ID } from './routes.constants';
-+import {
-+	MCP_SERVERS_ROUTE_ID,
-+	MODEL_FILES_ROUTE_ID,
-+	MODELS_ROUTE_ID,
-+	ROUTES,
-+	SETTINGS_ROUTE_ID
-+} from './routes.constants';
+ import { ROUTES } from './routes.constants';
 +import Folder from '@lucide/svelte/icons/folder';
  import Search from '@lucide/svelte/icons/search';
  import Settings from '@lucide/svelte/icons/settings';
  import SquarePen from '@lucide/svelte/icons/square-pen';
-@@ -54,7 +61,7 @@ export const SIDEBAR_SECTION_IDS = {
+ import { SidebarAction, ToolSource } from '#lib/enums/index.ts';
+ import type { DesktopIconStripItem } from '#lib/types/index.ts';
++import { resolve } from '$app/paths';
+ 
+ export { COLLAPSIBLE_TRANSITION_MS } from '@ggml-org/llama-ui/constants';
+ 
+@@ -67,7 +69,7 @@ export const SIDEBAR_SECTION_IDS = {
  } as const;
  
  export const FORK_TREE_DEPTH_PADDING = 8;
@@ -76,7 +64,7 @@ index 5ac2adf..12d5e68 100644
  
  /** Data attributes for app-level DOM contracts. */
  export const UI_DATA_ATTRS = {
-@@ -76,9 +83,9 @@ export const TOOL_GROUP_LABELS = {
+@@ -89,9 +91,9 @@ export const TOOL_GROUP_LABELS = {
  } as const;
  
  export const TOOL_SERVER_LABELS = {
@@ -89,7 +77,7 @@ index 5ac2adf..12d5e68 100644
  } as const;
  
  export const TOOLTIP_DELAY_DURATION = 500;
-@@ -160,9 +167,9 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
+@@ -173,9 +175,9 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
  		action: SidebarAction.NEW_CHAT,
  		icon: SquarePen,
  		keys: SHORTCUT_NEW_CHAT,
@@ -101,23 +89,22 @@ index 5ac2adf..12d5e68 100644
  ];
  
  /** The sidebar's footer: managing the app around the chats. */
-@@ -172,7 +179,13 @@ export const SIDEBAR_FOOTER_ITEMS: DesktopIconStripItem[] = [
- 		activeRouteId: MODELS_ROUTE_ID,
+@@ -185,14 +187,20 @@ export const SIDEBAR_FOOTER_ITEMS: DesktopIconStripItem[] = [
+ 		activeRouteId: ROUTES.MODELS,
  		icon: MODEL_ICON,
  		keys: SHORTCUT_MODELS,
 -		tooltip: 'Models'
 +		tooltip: '模型'
 +	},
 +	{
-+		activeRouteId: MODEL_FILES_ROUTE_ID,
++		activeRouteId: ROUTES.MODEL_FILES,
 +		icon: Folder,
-+		route: ROUTES.MODEL_FILES,
++		route: resolve(ROUTES.MODEL_FILES),
 +		tooltip: '模型文件'
  	},
  	{
- 		action: SidebarAction.MCP,
-@@ -185,7 +198,7 @@ export const SIDEBAR_FOOTER_ITEMS: DesktopIconStripItem[] = [
- 		activeRouteId: SETTINGS_ROUTE_ID,
+ 		action: SidebarAction.SETTINGS,
+ 		activeRouteId: ROUTES.SETTINGS,
  		icon: Settings,
  		keys: SHORTCUT_SETTINGS,
 -		tooltip: 'Settings'
@@ -126,7 +113,7 @@ index 5ac2adf..12d5e68 100644
  ];
  
 diff --git a/ui/apps/chat/src/lib/services/index.ts b/ui/apps/chat/src/lib/services/index.ts
-index 243d77a..5b1a21e 100644
+index c4fa963..a38c990 100644
 --- a/ui/apps/chat/src/lib/services/index.ts
 +++ b/ui/apps/chat/src/lib/services/index.ts
 @@ -147,6 +147,15 @@ export { ConversationTransferService } from './conversation-transfer.service';

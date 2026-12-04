@@ -266,7 +266,8 @@ index fbe422a27..f001cd2d4 100644
  void llama_kv_cache::set_input_pos_bucket(ggml_tensor * dst, const llama_ubatch * ubatch) const {
      const int64_t n_tokens = ubatch->n_tokens;
  
-@@ -3124,6 +3215,14 @@ void llama_kv_cache_context::set_input_pos_bucket(ggml_tensor * dst, const llama
+@@ -3258,7 +3258,15 @@ void llama_kv_cache_context::set_input_pos_bucket(ggml_tensor * dst, const llama
+ void llama_kv_cache_context::set_input_pos_bucket(ggml_tensor * dst, const llama_ubatch * ubatch) const {
      kv->set_input_pos_bucket(dst, ubatch);
  }
  
@@ -278,15 +279,15 @@ index fbe422a27..f001cd2d4 100644
 +    kv->set_input_kq_pos(dst_kv, dst_tok, ubatch);
 +}
 +
- void llama_kv_cache_context::set_input_relative_pos(ggml_tensor * dst, const llama_ubatch * ubatch, uint32_t extent) const {
-     kv->set_input_relative_pos(dst, ubatch, extent);
+ void llama_kv_cache_context::set_input_kpool(ggml_tensor * pool_idxs, ggml_tensor * pool_pos, ggml_tensor * pool_mask, ggml_tensor * tail_idxs,
+         const llama_ubatch * ubatch, uint32_t kpool) const {
+     kv->set_input_kpool(pool_idxs, pool_pos, pool_mask, tail_idxs, ubatch, sinfos[i_cur], kpool, n_kv);
  }
 diff --git a/src/llama-kv-cache.h b/src/llama-kv-cache.h
 index 1b40f6fc4..43fc56d52 100644
 --- a/src/llama-kv-cache.h
 +++ b/src/llama-kv-cache.h
-@@ -251,6 +251,11 @@ public:
-     void set_input_pos_bucket(ggml_tensor * dst, const llama_ubatch * ubatch) const;
+@@ -261,5 +261,10 @@ public:
      void set_input_relative_pos(ggml_tensor * dst, const llama_ubatch * ubatch, uint32_t extent) const;
  
 +    // PS5LM: build the KQ mask on the cache's device from per-cell and per-token positions
@@ -309,8 +310,7 @@ index 1b40f6fc4..43fc56d52 100644
      // env: LLAMA_KV_CACHE_DEBUG
      int debug = 0;
  
-@@ -456,6 +466,9 @@ public:
-     void set_input_pos_bucket(ggml_tensor * dst, const llama_ubatch * ubatch) const;
+@@ -468,5 +468,8 @@ public:
      void set_input_relative_pos(ggml_tensor * dst, const llama_ubatch * ubatch, uint32_t extent) const;
  
 +    bool can_build_kq_mask_dev(const llama_ubatch & ubatch, bool causal_attn, int64_t n_stream) const;
