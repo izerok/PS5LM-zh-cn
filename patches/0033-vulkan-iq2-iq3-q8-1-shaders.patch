@@ -1,6 +1,7 @@
 PS5LM: Add branchless dotPacked4x8EXT Q8_1 mul_mat_vecq / mul_mat_vec_id
 Vulkan shaders for IQ2_XXS, IQ2_XS, IQ2_S, and IQ3_XXS (accelerates Vulkan
 GPUs with VK_KHR_shader_integer_dot_product).
+(Re-anchored to llama.cpp 017c3a78: upstream refactored mul_mat_vecq_funcs.glsl into load_a_tile/dot_a_tile plus one unguarded mmvq_dot_product fallback; the new IQ2/IQ3 dot products are appended after it and the fallback is guarded out for those four types, so the fallback cannot collide with them. All other hunks apply as-is.)
 
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 index 60cebe494..844fffba7 100644
@@ -71,13 +72,20 @@ index 3383aa88e..efc286aff 100644
      b_offset /= QUANT_K_Q8_1;
  
 diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_funcs.glsl b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_funcs.glsl
-index 03c348bf9..f3cf4e2b4 100644
+index c9013c8..c9e007c 100644
 --- a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_funcs.glsl
 +++ b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_funcs.glsl
-@@ -584,3 +584,124 @@ FLOAT_TYPE mmvq_dot_product(const uint ib_a, const uint iqs) {
-     return sum;
+@@ -683,6 +683,131 @@ FLOAT_TYPE dot_a_tile(const a_tile t) {
+ 
+ // Non-hoisted path (legacy 4/8-bit types): reproduce the base per-column
+ // load+dot without an indexed a_tile array.
++// IQ2/IQ3 types define their own mmvq_dot_product below; they have no
++// load_a_tile/dot_a_tile, so this fallback would not compile for them.
++#if !defined(DATA_A_IQ2_XXS) && !defined(DATA_A_IQ2_XS) && !defined(DATA_A_IQ2_S) && !defined(DATA_A_IQ3_XXS)
+ FLOAT_TYPE mmvq_dot_product(const uint ib_a, const uint iqs) {
+     return dot_a_tile(load_a_tile(ib_a, iqs));
  }
- #endif
++#endif
 +
 +#if defined(DATA_A_IQ2_XXS) || defined(DATA_A_IQ2_XS) || defined(DATA_A_IQ2_S) || defined(DATA_A_IQ3_XXS)
 +// Branchless per-byte two's-complement negation of 4 positive int8 grid values in [4, 62].
@@ -199,6 +207,7 @@ index 03c348bf9..f3cf4e2b4 100644
 +    return FLOAT_TYPE(float(cache_b_ds.x) * db * float(q_sum));
 +}
 +#endif
+
 diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp b/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp
 index e20c94758..a46e0e0d2 100644
 --- a/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp

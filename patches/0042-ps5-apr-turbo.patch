@@ -1,8 +1,9 @@
+PS5LM: 0042-ps5-apr-turbo regenerated for llama.cpp 017c3a78 - 19 hunks in 11 files hand re-anchored (upstream patch was written against d2bceda3d); see REPORT.md.
 diff --git a/common/speculative.cpp b/common/speculative.cpp
-index b40eb5535..09d8f0974 100644
+index db54aef..0ebe9f9 100644
 --- a/common/speculative.cpp
 +++ b/common/speculative.cpp
-@@ -3063,8 +3063,11 @@ common_params common_base_params_to_speculative(const common_params & params) {
+@@ -3195,8 +3195,11 @@ common_params common_base_params_to_speculative(const common_params & params) {
          result.n_ubatch = params_spec.n_ubatch;
      }
  
@@ -17,7 +18,7 @@ index b40eb5535..09d8f0974 100644
      // dflash/dspark decode the whole noise block in a single pass and sample every block position on the backend
      // TODO: refactor such properties to be announced by the speculative types
 diff --git a/ggml/include/ggml-backend.h b/ggml/include/ggml-backend.h
-index 841e2da99..1454165ee 100644
+index 6dd1cb1..3f3ef2b 100644
 --- a/ggml/include/ggml-backend.h
 +++ b/ggml/include/ggml-backend.h
 @@ -95,6 +95,7 @@ extern "C" {
@@ -29,10 +30,10 @@ index 841e2da99..1454165ee 100644
      GGML_API void ggml_backend_tensor_set_2d(      struct ggml_tensor * tensor, const void * data, size_t offset, size_t size, size_t n_copies, size_t stride_tensor, size_t stride_data);
      GGML_API void ggml_backend_tensor_get_2d(const struct ggml_tensor * tensor,       void * data, size_t offset, size_t size, size_t n_copies, size_t stride_tensor, size_t stride_data);
 diff --git a/ggml/src/ggml-backend-impl.h b/ggml/src/ggml-backend-impl.h
-index 73cd9168a..96903e68d 100644
+index 80e5c1c..9d16f33 100644
 --- a/ggml/src/ggml-backend-impl.h
 +++ b/ggml/src/ggml-backend-impl.h
-@@ -164,6 +164,11 @@ extern "C" {
+@@ -174,6 +174,11 @@ extern "C" {
  
          // (optional) sort/optimize the nodes in the graph
          void                      (*graph_optimize)    (ggml_backend_t backend, struct ggml_cgraph * cgraph, struct ggml_backend_graph_optimize_params * params);
@@ -45,10 +46,10 @@ index 73cd9168a..96903e68d 100644
  
      struct ggml_backend {
 diff --git a/ggml/src/ggml-backend.cpp b/ggml/src/ggml-backend.cpp
-index 0d1c1166d..fd29e2c44 100644
+index 4ccbea1..83bc076 100644
 --- a/ggml/src/ggml-backend.cpp
 +++ b/ggml/src/ggml-backend.cpp
-@@ -529,10 +529,7 @@ void ggml_backend_tensor_get_2d_async(ggml_backend_t backend, const struct ggml_
+@@ -530,10 +530,7 @@ void ggml_backend_tensor_get_2d_async(ggml_backend_t backend, const struct ggml_
  }
  
  void * ggml_backend_tensor_host_ptr(const struct ggml_tensor * tensor) {
@@ -60,7 +61,7 @@ index 0d1c1166d..fd29e2c44 100644
          return nullptr;
      }
      ggml_backend_buffer_t buf = tensor->view_src ? tensor->view_src->buffer : tensor->buffer;
-@@ -542,6 +539,12 @@ void * ggml_backend_tensor_host_ptr(const struct ggml_tensor * tensor) {
+@@ -543,6 +540,12 @@ void * ggml_backend_tensor_host_ptr(const struct ggml_tensor * tensor) {
      return buf->iface.get_host_ptr(buf, tensor);
  }
  
@@ -73,7 +74,7 @@ index 0d1c1166d..fd29e2c44 100644
  void ggml_backend_tensor_set(struct ggml_tensor * tensor, const void * data, size_t offset, size_t size) {
      GGML_ASSERT(tensor);
      ggml_backend_buffer_t buf = tensor->view_src ? tensor->view_src->buffer : tensor->buffer;
-@@ -1218,6 +1221,7 @@ struct ggml_backend_sched {
+@@ -1229,6 +1232,7 @@ struct ggml_backend_sched {
  
      int * prev_node_backend_ids; // [graph_size]
      int * prev_leaf_backend_ids; // [graph_size]
@@ -81,7 +82,7 @@ index 0d1c1166d..fd29e2c44 100644
  
      // copy of the graph with modified inputs
      struct ggml_cgraph graph;
-@@ -1813,7 +1817,7 @@ void ggml_backend_sched_split_graph(ggml_backend_sched_t sched, struct ggml_cgra
+@@ -1827,7 +1831,7 @@ void ggml_backend_sched_split_graph(ggml_backend_sched_t sched, struct ggml_cgra
                          for (int c = 0; c < sched->n_copies; c++) {
                              struct ggml_tensor * tensor_copy = ggml_dup_tensor_layout(sched->ctx, src);
                              ggml_format_name(tensor_copy, "%s#%s#%d", ggml_backend_name(backend), src->name, c);
@@ -90,7 +91,7 @@ index 0d1c1166d..fd29e2c44 100644
                                  ggml_set_input(tensor_copy);
                                  ggml_set_output(tensor_copy); // prevent ggml-alloc from overwriting the tensor
                              }
-@@ -1940,6 +1944,20 @@ void ggml_backend_sched_split_graph(ggml_backend_sched_t sched, struct ggml_cgra
+@@ -1982,6 +1986,20 @@ void ggml_backend_sched_split_graph(ggml_backend_sched_t sched, struct ggml_cgra
          GGML_ASSERT(sched->graph.nodes != NULL);
          GGML_ASSERT(sched->graph.leafs != NULL);
      }
@@ -111,31 +112,31 @@ index 0d1c1166d..fd29e2c44 100644
      sched->graph.n_nodes = 0;
      sched->graph.n_leafs = 0;
  
-@@ -2138,6 +2156,11 @@ static void ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
-         return;
+@@ -2207,6 +2225,11 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
+         return false;
      }
  
 +    if (sched->callback_copy != NULL && ggml_backend_sched_is_host_weight(input) &&
 +        sched->callback_copy(split_backend, input, input_cpy, &split->graph, sched->callback_copy_user_data)) {
-+        return;
++        return false;
 +    }
 +
      // wait for the split backend to finish using the input before overwriting it
      if (sched->events[split_backend_id][sched->cur_copy] != NULL) {
          ggml_backend_event_wait(split_backend, sched->events[split_backend_id][sched->cur_copy]);
-@@ -2145,11 +2168,6 @@ static void ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
+@@ -2214,11 +2237,6 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
          ggml_backend_synchronize(split_backend);
      }
  
 -    if (sched->callback_copy != NULL && ggml_backend_sched_is_host_weight(input) &&
 -        sched->callback_copy(split_backend, input, input_cpy, &split->graph, sched->callback_copy_user_data)) {
--        return;
+-        return false;
 -    }
 -
      // try async copy, but if not possible, we can still use a sync copy without synchronizing the dst backend, since we handle the synchronization here with multiple copies and events
      // TODO: add public function to facilitate this, since applications do not have direct access to the backend interface
      if (!split_backend->iface.cpy_tensor_async || !split_backend->iface.cpy_tensor_async(input_backend, split_backend, input, input_cpy)) {
-@@ -2268,6 +2286,11 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
+@@ -2343,6 +2361,11 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
              if (ec != GGML_STATUS_SUCCESS) {
                  return ec;
              }
@@ -147,7 +148,7 @@ index 0d1c1166d..fd29e2c44 100644
          } else {
              // similar to ggml_backend_compare_graph_backend
              for (int j0 = 0; j0 < split->graph.n_nodes; j0++) {
-@@ -2346,8 +2369,11 @@ ggml_backend_sched_t ggml_backend_sched_new(
+@@ -2421,8 +2444,11 @@ ggml_backend_sched_t ggml_backend_sched_new(
      sched->hv_tensor_copies        = (ggml_tensor **) malloc(sched->hash_set.size * sched->n_backends * sched->n_copies * sizeof(struct ggml_tensor *));
      sched->hv_tensor_requires_copy = (bool *) malloc(sched->hash_set.size * sizeof(sched->hv_tensor_requires_copy[0]));
  
@@ -160,7 +161,7 @@ index 0d1c1166d..fd29e2c44 100644
      sched->node_backend_ids = (int *) calloc(nodes_size, sizeof(sched->node_backend_ids[0]));
      sched->leaf_backend_ids = (int *) calloc(nodes_size, sizeof(sched->leaf_backend_ids[0]));
      sched->prev_node_backend_ids = (int *) calloc(nodes_size, sizeof(sched->prev_node_backend_ids[0]));
-@@ -2358,6 +2384,7 @@ ggml_backend_sched_t ggml_backend_sched_new(
+@@ -2433,6 +2459,7 @@ ggml_backend_sched_t ggml_backend_sched_new(
  
      sched->context_buffer_size = ggml_sched_max_splits*GGML_SCHED_MAX_SPLIT_INPUTS*2*sizeof(struct ggml_tensor) + ggml_graph_overhead_custom(graph_size, false);
      sched->context_buffer = (char *) malloc(sched->context_buffer_size);
@@ -169,10 +170,10 @@ index 0d1c1166d..fd29e2c44 100644
      const int initial_splits_capacity = 16;
      sched->splits = (ggml_backend_sched_split *) calloc(initial_splits_capacity, sizeof(sched->splits[0]));
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan-types.h b/ggml/src/ggml-vulkan/ggml-vulkan-types.h
-index 211948ee7..fe3ec5a9e 100644
+index be7d5bf..efa77f6 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan-types.h
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan-types.h
-@@ -595,6 +595,14 @@ static constexpr std::initializer_list<std::array<int, 3>> hc_post_gate_edges {
+@@ -614,6 +614,14 @@ static constexpr std::initializer_list<std::array<int, 3>> hc_post_gate_edges {
      { 3, 2, 2 }, // hc_post->src[2] == scale (post)
  };
  
@@ -187,7 +188,7 @@ index 211948ee7..fe3ec5a9e 100644
  static constexpr std::initializer_list<std::array<int, 3>> topk_moe_early_softmax_norm_edges {
      { 1, 0, 0 }, // reshape->src[0]  == softmax
      { 2, 0, 0 }, // argsort->src[0]  == softmax
-@@ -861,6 +869,7 @@ struct vk_device_struct {
+@@ -885,6 +893,7 @@ struct vk_device_struct {
      vk_pipeline pipeline_dequant_mul_mat_vec_f32_f32[DMMV_WG_SIZE_COUNT][GGML_TYPE_COUNT][mul_mat_vec_max_cols];
      vk_pipeline pipeline_dequant_mul_mat_vec_f16_f32[DMMV_WG_SIZE_COUNT][GGML_TYPE_COUNT][mul_mat_vec_max_cols];
      vk_pipeline pipeline_dequant_mul_mat_vec_id_f32[DMMV_WG_SIZE_COUNT][GGML_TYPE_COUNT];
@@ -195,7 +196,7 @@ index 211948ee7..fe3ec5a9e 100644
  
      vk_pipeline pipeline_dequant_mul_mat_vec_q8_1_f32[DMMV_WG_SIZE_COUNT][GGML_TYPE_COUNT][mul_mat_vec_max_cols];
      vk_pipeline pipeline_dequant_mul_mat_vec_id_q8_1_f32[DMMV_WG_SIZE_COUNT][GGML_TYPE_COUNT];
-@@ -1049,6 +1058,7 @@ struct vk_device_struct {
+@@ -1085,6 +1094,7 @@ struct vk_device_struct {
  
      // [2] is for whether to take n_experts from spec constant (0) or push constant (1)
      vk_pipeline pipeline_topk_moe[num_topk_moe_pipelines][2];
@@ -203,7 +204,7 @@ index 211948ee7..fe3ec5a9e 100644
  
      std::vector<vk_pipeline_ref> all_pipelines;
  
-@@ -1299,6 +1309,31 @@ class vk_perf_logger {
+@@ -1341,6 +1351,31 @@ class vk_perf_logger {
      uint32_t print_count {};
  };
  
@@ -235,7 +236,7 @@ index 211948ee7..fe3ec5a9e 100644
  struct ggml_backend_vk_context {
      std::string name;
  
-@@ -1378,6 +1413,23 @@ struct ggml_backend_vk_context {
+@@ -1420,6 +1455,23 @@ struct ggml_backend_vk_context {
      std::vector<int> query_node_idx;
      int32_t num_queries {};
      int32_t query_idx {};
@@ -260,10 +261,10 @@ index 211948ee7..fe3ec5a9e 100644
  
  struct ggml_backend_vk_buffer_context {
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 89cedf161..dd46f1a96 100644
+index 5bc55c9..5e6785c 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -338,6 +338,113 @@ static VkDeviceSize ggml_vk_get_max_buffer_range(const ggml_backend_vk_context *
+@@ -348,6 +348,113 @@ static VkDeviceSize ggml_vk_get_max_buffer_range(const ggml_backend_vk_context *
      return range;
  }
  
@@ -377,7 +378,7 @@ index 89cedf161..dd46f1a96 100644
  void ggml_vk_wait_for_fence(ggml_backend_vk_context * ctx) {
      // Use waitForFences while most of the graph executes. Hopefully the CPU can sleep
      // during this wait.
-@@ -364,7 +471,14 @@ void ggml_vk_wait_for_fence(ggml_backend_vk_context * ctx) {
+@@ -374,7 +481,14 @@ void ggml_vk_wait_for_fence(ggml_backend_vk_context * ctx) {
              GGML_LOG_ERROR("ggml_vulkan: error %s at %s:%d\n", to_string(result).c_str(), __FILE__, __LINE__);
              throw vk::SystemError(vk::make_error_code(result), "ggml_vulkan: getFenceStatus");
          }
@@ -393,7 +394,7 @@ index 89cedf161..dd46f1a96 100644
              YIELD();
              YIELD();
              YIELD();
-@@ -978,7 +1092,12 @@ void ggml_vk_submit(vk_context& ctx, vk::Fence fence) {
+@@ -1036,7 +1150,12 @@ void ggml_vk_submit(vk_context& ctx, vk::Fence fence) {
          }
      }
  
@@ -406,7 +407,7 @@ index 89cedf161..dd46f1a96 100644
  
      ctx->seqs.clear();
  }
-@@ -3296,10 +3415,10 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -3502,10 +3621,10 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
          return is_rdna3_or_4 ? 4u : rows;
      };
      if (const char * e = getenv("GGML_VK_RM_STDQ"); e && *e && atoi(e) > 0) {
@@ -419,7 +420,7 @@ index 89cedf161..dd46f1a96 100644
      }
      uint32_t rm_iq = 2 * rm_kq;
  
-@@ -3345,7 +3464,23 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -3551,7 +3670,23 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
              ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_f32_f32[w][GGML_TYPE_BF16][i], "mul_mat_vec_bf16_f32_f32", arr_dmmv_bf16_f32_f32_len[reduc], arr_dmmv_bf16_f32_f32_data[reduc], "main", mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {2, 1, 1}, {wg_size_subgroup, 2, i+1}, 1, false, use_subgroups, force_subgroup_size);
              ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_f32_f32[w][GGML_TYPE_Q1_0][i], "mul_mat_vec_q1_0_f32_f32", arr_dmmv_q1_0_f32_f32_len[reduc], arr_dmmv_q1_0_f32_f32_data[reduc], "main", mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq, i+1}, 1, true, use_subgroups, force_subgroup_size);
              ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_f32_f32[w][GGML_TYPE_Q2_0][i], "mul_mat_vec_q2_0_f32_f32", arr_dmmv_q2_0_f32_f32_len[reduc], arr_dmmv_q2_0_f32_f32_data[reduc], "main", mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq, i+1}, 1, true, use_subgroups, force_subgroup_size);
@@ -444,7 +445,7 @@ index 89cedf161..dd46f1a96 100644
              ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_f32_f32[w][GGML_TYPE_Q4_1][i], "mul_mat_vec_q4_1_f32_f32", arr_dmmv_q4_1_f32_f32_len[reduc], arr_dmmv_q4_1_f32_f32_data[reduc], "main", mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq, i+1}, 1, true, use_subgroups, force_subgroup_size);
              ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_f32_f32[w][GGML_TYPE_Q5_0][i], "mul_mat_vec_q5_0_f32_f32", arr_dmmv_q5_0_f32_f32_len[reduc], arr_dmmv_q5_0_f32_f32_data[reduc], "main", mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq, i+1}, 1, true, use_subgroups, force_subgroup_size);
              ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_f32_f32[w][GGML_TYPE_Q5_1][i], "mul_mat_vec_q5_1_f32_f32", arr_dmmv_q5_1_f32_f32_len[reduc], arr_dmmv_q5_1_f32_f32_data[reduc], "main", mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq, i+1}, 1, true, use_subgroups, force_subgroup_size);
-@@ -3452,7 +3587,24 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -3660,7 +3795,24 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
          ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_id_f32[w][GGML_TYPE_F16 ], "mul_mat_vec_id_f16_f32",        arr_dmmv_id_f16_f32_f32_len[reduc],     arr_dmmv_id_f16_f32_f32_data[reduc],     "main", mul_mat_vec_id_num_bindings, sizeof(vk_mat_vec_id_push_constants), {2, 1, 1}, {wg_size_subgroup, 2}, 1, false, use_subgroups, force_subgroup_size);
          ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_id_f32[w][GGML_TYPE_BF16], "mul_mat_vec_id_bf16_f32",       arr_dmmv_id_bf16_f32_f32_len[reduc],    arr_dmmv_id_bf16_f32_f32_data[reduc],    "main", mul_mat_vec_id_num_bindings, sizeof(vk_mat_vec_id_push_constants), {2, 1, 1}, {wg_size_subgroup, 2}, 1, false, use_subgroups, force_subgroup_size);
          ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_id_f32[w][GGML_TYPE_Q1_0], "mul_mat_vec_id_q1_0_f32",       arr_dmmv_id_q1_0_f32_f32_len[reduc],    arr_dmmv_id_q1_0_f32_f32_data[reduc],    "main", mul_mat_vec_id_num_bindings, sizeof(vk_mat_vec_id_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq}, 1, true, use_subgroups, force_subgroup_size);
@@ -470,7 +471,7 @@ index 89cedf161..dd46f1a96 100644
          ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_id_f32[w][GGML_TYPE_Q4_0], "mul_mat_vec_id_q4_0_f32",       arr_dmmv_id_q4_0_f32_f32_len[reduc],    arr_dmmv_id_q4_0_f32_f32_data[reduc],    "main", mul_mat_vec_id_num_bindings, sizeof(vk_mat_vec_id_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq}, 1, true, use_subgroups, force_subgroup_size);
          ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_id_f32[w][GGML_TYPE_Q4_1], "mul_mat_vec_id_q4_1_f32",       arr_dmmv_id_q4_1_f32_f32_len[reduc],    arr_dmmv_id_q4_1_f32_f32_data[reduc],    "main", mul_mat_vec_id_num_bindings, sizeof(vk_mat_vec_id_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq}, 1, true, use_subgroups, force_subgroup_size);
          ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_id_f32[w][GGML_TYPE_Q5_0], "mul_mat_vec_id_q5_0_f32",       arr_dmmv_id_q5_0_f32_f32_len[reduc],    arr_dmmv_id_q5_0_f32_f32_data[reduc],    "main", mul_mat_vec_id_num_bindings, sizeof(vk_mat_vec_id_push_constants), {2*rm_stdq, 1, 1}, {wg_size_subgroup, 2*rm_stdq}, 1, true, use_subgroups, force_subgroup_size);
-@@ -4514,11 +4666,24 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -4817,11 +4969,24 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
      ggml_vk_create_pipeline(device, device->pipeline_conv2d_dw_whcn_f16_f32, "conv2d_dw_whcn_f16_f32", conv2d_dw_whcn_f16_f32_len, conv2d_dw_whcn_f16_f32_data, "main", 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
      ggml_vk_create_pipeline(device, device->pipeline_conv2d_dw_cwhn_f16_f32, "conv2d_dw_cwhn_f16_f32", conv2d_dw_cwhn_f16_f32_len, conv2d_dw_cwhn_f16_f32_data, "main", 3, sizeof(vk_op_conv2d_dw_push_constants), {512, 1, 1}, {}, 1);
  
@@ -496,7 +497,7 @@ index 89cedf161..dd46f1a96 100644
  
      // Drop compile_mutex so other threads can walk while we compile.
      compile_lock.unlock();
-@@ -6198,6 +6363,15 @@ void ggml_vk_init(ggml_backend_vk_context * ctx, size_t idx) {
+@@ -6526,6 +6691,15 @@ void ggml_vk_init(ggml_backend_vk_context * ctx, size_t idx) {
      ctx->almost_ready_fence = ctx->device->device.createFence({});
  
      ctx->compute_cmd_pool.init(ctx->device, ctx->device->compute_queue.get());
@@ -512,7 +513,7 @@ index 89cedf161..dd46f1a96 100644
      if (ctx->device->async_use_transfer_queue) {
          vk::SemaphoreTypeCreateInfo tci{ vk::SemaphoreType::eTimeline, 0 };
          vk::SemaphoreCreateInfo ci{};
-@@ -6321,6 +6495,13 @@ static vk_pipeline ggml_vk_get_dequantize_mul_mat_vec(ggml_backend_vk_context *
+@@ -6651,6 +6825,13 @@ static vk_pipeline ggml_vk_get_dequantize_mul_mat_vec(ggml_backend_vk_context *
  
      // heuristic to choose workgroup size
      uint32_t dmmv_wg = DMMV_WG_SIZE_SUBGROUP;
@@ -526,7 +527,7 @@ index 89cedf161..dd46f1a96 100644
      if ((ctx->device->vendor_id == VK_VENDOR_ID_NVIDIA && ctx->device->architecture != vk_device_architecture::NVIDIA_PRE_TURING) || ctx->device->vendor_id == VK_VENDOR_ID_INTEL) {
          // Prefer larger workgroups when M is small, to spread the work out more
          // and keep more SMs busy.
-@@ -6431,6 +6612,10 @@ static vk_pipeline ggml_vk_get_dequantize_mul_mat_vec_id(ggml_backend_vk_context
+@@ -6762,6 +6943,10 @@ static vk_pipeline ggml_vk_get_dequantize_mul_mat_vec_id(ggml_backend_vk_context
          return ctx->device->pipeline_dequant_mul_mat_vec_id_q8_1_f32[dmmv_wg][a_type];
      }
  
@@ -537,7 +538,7 @@ index 89cedf161..dd46f1a96 100644
      return ctx->device->pipeline_dequant_mul_mat_vec_id_f32[dmmv_wg][a_type];
  }
  
-@@ -6540,6 +6725,7 @@ vk_context ggml_vk_get_compute_ctx(ggml_backend_vk_context * ctx) {
+@@ -6871,6 +7056,7 @@ vk_context ggml_vk_get_compute_ctx(ggml_backend_vk_context * ctx) {
          result = ggml_vk_create_context(ctx, ctx->compute_cmd_pool);
  
          ctx->compute_ctx = result;
@@ -545,7 +546,7 @@ index 89cedf161..dd46f1a96 100644
          ggml_vk_ctx_begin(ctx->device, result);
      }
  
-@@ -6559,6 +6745,7 @@ vk_context ggml_vk_get_transfer_ctx(ggml_backend_vk_context * ctx) {
+@@ -6890,6 +7076,7 @@ vk_context ggml_vk_get_transfer_ctx(ggml_backend_vk_context * ctx) {
          result = ggml_vk_create_context(ctx, ctx->transfer_cmd_pool);
  
          ctx->transfer_ctx = result;
@@ -553,7 +554,7 @@ index 89cedf161..dd46f1a96 100644
          ggml_vk_ctx_begin(ctx->device, result);
      }
  
-@@ -7339,14 +7526,17 @@ static void ggml_vk_mul_mat_q_f16(ggml_backend_vk_context * ctx, vk_context& sub
+@@ -7680,14 +7867,17 @@ static void ggml_vk_mul_mat_q_f16(ggml_backend_vk_context * ctx, vk_context& sub
          if (qx_needs_dequant && ctx->prealloc_size_x < x_sz) {
              ctx->prealloc_size_x = x_sz;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -571,7 +572,7 @@ index 89cedf161..dd46f1a96 100644
          }
  
          // Request descriptor sets
-@@ -7670,10 +7860,12 @@ static void ggml_vk_mul_mat_vec_q_f16(ggml_backend_vk_context * ctx, vk_context&
+@@ -8015,10 +8205,12 @@ static void ggml_vk_mul_mat_vec_q_f16(ggml_backend_vk_context * ctx, vk_context&
          if (qx_needs_dequant && ctx->prealloc_size_x < x_sz) {
              ctx->prealloc_size_x = x_sz;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -584,7 +585,7 @@ index 89cedf161..dd46f1a96 100644
          }
  
          // Request descriptor sets
-@@ -8168,7 +8360,7 @@ void ggml_vk_dsv4_hc_post(ggml_backend_vk_context * ctx, vk_context& subctx, con
+@@ -8564,7 +8756,7 @@ void ggml_vk_dsv4_hc_post(ggml_backend_vk_context * ctx, vk_context& subctx, con
          ggml_vk_nb_elem(dst,  0), ggml_vk_nb_elem(dst,  1), ggml_vk_nb_elem(dst,  2),
          0, 0, 0, 0, 0,
          gate_scale_in ? 1u : 0u,
@@ -593,7 +594,7 @@ index 89cedf161..dd46f1a96 100644
          gate_scale_in ? ggml_get_op_params_f32(post, 0) : 1.0f,
      };
      init_pushconst_tensor_offsets(ctx, pc, x, residual, p_src, comb, dst);
-@@ -8467,14 +8659,17 @@ static void ggml_vk_mul_mat_id_q_f16(ggml_backend_vk_context * ctx, vk_context&
+@@ -8870,14 +9062,17 @@ static void ggml_vk_mul_mat_id_q_f16(ggml_backend_vk_context * ctx, vk_context&
          if (qx_needs_dequant && ctx->prealloc_size_x < x_sz) {
              ctx->prealloc_size_x = x_sz;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -611,7 +612,7 @@ index 89cedf161..dd46f1a96 100644
          }
  
          // Request descriptor sets
-@@ -8737,10 +8932,12 @@ static void ggml_vk_mul_mat_vec_id_q_f16(ggml_backend_vk_context * ctx, vk_conte
+@@ -9140,10 +9335,12 @@ static void ggml_vk_mul_mat_vec_id_q_f16(ggml_backend_vk_context * ctx, vk_conte
          if (qx_needs_dequant && ctx->prealloc_size_x < x_sz) {
              ctx->prealloc_size_x = x_sz;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -624,7 +625,7 @@ index 89cedf161..dd46f1a96 100644
          }
  
          // Request descriptor sets
-@@ -8883,12 +9080,13 @@ static void ggml_vk_mul_mat_vec_id_q_f16(ggml_backend_vk_context * ctx, vk_conte
+@@ -9298,12 +9495,13 @@ static void ggml_vk_mul_mat_vec_id_q_f16(ggml_backend_vk_context * ctx, vk_conte
  static bool ggml_vk_use_mul_mat_vec_id(const ggml_tensor * dst) {
      const ggml_tensor * src0 = dst->src[0];
      const ggml_tensor * ids = dst->src[2];
@@ -642,18 +643,18 @@ index 89cedf161..dd46f1a96 100644
          }
          return 64;
      }();
-@@ -8897,8 +9095,8 @@ static bool ggml_vk_use_mul_mat_vec_id(const ggml_tensor * dst) {
+@@ -9312,8 +9510,8 @@ static bool ggml_vk_use_mul_mat_vec_id(const ggml_tensor * dst) {
          src0->type == GGML_TYPE_IQ2_XXS || src0->type == GGML_TYPE_IQ2_XS ||
          src0->type == GGML_TYPE_IQ2_S   || src0->type == GGML_TYPE_IQ3_XXS ||
          src0->type == GGML_TYPE_IQ3_S;
 -    const int64_t max_b = no_direct_mm_id ? iq_max_batch : 8;
--    return ids->ne[1] <= max_b && (src0->type == GGML_TYPE_F32 || src0->type == GGML_TYPE_F16 || ggml_is_quantized(src0->type));
+-    return ids->ne[1] <= max_b && (src0->type == GGML_TYPE_F32 || src0->type == GGML_TYPE_F16 || src0->type == GGML_TYPE_F8_E4M3 || ggml_is_quantized(src0->type));
 +    const int64_t max_batch = no_direct_mm_id ? iq_max_batch : 8;
-+    return ids->ne[1] <= max_batch && (src0->type == GGML_TYPE_F32 || src0->type == GGML_TYPE_F16 || ggml_is_quantized(src0->type));
++    return ids->ne[1] <= max_batch && (src0->type == GGML_TYPE_F32 || src0->type == GGML_TYPE_F16 || src0->type == GGML_TYPE_F8_E4M3 || ggml_is_quantized(src0->type));
  }
  
  bool ggml_vk_use_mul_mat_vec_id(const struct ggml_cgraph * cgraph, int node_idx) {
-@@ -9389,6 +9587,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
+@@ -9891,6 +10089,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
              if (ctx->prealloc_size_x < size_decode_temp) {
                  ctx->prealloc_size_x = size_decode_temp;
                  ggml_vk_preallocate_buffers(ctx, subctx);
@@ -661,7 +662,7 @@ index 89cedf161..dd46f1a96 100644
              }
  
              if (ctx->prealloc_x_need_sync) {
-@@ -9408,6 +9607,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
+@@ -9910,6 +10109,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
      if (ctx->prealloc_size_split_k < split_k_size) {
          ctx->prealloc_size_split_k = split_k_size;
          ggml_vk_preallocate_buffers(ctx, subctx);
@@ -669,7 +670,7 @@ index 89cedf161..dd46f1a96 100644
      }
  
      const uint32_t mask_opt_num_dwords = CEIL_DIV(nem0, 16 * Bc);
-@@ -9431,6 +9631,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
+@@ -9933,6 +10133,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
          if (ctx->prealloc_size_y < mask_opt_size) {
              ctx->prealloc_size_y = mask_opt_size;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -677,7 +678,7 @@ index 89cedf161..dd46f1a96 100644
          }
          if (ctx->prealloc_y_need_sync) {
              ggml_vk_sync_buffers(ctx, subctx);
-@@ -9449,6 +9650,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
+@@ -9951,6 +10152,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
          if (ctx->prealloc_size_y < sparse_idx_size) {
              ctx->prealloc_size_y = sparse_idx_size;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -685,15 +686,15 @@ index 89cedf161..dd46f1a96 100644
          }
          if (ctx->prealloc_y_need_sync) {
              ggml_vk_sync_buffers(ctx, subctx);
-@@ -9480,6 +9682,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
-         if (ctx->prealloc_size_x < k_sz + v_sz) {
-             ctx->prealloc_size_x = k_sz + v_sz;
+@@ -9985,6 +10187,7 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
+         if (ctx->prealloc_size_x < dequant_kv_sz) {
+             ctx->prealloc_size_x = dequant_kv_sz;
              ggml_vk_preallocate_buffers(ctx, subctx);
 +            if (ctx->prerec_aborted) { return; }
          }
          vk_subbuffer k_dst = vk_subbuffer{ ctx->prealloc_x, 0,    k_sz };
-         vk_subbuffer v_dst = vk_subbuffer{ ctx->prealloc_x, k_sz, v_sz };
-@@ -10850,6 +11053,7 @@ static void ggml_vk_op_f32(ggml_backend_vk_context * ctx, vk_context& subctx, co
+         vk_subbuffer v_dst = vk_subbuffer{ ctx->prealloc_x, v_scratch_offset, v_sz };
+@@ -11705,6 +11908,7 @@ static void ggml_vk_op_f32(ggml_backend_vk_context * ctx, vk_context& subctx, co
              if (ctx->prealloc_size_split_k < scratch_size) {
                  ctx->prealloc_size_split_k = scratch_size;
                  ggml_vk_preallocate_buffers(ctx, subctx);
@@ -701,7 +702,7 @@ index 89cedf161..dd46f1a96 100644
              }
              if (ctx->prealloc_split_k_need_sync) {
                  ggml_vk_sync_buffers(ctx, subctx);
-@@ -11437,6 +11641,7 @@ void ggml_vk_gated_delta_net(ggml_backend_vk_context * ctx, vk_context& subctx,
+@@ -12299,6 +12503,7 @@ void ggml_vk_gated_delta_net(ggml_backend_vk_context * ctx, vk_context& subctx,
          if (ctx->prealloc_size_x < scratch_size) {
              ctx->prealloc_size_x = scratch_size;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -709,7 +710,7 @@ index 89cedf161..dd46f1a96 100644
          }
          if (ctx->prealloc_x_need_sync) {
              ggml_vk_sync_buffers(ctx, subctx);
-@@ -12292,10 +12497,12 @@ void ggml_vk_soft_max(ggml_backend_vk_context * ctx, vk_context& subctx, const g
+@@ -13212,10 +13417,12 @@ void ggml_vk_soft_max(ggml_backend_vk_context * ctx, vk_context& subctx, const g
          if (ctx->prealloc_size_x < tmp_size) {
              ctx->prealloc_size_x = tmp_size;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -722,7 +723,7 @@ index 89cedf161..dd46f1a96 100644
          }
          if (ctx->prealloc_x_need_sync || ctx->prealloc_y_need_sync) {
              ggml_vk_sync_buffers(ctx, subctx);
-@@ -12358,7 +12565,10 @@ void ggml_vk_topk_moe(ggml_backend_vk_context * ctx, vk_context& subctx, ggml_cg
+@@ -13278,7 +13485,10 @@ void ggml_vk_topk_moe(ggml_backend_vk_context * ctx, vk_context& subctx, ggml_cg
  
      GGML_ASSERT(ids->nb[1] / ggml_type_size(ids->type) == (size_t) n_experts);
  
@@ -734,7 +735,7 @@ index 89cedf161..dd46f1a96 100644
  
      ggml_pipeline_request_descriptor_sets(ctx, pipeline, 1);
  
-@@ -12415,7 +12625,9 @@ void ggml_vk_topk_moe(ggml_backend_vk_context * ctx, vk_context& subctx, ggml_cg
+@@ -13330,7 +13540,9 @@ void ggml_vk_topk_moe(ggml_backend_vk_context * ctx, vk_context& subctx, ggml_cg
      GGML_ASSERT(n_expert_used <= n_experts);
  
      const uint32_t rows_per_block = 4;
@@ -745,7 +746,7 @@ index 89cedf161..dd46f1a96 100644
  
      ggml_vk_dispatch_pipeline(ctx, subctx, pipeline, {logits_buf, bias_buf, weights_buf, ids_buf}, pc, elements);
  }
-@@ -12474,6 +12686,7 @@ void ggml_vk_argsort(ggml_backend_vk_context * ctx, vk_context& subctx, const gg
+@@ -13389,6 +13601,7 @@ void ggml_vk_argsort(ggml_backend_vk_context * ctx, vk_context& subctx, const gg
          if (ctx->prealloc_size_x < x_sz) {
              ctx->prealloc_size_x = x_sz;
              ggml_vk_preallocate_buffers(ctx, subctx);
@@ -753,7 +754,7 @@ index 89cedf161..dd46f1a96 100644
          }
          if (ctx->prealloc_x_need_sync) {
              ggml_vk_sync_buffers(ctx, subctx);
-@@ -12628,6 +12841,7 @@ void ggml_vk_topk(ggml_backend_vk_context * ctx, vk_context& subctx, const ggml_
+@@ -13543,6 +13756,7 @@ void ggml_vk_topk(ggml_backend_vk_context * ctx, vk_context& subctx, const ggml_
              if (ctx->prealloc_size_x < x_sz) {
                  ctx->prealloc_size_x = x_sz;
                  ggml_vk_preallocate_buffers(ctx, subctx);
@@ -761,7 +762,7 @@ index 89cedf161..dd46f1a96 100644
              }
          }
  
-@@ -12690,6 +12904,7 @@ void ggml_vk_topk_qsa(ggml_backend_vk_context * ctx, vk_context& subctx, const g
+@@ -13605,6 +13819,7 @@ void ggml_vk_topk_qsa(ggml_backend_vk_context * ctx, vk_context& subctx, const g
      if (ctx->prealloc_size_x < scratch_size) {
          ctx->prealloc_size_x = scratch_size;
          ggml_vk_preallocate_buffers(ctx, subctx);
@@ -769,7 +770,7 @@ index 89cedf161..dd46f1a96 100644
      }
      if (ctx->prealloc_x_need_sync) {
          ggml_vk_sync_buffers(ctx, subctx);
-@@ -12756,6 +12971,7 @@ void ggml_vk_cumsum(ggml_backend_vk_context * ctx, vk_context& subctx, const ggm
+@@ -13671,6 +13886,7 @@ void ggml_vk_cumsum(ggml_backend_vk_context * ctx, vk_context& subctx, const ggm
      if (ctx->prealloc_size_split_k < temp_size) {
          ctx->prealloc_size_split_k = temp_size;
          ggml_vk_preallocate_buffers(ctx, subctx);
@@ -777,7 +778,7 @@ index 89cedf161..dd46f1a96 100644
      }
  
      vk_subbuffer src_buf = ggml_vk_tensor_subbuffer(ctx, src0);
-@@ -12815,6 +13031,7 @@ void ggml_vk_cross_entropy_loss(ggml_backend_vk_context * ctx, vk_context& subct
+@@ -13730,6 +13946,7 @@ void ggml_vk_cross_entropy_loss(ggml_backend_vk_context * ctx, vk_context& subct
      if (ctx->prealloc_size_x < tmp_size) {
          ctx->prealloc_size_x = tmp_size;
          ggml_vk_preallocate_buffers(ctx, subctx);
@@ -785,7 +786,7 @@ index 89cedf161..dd46f1a96 100644
      }
      if (ctx->prealloc_x_need_sync) {
          ggml_vk_sync_buffers(ctx, subctx);
-@@ -13360,6 +13577,18 @@ void ggml_vk_preallocate_buffers(ggml_backend_vk_context * ctx, vk_context subct
+@@ -14282,6 +14499,18 @@ void ggml_vk_preallocate_buffers(ggml_backend_vk_context * ctx, vk_context subct
      GGML_ABORT("fatal error");
  #endif
  
@@ -804,7 +805,7 @@ index 89cedf161..dd46f1a96 100644
      if (subctx) {
          // Submit and wait for any pending work before reallocating the buffers
          ggml_vk_ctx_end(subctx);
-@@ -13714,6 +13943,11 @@ bool ggml_vk_build_graph(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph, in
+@@ -14636,6 +14865,11 @@ bool ggml_vk_build_graph(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph, in
  
          break;
      case GGML_OP_UNARY:
@@ -816,7 +817,7 @@ index 89cedf161..dd46f1a96 100644
          if (ctx->fused_topk_moe_mode != TOPK_MOE_COUNT) {
              ggml_vk_topk_moe(ctx, compute_ctx, cgraph, node_idx);
              break;
-@@ -14013,11 +14247,18 @@ void ggml_vk_compute_forward(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph
+@@ -14935,11 +15169,18 @@ void ggml_vk_compute_forward(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph
              memset(mset.dst, mset.val, mset.n);
          }
  
@@ -835,7 +836,7 @@ index 89cedf161..dd46f1a96 100644
          } else {
              ggml_vk_submit(subctx, {});
          }
-@@ -14081,12 +14322,14 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
+@@ -15003,12 +15244,14 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
          ctx->keepalive_stop.set_value();
          ctx->keepalive_thread.join();
      }
@@ -850,7 +851,7 @@ index 89cedf161..dd46f1a96 100644
  
      ggml_vk_destroy_buffer(ctx->prealloc_x);
      ggml_vk_destroy_buffer(ctx->prealloc_y);
-@@ -14123,6 +14366,24 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
+@@ -15045,6 +15288,24 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
      ctx->descriptor_set_bindings.clear();
  
      ctx->compute_cmd_pool.destroy(ctx->device->device);
@@ -875,7 +876,7 @@ index 89cedf161..dd46f1a96 100644
      if (ctx->device->async_use_transfer_queue) {
          ctx->device->device.destroySemaphore(ctx->transfer_semaphore.s);
  
-@@ -14660,10 +14921,19 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
+@@ -15582,10 +15843,19 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
      VK_LOG_DEBUG("ggml_vk_synchronize()");
  
      bool do_transfer = !ctx->compute_ctx.expired();
@@ -897,7 +898,7 @@ index 89cedf161..dd46f1a96 100644
  
      vk_context compute_ctx;
      vk_command_buffer* cmd_buf = nullptr;
-@@ -14683,6 +14953,9 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
+@@ -15605,6 +15875,9 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
              ggml_vk_submit(compute_ctx, ctx->fence);
              VK_CHECK(ctx->device->device.waitForFences({ ctx->fence }, true, UINT64_MAX), "synchronize waitForFences", ctx->device);
              ctx->device->device.resetFences({ ctx->fence });
@@ -907,7 +908,7 @@ index 89cedf161..dd46f1a96 100644
          } else {
              ggml_vk_submit(compute_ctx, {});
          }
-@@ -14706,11 +14979,23 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
+@@ -15628,11 +15901,23 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
              si.setPNext(&tl_info);
              ctx->device->compute_queue->handle->submit({ si }, ctx->fence);
              ctx->transfer_semaphore_last_submitted = ctx->transfer_semaphore.value;
@@ -932,7 +933,7 @@ index 89cedf161..dd46f1a96 100644
          }
          ctx->submit_pending = false;
          if (cmd_buf) {
-@@ -14733,7 +15018,15 @@ static void ggml_backend_vk_synchronize(ggml_backend_t backend) {
+@@ -15655,7 +15940,15 @@ static void ggml_backend_vk_synchronize(ggml_backend_t backend) {
  
      ggml_vk_synchronize(ctx);
  
@@ -949,7 +950,7 @@ index 89cedf161..dd46f1a96 100644
  }
  
  bool ggml_vk_is_empty(ggml_tensor * node) {
-@@ -14790,6 +15083,16 @@ static bool ggml_vk_can_fuse_hc_post_gate(const struct ggml_cgraph * cgraph, int
+@@ -15712,6 +16005,16 @@ static bool ggml_vk_can_fuse_hc_post_gate(const struct ggml_cgraph * cgraph, int
             ggml_are_same_shape(scale_in->src[0], scale_out);
  }
  
@@ -966,23 +967,23 @@ index 89cedf161..dd46f1a96 100644
  bool ggml_vk_can_fuse(const ggml_backend_vk_context * ctx, const struct ggml_cgraph * cgraph, int node_idx, std::initializer_list<enum ggml_op> ops) {
      if (ops.size() == 2 && ops.begin()[0] == GGML_OP_UNARY && ops.begin()[1] == GGML_OP_MUL) {
          return ggml_vk_can_fuse_unary_mul_pair(cgraph, node_idx);
-@@ -15493,65 +15796,47 @@ static int32_t find_first_set(uint32_t x) {
+@@ -16447,65 +16750,47 @@ static int32_t find_first_set(uint32_t x) {
      return ret;
  }
  
 -static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cgraph * cgraph) {
 -    VK_LOG_DEBUG("ggml_backend_vk_graph_compute(" << cgraph->n_nodes << " nodes)");
 -    ggml_backend_vk_context * ctx = (ggml_backend_vk_context *)backend->context;
--
--    ctx->device->diag_cgraph = nullptr;
--    ctx->device->diag_prev_start = -1;
--    ctx->device->diag_prev_end = -1;
 +static bool ggml_vk_record_graph_nodes(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph, bool prerecord_only,
 +                                       int & out_exit_tensor_idx, uint64_t & out_total_flops, vk_context_ref & out_final_ctx) {
 +    out_exit_tensor_idx = -1;
 +    out_total_flops = 0;
 +    out_final_ctx.reset();
  
+-    ctx->device->diag_cgraph = nullptr;
+-    ctx->device->diag_prev_start = -1;
+-    ctx->device->diag_prev_end = -1;
+-
 -    if (vk_instance.debug_utils_support) {
 -        ctx->device->debug_cmdbuf_idx = 0;
 +    if (cgraph->n_nodes == 0) {
@@ -1056,7 +1057,7 @@ index 89cedf161..dd46f1a96 100644
          GGML_ASSERT(ctx->compute_ctx.expired());
          compute_ctx = ggml_vk_get_compute_ctx(ctx);
          ctx->query_idx = 0;
-@@ -15562,26 +15847,26 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16516,26 +16801,26 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
      ctx->prealloc_y_last_pipeline_used = nullptr;
      ctx->prealloc_y_last_tensor_used = nullptr;
      ctx->prealloc_y_last_k_padded = false;
@@ -1089,7 +1090,7 @@ index 89cedf161..dd46f1a96 100644
      if (ctx->device->vendor_id == VK_VENDOR_ID_AMD && ctx->device->shader_core_count > 0) {
          if (ctx->device->architecture == AMD_GCN && ctx->device->shader_core_count < 32) {
              flops_cap = 500'000'000ULL * ctx->device->shader_core_count;
-@@ -15589,8 +15874,19 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16543,8 +16828,19 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              flops_cap = 2'000'000'000ULL * ctx->device->shader_core_count;
          }
      }
@@ -1111,7 +1112,7 @@ index 89cedf161..dd46f1a96 100644
          std::clamp(ctx->last_total_flops / 40u, std::min<uint64_t>(100'000'000ULL, flops_cap), flops_cap);
  
      auto const submit_after = [&](int start, int end) {
-@@ -15623,7 +15919,27 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16577,7 +16873,27 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
          submit_count++;
      };
  
@@ -1140,7 +1141,7 @@ index 89cedf161..dd46f1a96 100644
          if (first_node_in_batch) {
              submit_node_idx = i;
          }
-@@ -15632,8 +15948,11 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16586,8 +16902,11 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              auto node_flops = ggml_vk_get_node_flops(cgraph->nodes[i]);
              total_flops += node_flops;
  
@@ -1153,7 +1154,7 @@ index 89cedf161..dd46f1a96 100644
                  vk_context flush_ctx = ggml_vk_get_compute_ctx(ctx);
                  ggml_vk_ctx_end(flush_ctx);
                  flush_ctx->exit_tensor_idx = -1;
-@@ -15646,10 +15965,6 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16600,10 +16919,6 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              batch_flops += node_flops;
          }
  
@@ -1164,7 +1165,7 @@ index 89cedf161..dd46f1a96 100644
          bool op_srcs_fused_elementwise[13];
  
          ctx->fused_topk_moe_mode = TOPK_MOE_COUNT;
-@@ -15658,184 +15973,228 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16612,184 +16927,228 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
          ctx->fused_hc_post_gate = false;
          ctx->fused_rms_norm_mode = RMS_NORM_COUNT;
          const char *fusion_string {};
@@ -1271,7 +1272,88 @@ index 89cedf161..dd46f1a96 100644
 +                        std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, true);
 +                    }
 +                    break;
-+                }
+                 }
+-                op_srcs_fused_elementwise[0] = true;
+-                op_srcs_fused_elementwise[1] = true;
+-            } else if (ggml_vk_can_fuse_ssm_conv(ctx, cgraph, i, 2)) {
+-                ctx->num_additional_fused_ops = 2;
+-                fusion_string = "SSM_CONV_BIAS_SILU";
+-                // ssm_conv reads multiple input tokens per output, so it's not elementwise w.r.t. its srcs.
+-                // The downstream add and silu are elementwise on the conv output.
+-                op_srcs_fused_elementwise[0] = false;
+-                op_srcs_fused_elementwise[1] = true;
+-                op_srcs_fused_elementwise[2] = true;
+-            } else if (ggml_vk_can_fuse_ssm_conv(ctx, cgraph, i, 1)) {
+-                ctx->num_additional_fused_ops = 1;
+-                fusion_string = "SSM_CONV_SILU";
+-                op_srcs_fused_elementwise[0] = false;
+-                op_srcs_fused_elementwise[1] = true;
+-            } else if (ggml_can_fuse_subgraph(cgraph, i, rope_view_set_rows_pattern, { i + 2 }) &&
+-                       ggml_check_edges(cgraph, i, rope_view_set_rows_edges) &&
+-                       ggml_vk_can_fuse_rope_set_rows(ctx, cgraph, i)) {
+-                ctx->num_additional_fused_ops = 2;
+-                fusion_string = "ROPE_VIEW_SET_ROWS";
+-                op_srcs_fused_elementwise[0] = false;
+-                op_srcs_fused_elementwise[1] = false;
+-                op_srcs_fused_elementwise[2] = false;
+-            } else if (ggml_vk_can_fuse_snake(ctx, cgraph, i)) {
+-                ctx->num_additional_fused_ops = 4;
+-                fusion_string = "SNAKE";
+-                // elementwise=true: snake.comp is safe under exact aliasing because each
+-                // thread reads data_x[idx] into a register before writing data_d[idx]
+-                // with a data dependency on that register. The overlap check still
+-                // rejects partial overlaps (different base or size).
+-                std::fill_n(op_srcs_fused_elementwise, 5, true);
+-            } else if (ggml_vk_can_fuse_topk_qsa(ctx, cgraph, i)) {
+-                ctx->num_additional_fused_ops = topk_qsa_pattern.size() - 1;
+-                ctx->fused_topk_qsa = true;
+-                fusion_string = "TOPK_QSA";
+-                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
+-            } else if (ggml_can_fuse_subgraph(cgraph, i, ggml_vk_topk_moe_norm_pattern(cgraph, i, TOPK_MOE_EARLY_SOFTMAX_NORM), { i + 3, i + 9 }) &&
+-                       ggml_check_edges(cgraph, i, topk_moe_early_softmax_norm_edges) &&
+-                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_EARLY_SOFTMAX_NORM)) {
+-                ctx->num_additional_fused_ops = topk_moe_early_softmax_norm<GGML_OP_CLAMP>.size() - 1;
+-                // view of argsort writes to memory
+-                ctx->fused_ops_write_mask |= 1 << 3;
+-                ctx->fused_topk_moe_mode = TOPK_MOE_EARLY_SOFTMAX_NORM;
+-                fusion_string = "TOPK_MOE_EARLY_SOFTMAX_NORM";
+-                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
+-            } else if (ggml_can_fuse_subgraph(cgraph, i, ggml_vk_topk_moe_norm_pattern(cgraph, i, TOPK_MOE_SIGMOID_NORM_BIAS), { i + 4, i + 10 }) &&
+-                       ggml_check_edges(cgraph, i, topk_moe_sigmoid_norm_bias_edges) &&
+-                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_SIGMOID_NORM_BIAS)) {
+-                ctx->num_additional_fused_ops = topk_moe_sigmoid_norm_bias<GGML_OP_CLAMP>.size() - 1;
+-                // view of argsort writes to memory
+-                ctx->fused_ops_write_mask |= 1 << 4;
+-                ctx->fused_topk_moe_mode = TOPK_MOE_SIGMOID_NORM_BIAS;
+-                fusion_string = "TOPK_MOE_SIGMOID_NORM_BIAS";
+-                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
+-            } else if (ggml_can_fuse_subgraph(cgraph, i, ggml_vk_topk_moe_norm_pattern(cgraph, i, TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS), { i + 5, i + 11 }) &&
+-                       ggml_check_edges(cgraph, i, topk_moe_sqrt_softplus_norm_bias_edges) &&
+-                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS)) {
+-                ctx->num_additional_fused_ops = topk_moe_sqrt_softplus_norm_bias<GGML_OP_CLAMP>.size() - 1;
+-                // view of argsort writes to memory
+-                ctx->fused_ops_write_mask |= 1 << 5;
+-                ctx->fused_topk_moe_mode = TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS;
+-                fusion_string = "TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS";
+-                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
+-            } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_early_softmax, { i + 3, i + 4 }) &&
+-                       ggml_check_edges(cgraph, i, topk_moe_early_softmax_edges) &&
+-                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_EARLY_SOFTMAX)) {
+-                ctx->num_additional_fused_ops = topk_moe_early_softmax.size() - 1;
+-                // view of argsort writes to memory
+-                ctx->fused_ops_write_mask |= 1 << 3;
+-                ctx->fused_topk_moe_mode = TOPK_MOE_EARLY_SOFTMAX;
+-                fusion_string = "TOPK_MOE_EARLY_SOFTMAX";
+-                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
+-            } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_late_softmax, { i + 1, i + 5 }) &&
+-                       ggml_check_edges(cgraph, i, topk_moe_late_softmax_edges) &&
+-                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_LATE_SOFTMAX)) {
+-                ctx->num_additional_fused_ops = topk_moe_late_softmax.size() - 1;
+-                // view of argsort writes to memory
+-                ctx->fused_ops_write_mask |= 1 << 1;
+-                ctx->fused_topk_moe_mode = TOPK_MOE_LATE_SOFTMAX;
+-                fusion_string = "TOPK_MOE_LATE_SOFTMAX";
+-                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
 +                case GGML_OP_MUL_MAT: {
 +                    if (ggml_vk_can_fuse(ctx, cgraph, i, { GGML_OP_MUL_MAT, GGML_OP_ADD, GGML_OP_ADD })) {
 +                        ctx->num_additional_fused_ops = 2;
@@ -1383,18 +1465,18 @@ index 89cedf161..dd46f1a96 100644
 +                        }
 +                        op_srcs_fused_elementwise[0] = true;
 +                        op_srcs_fused_elementwise[1] = true;
-+                    } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_sigmoid_norm_bias, { i + 4, i + 10 }) &&
++                    } else if (ggml_can_fuse_subgraph(cgraph, i, ggml_vk_topk_moe_norm_pattern(cgraph, i, TOPK_MOE_SIGMOID_NORM_BIAS), { i + 4, i + 10 }) &&
 +                               ggml_check_edges(cgraph, i, topk_moe_sigmoid_norm_bias_edges) &&
 +                               ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_SIGMOID_NORM_BIAS)) {
-+                        ctx->num_additional_fused_ops = topk_moe_sigmoid_norm_bias.size() - 1;
++                        ctx->num_additional_fused_ops = topk_moe_sigmoid_norm_bias<GGML_OP_CLAMP>.size() - 1;
 +                        ctx->fused_ops_write_mask |= 1 << 4;
 +                        ctx->fused_topk_moe_mode = TOPK_MOE_SIGMOID_NORM_BIAS;
 +                        fusion_string = "TOPK_MOE_SIGMOID_NORM_BIAS";
 +                        std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
-+                    } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_sqrt_softplus_norm_bias, { i + 5, i + 11 }) &&
++                    } else if (ggml_can_fuse_subgraph(cgraph, i, ggml_vk_topk_moe_norm_pattern(cgraph, i, TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS), { i + 5, i + 11 }) &&
 +                               ggml_check_edges(cgraph, i, topk_moe_sqrt_softplus_norm_bias_edges) &&
 +                               ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS)) {
-+                        ctx->num_additional_fused_ops = topk_moe_sqrt_softplus_norm_bias.size() - 1;
++                        ctx->num_additional_fused_ops = topk_moe_sqrt_softplus_norm_bias<GGML_OP_CLAMP>.size() - 1;
 +                        ctx->fused_ops_write_mask |= 1 << 5;
 +                        ctx->fused_topk_moe_mode = TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS;
 +                        fusion_string = "TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS";
@@ -1445,93 +1527,12 @@ index 89cedf161..dd46f1a96 100644
 +                        std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
 +                    }
 +                    break;
-                 }
--                op_srcs_fused_elementwise[0] = true;
--                op_srcs_fused_elementwise[1] = true;
--            } else if (ggml_vk_can_fuse_ssm_conv(ctx, cgraph, i, 2)) {
--                ctx->num_additional_fused_ops = 2;
--                fusion_string = "SSM_CONV_BIAS_SILU";
--                // ssm_conv reads multiple input tokens per output, so it's not elementwise w.r.t. its srcs.
--                // The downstream add and silu are elementwise on the conv output.
--                op_srcs_fused_elementwise[0] = false;
--                op_srcs_fused_elementwise[1] = true;
--                op_srcs_fused_elementwise[2] = true;
--            } else if (ggml_vk_can_fuse_ssm_conv(ctx, cgraph, i, 1)) {
--                ctx->num_additional_fused_ops = 1;
--                fusion_string = "SSM_CONV_SILU";
--                op_srcs_fused_elementwise[0] = false;
--                op_srcs_fused_elementwise[1] = true;
--            } else if (ggml_can_fuse_subgraph(cgraph, i, rope_view_set_rows_pattern, { i + 2 }) &&
--                       ggml_check_edges(cgraph, i, rope_view_set_rows_edges) &&
--                       ggml_vk_can_fuse_rope_set_rows(ctx, cgraph, i)) {
--                ctx->num_additional_fused_ops = 2;
--                fusion_string = "ROPE_VIEW_SET_ROWS";
--                op_srcs_fused_elementwise[0] = false;
--                op_srcs_fused_elementwise[1] = false;
--                op_srcs_fused_elementwise[2] = false;
--            } else if (ggml_vk_can_fuse_snake(ctx, cgraph, i)) {
--                ctx->num_additional_fused_ops = 4;
--                fusion_string = "SNAKE";
--                // elementwise=true: snake.comp is safe under exact aliasing because each
--                // thread reads data_x[idx] into a register before writing data_d[idx]
--                // with a data dependency on that register. The overlap check still
--                // rejects partial overlaps (different base or size).
--                std::fill_n(op_srcs_fused_elementwise, 5, true);
--            } else if (ggml_vk_can_fuse_topk_qsa(ctx, cgraph, i)) {
--                ctx->num_additional_fused_ops = topk_qsa_pattern.size() - 1;
--                ctx->fused_topk_qsa = true;
--                fusion_string = "TOPK_QSA";
--                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
--            } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_early_softmax_norm, { i + 3, i + 9 }) &&
--                       ggml_check_edges(cgraph, i, topk_moe_early_softmax_norm_edges) &&
--                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_EARLY_SOFTMAX_NORM)) {
--                ctx->num_additional_fused_ops = topk_moe_early_softmax_norm.size() - 1;
--                // view of argsort writes to memory
--                ctx->fused_ops_write_mask |= 1 << 3;
--                ctx->fused_topk_moe_mode = TOPK_MOE_EARLY_SOFTMAX_NORM;
--                fusion_string = "TOPK_MOE_EARLY_SOFTMAX_NORM";
--                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
--            } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_sigmoid_norm_bias, { i + 4, i + 10 }) &&
--                       ggml_check_edges(cgraph, i, topk_moe_sigmoid_norm_bias_edges) &&
--                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_SIGMOID_NORM_BIAS)) {
--                ctx->num_additional_fused_ops = topk_moe_sigmoid_norm_bias.size() - 1;
--                // view of argsort writes to memory
--                ctx->fused_ops_write_mask |= 1 << 4;
--                ctx->fused_topk_moe_mode = TOPK_MOE_SIGMOID_NORM_BIAS;
--                fusion_string = "TOPK_MOE_SIGMOID_NORM_BIAS";
--                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
--            } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_sqrt_softplus_norm_bias, { i + 5, i + 11 }) &&
--                       ggml_check_edges(cgraph, i, topk_moe_sqrt_softplus_norm_bias_edges) &&
--                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS)) {
--                ctx->num_additional_fused_ops = topk_moe_sqrt_softplus_norm_bias.size() - 1;
--                // view of argsort writes to memory
--                ctx->fused_ops_write_mask |= 1 << 5;
--                ctx->fused_topk_moe_mode = TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS;
--                fusion_string = "TOPK_MOE_SQRT_SOFTPLUS_NORM_BIAS";
--                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
--            } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_early_softmax, { i + 3, i + 4 }) &&
--                       ggml_check_edges(cgraph, i, topk_moe_early_softmax_edges) &&
--                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_EARLY_SOFTMAX)) {
--                ctx->num_additional_fused_ops = topk_moe_early_softmax.size() - 1;
--                // view of argsort writes to memory
--                ctx->fused_ops_write_mask |= 1 << 3;
--                ctx->fused_topk_moe_mode = TOPK_MOE_EARLY_SOFTMAX;
--                fusion_string = "TOPK_MOE_EARLY_SOFTMAX";
--                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
--            } else if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_late_softmax, { i + 1, i + 5 }) &&
--                       ggml_check_edges(cgraph, i, topk_moe_late_softmax_edges) &&
--                       ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_LATE_SOFTMAX)) {
--                ctx->num_additional_fused_ops = topk_moe_late_softmax.size() - 1;
--                // view of argsort writes to memory
--                ctx->fused_ops_write_mask |= 1 << 1;
--                ctx->fused_topk_moe_mode = TOPK_MOE_LATE_SOFTMAX;
--                fusion_string = "TOPK_MOE_LATE_SOFTMAX";
--                std::fill_n(op_srcs_fused_elementwise, ctx->num_additional_fused_ops + 1, false);
++                }
 +                case GGML_OP_SOFT_MAX: {
-+                    if (ggml_can_fuse_subgraph(cgraph, i, topk_moe_early_softmax_norm, { i + 3, i + 9 }) &&
++                    if (ggml_can_fuse_subgraph(cgraph, i, ggml_vk_topk_moe_norm_pattern(cgraph, i, TOPK_MOE_EARLY_SOFTMAX_NORM), { i + 3, i + 9 }) &&
 +                        ggml_check_edges(cgraph, i, topk_moe_early_softmax_norm_edges) &&
 +                        ggml_vk_can_fuse_topk_moe(ctx, cgraph, i, TOPK_MOE_EARLY_SOFTMAX_NORM)) {
-+                        ctx->num_additional_fused_ops = topk_moe_early_softmax_norm.size() - 1;
++                        ctx->num_additional_fused_ops = topk_moe_early_softmax_norm<GGML_OP_CLAMP>.size() - 1;
 +                        ctx->fused_ops_write_mask |= 1 << 3;
 +                        ctx->fused_topk_moe_mode = TOPK_MOE_EARLY_SOFTMAX_NORM;
 +                        fusion_string = "TOPK_MOE_EARLY_SOFTMAX_NORM";
@@ -1567,7 +1568,7 @@ index 89cedf161..dd46f1a96 100644
                  if (ggml_can_fuse_subgraph(cgraph, i + ctx->num_additional_fused_ops - 1, { GGML_OP_DIV, GGML_OP_RESHAPE, GGML_OP_SCALE }, { i + ctx->num_additional_fused_ops + 1 }) ||
                      ggml_can_fuse_subgraph(cgraph, i + ctx->num_additional_fused_ops, { GGML_OP_GET_ROWS, GGML_OP_SCALE }, { i + ctx->num_additional_fused_ops + 1 })) {
                      ctx->fused_topk_moe_scale = true;
-@@ -15847,10 +16206,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16801,10 +17160,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
          GGML_ASSERT(ctx->num_additional_fused_ops < (int)(sizeof(op_srcs_fused_elementwise) / sizeof(op_srcs_fused_elementwise[0])));
          ctx->fused_ops_write_mask |= 1 << ctx->num_additional_fused_ops;
  
@@ -1578,7 +1579,7 @@ index 89cedf161..dd46f1a96 100644
              uint32_t bits = ctx->fused_ops_write_mask & ~(1 << ctx->num_additional_fused_ops);
              ggml_tensor *output_nodes[2] {};
              output_nodes[0] = cgraph->nodes[i + ctx->num_additional_fused_ops];
-@@ -15867,9 +16223,6 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16821,9 +17177,6 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
                  if (!dst) {
                      continue;
                  }
@@ -1588,7 +1589,7 @@ index 89cedf161..dd46f1a96 100644
                  for (int k = 0; k <= ctx->num_additional_fused_ops; ++k) {
                      for (uint32_t s = 0; s < GGML_MAX_SRC; ++s) {
                          ggml_tensor *src = cgraph->nodes[i + k]->src[s];
-@@ -15903,25 +16256,56 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16857,25 +17210,56 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              }
          }
  
@@ -1652,7 +1653,7 @@ index 89cedf161..dd46f1a96 100644
                  ctx->query_fusion_names[i] = fusion_string;
                  ctx->query_fusion_node_count[i] = ctx->num_additional_fused_ops;
              }
-@@ -15947,7 +16331,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16901,7 +17285,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
  #endif
          }
  
@@ -1661,7 +1662,7 @@ index 89cedf161..dd46f1a96 100644
              submit_after(submit_node_idx, i + (int)ctx->num_additional_fused_ops);
          }
          i += ctx->num_additional_fused_ops;
-@@ -15955,12 +16339,169 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16909,12 +17293,169 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
          ctx->fused_ops_write_mask = 0;
      }
  
@@ -1833,7 +1834,7 @@ index 89cedf161..dd46f1a96 100644
          ggml_vk_ctx_end(compute_ctx);
  
          ggml_vk_submit(compute_ctx, ctx->device->fence);
-@@ -15968,18 +16509,15 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16922,18 +17463,15 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
          ctx->device->device.resetFences({ ctx->device->fence });
          ctx->compute_ctx.reset();
  
@@ -1852,7 +1853,7 @@ index 89cedf161..dd46f1a96 100644
              int prev_node_idx = 0;
              for (int i = 1; i < ctx->query_idx; i++) {
                  auto cur_node_idx = ctx->query_node_idx[i];
-@@ -16008,7 +16546,6 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16962,7 +17500,6 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
  
      UNUSED(backend);
  }
@@ -1860,7 +1861,7 @@ index 89cedf161..dd46f1a96 100644
  void ggml_vk_graph_optimize(ggml_backend_t backend, struct ggml_cgraph * graph, struct ggml_backend_graph_optimize_params * params)
  {
      VK_LOG_DEBUG("ggml_vk_graph_optimize(" << graph->n_nodes << " nodes)");
-@@ -16169,6 +16706,11 @@ void ggml_vk_graph_optimize(ggml_backend_t backend, struct ggml_cgraph * graph,
+@@ -17123,6 +17660,11 @@ void ggml_vk_graph_optimize(ggml_backend_t backend, struct ggml_cgraph * graph,
              keep_pattern(hc_post_gate_pattern);
              continue;
          }
@@ -1872,7 +1873,7 @@ index 89cedf161..dd46f1a96 100644
  
          // First, grab the next unused node.
          current_set.push_back(first_unused);
-@@ -16209,7 +16751,8 @@ void ggml_vk_graph_optimize(ggml_backend_t backend, struct ggml_cgraph * graph,
+@@ -17163,7 +17705,8 @@ void ggml_vk_graph_optimize(ggml_backend_t backend, struct ggml_cgraph * graph,
                  match_pattern(rms_norm_mul_rope_view_set_rows_pattern, j) ||
                  match_pattern(rms_norm_view_set_rows_pattern, j) ||
                  match_pattern(rope_view_set_rows_pattern, j) ||
@@ -1882,7 +1883,7 @@ index 89cedf161..dd46f1a96 100644
                  continue;
              }
              bool ok = true;
-@@ -16469,6 +17012,8 @@ static ggml_backend_i ggml_backend_vk_interface = {
+@@ -17423,6 +17966,8 @@ static ggml_backend_i ggml_backend_vk_interface = {
      /* .event_record            = */ ggml_backend_vk_event_record,
      /* .event_wait              = */ ggml_backend_vk_event_wait,
      /* .graph_optimize          = */ ggml_vk_graph_optimize,
@@ -1892,7 +1893,7 @@ index 89cedf161..dd46f1a96 100644
  
  static ggml_guid_t ggml_backend_vk_guid() {
 diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec.comp b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec.comp
-index 34be1f72b..15c17c924 100644
+index 0d5321f..b922c2a 100644
 --- a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec.comp
 +++ b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec.comp
 @@ -67,13 +67,48 @@ void iter(inout FLOAT_TYPE temp[NUM_COLS][NUM_ROWS], const uint first_row, const
@@ -1965,7 +1966,7 @@ index 34be1f72b..15c17c924 100644
          p.batch_stride_b % 4 == 0 && p.ncols % 4 == 0 &&
          a_offset % 4 == 0 && b_offset % 4 == 0 &&
 diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_q3_k.comp b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_q3_k.comp
-index 93e48b790..cca20e05b 100644
+index 93e48b7..cca20e0 100644
 --- a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_q3_k.comp
 +++ b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_q3_k.comp
 @@ -3,18 +3,32 @@
@@ -2084,7 +2085,7 @@ index 93e48b790..cca20e05b 100644
      const uint num_blocks_per_row = p.ncols / QUANT_K;
  
 diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/topk_moe.comp b/ggml/src/ggml-vulkan/vulkan-shaders/topk_moe.comp
-index d219201fd..5501525e3 100644
+index c8fa332..39e3967 100644
 --- a/ggml/src/ggml-vulkan/vulkan-shaders/topk_moe.comp
 +++ b/ggml/src/ggml-vulkan/vulkan-shaders/topk_moe.comp
 @@ -1,4 +1,298 @@
@@ -2386,7 +2387,7 @@ index d219201fd..5501525e3 100644
  
  #extension GL_EXT_control_flow_attributes : require
  #extension GL_KHR_shader_subgroup_basic : enable
-@@ -113,7 +407,11 @@ void main() {
+@@ -115,7 +409,11 @@ void main() {
          probs[i / WARP_SIZE] = (n_experts % WARP_SIZE == 0 || expert < n_experts) ? logits[logits_offset + expert] : -INFINITY;
      }
  
@@ -2399,7 +2400,7 @@ index d219201fd..5501525e3 100644
          softmax_warp_inplace(probs, n_experts, lane, nexperts_use_push);
      } else if (gating_func == GATING_FUNC_SIGMOID) {
          [[unroll]]
-@@ -185,18 +483,30 @@ void main() {
+@@ -187,18 +485,30 @@ void main() {
          }
  
          if ((k & (WARP_SIZE - 1)) == lane) {
@@ -2431,9 +2432,9 @@ index d219201fd..5501525e3 100644
 -    if (with_norm != 0) {
 +    if (with_norm != 0 && !skip_early_softmax) {
          wt_sum              = subgroupAdd(wt_sum);
-         wt_sum              = clamp(wt_sum, clamp_min, clamp_max);
+         wt_sum              = clamp(wt_sum, clamp_min, clamp_max) + norm_bias;
          const float inv_sum = 1.0f / wt_sum;
-@@ -207,7 +517,7 @@ void main() {
+@@ -209,7 +519,7 @@ void main() {
          }
      }
  
@@ -2442,14 +2443,14 @@ index d219201fd..5501525e3 100644
          softmax_warp_inplace(output_weights, n_expert_used, lane, true);
      }
  
-@@ -219,3 +529,5 @@ void main() {
+@@ -221,3 +531,5 @@ void main() {
          }
      }
  }
 +
 +#endif
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index d92f009c0..200e095ab 100644
+index f38f834..d9336fd 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
 @@ -26,6 +26,10 @@
@@ -2463,7 +2464,7 @@ index d92f009c0..200e095ab 100644
  //
  // llama_context
  //
-@@ -621,12 +625,23 @@ llama_context::llama_context(
+@@ -608,12 +612,23 @@ llama_context::llama_context(
              LLAMA_LOG_INFO("%s: pipeline parallelism enabled\n", __func__);
          }
  
@@ -2489,7 +2490,7 @@ index d92f009c0..200e095ab 100644
          if (!cparams.flash_attn) {
              if (ggml_is_quantized(params.type_v)) {
 diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
-index 9a054a6e3..3736ce4a2 100644
+index eef11aa..a716157 100644
 --- a/src/llama-graph.cpp
 +++ b/src/llama-graph.cpp
 @@ -1,5 +1,4 @@
@@ -2579,7 +2580,7 @@ index 9a054a6e3..3736ce4a2 100644
  
      return res;
  }
-@@ -2407,7 +2457,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+@@ -2487,7 +2537,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
           ggml_tensor * gate_up_exps,
           ggml_tensor * selected_experts_in,
           ggml_tensor * post_exp_norm,
@@ -2591,7 +2592,7 @@ index 9a054a6e3..3736ce4a2 100644
      return build_moe_ffn(
          cur,
          gate_inp,  /* gate_inp_b  */ nullptr,
-@@ -2427,7 +2480,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+@@ -2507,7 +2560,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
          /* gate_up_exps_b */ nullptr,
          selected_experts_in,
          post_exp_norm,
@@ -2603,7 +2604,7 @@ index 9a054a6e3..3736ce4a2 100644
      );
  }
  
-@@ -2454,7 +2510,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+@@ -2534,7 +2590,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
           ggml_tensor * gate_up_exps_b,
           ggml_tensor * selected_experts_in,
           ggml_tensor * post_exp_norm,
@@ -2615,7 +2616,7 @@ index 9a054a6e3..3736ce4a2 100644
      const llm_arch arch = model.arch;
      const int64_t n_embd   = cur->ne[0];
      const int64_t n_tokens = cur->ne[1];
-@@ -2617,8 +2676,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+@@ -2697,8 +2756,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
      ggml_build_forward_expand(gf, cur);
  
      // the experts of host-resident layers may be read from the MoE cache (see llama_moe_cache::build_lookup)
@@ -2627,7 +2628,7 @@ index 9a054a6e3..3736ce4a2 100644
  
      cur = ggml_reshape_3d(ctx0, cur, n_embd, 1, n_tokens);
  
-@@ -2779,6 +2840,59 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+@@ -2860,6 +2921,59 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
          return experts;
      };
  
@@ -2687,7 +2688,7 @@ index 9a054a6e3..3736ce4a2 100644
      ggml_tensor * experts = cache.slots == nullptr ?
          build_experts(cur, selected_experts, nullptr, true) :
          moe_cache->build_experts(*this, cache, cur, selected_experts,
-@@ -2862,6 +2976,10 @@ ggml_tensor * llm_graph_context::build_inp_embd(ggml_tensor * tok_embd, float to
+@@ -2953,6 +3067,10 @@ ggml_tensor * llm_graph_context::build_inp_embd(ggml_tensor * tok_embd, float to
      ggml_tensor * embd1 = nullptr;
      ggml_tensor * embd2 = nullptr;
  
@@ -2698,7 +2699,7 @@ index 9a054a6e3..3736ce4a2 100644
      // construct the input tensors
      {
          inp->tokens = ggml_new_tensor_1d(ctx0, GGML_TYPE_I32, ubatch.n_tokens);
-@@ -2878,19 +2996,45 @@ ggml_tensor * llm_graph_context::build_inp_embd(ggml_tensor * tok_embd, float to
+@@ -2969,19 +3087,45 @@ ggml_tensor * llm_graph_context::build_inp_embd(ggml_tensor * tok_embd, float to
              cb(inp->mixed_tokens, "inp_mixed_tokens", -1);
              ggml_set_input(inp->mixed_tokens);
          }
@@ -2746,7 +2747,7 @@ index 9a054a6e3..3736ce4a2 100644
              ggml_build_forward_order(gf, embd2);
          }
      }
-@@ -4738,9 +4882,8 @@ void llm_graph_context::build_sampling() const {
+@@ -4885,9 +5029,8 @@ void llm_graph_context::build_sampling() const {
      // res->t_logits will contain logits for all tokens that want the logits calculated (logits=1 or output=1)
      GGML_ASSERT(res->t_logits != nullptr && "missing t_logits tensor");
  
@@ -2759,10 +2760,10 @@ index 9a054a6e3..3736ce4a2 100644
      if (all_batched_greedy) {
          for (const auto & [seq_id, sampler] : samplers) {
 diff --git a/src/llama-graph.h b/src/llama-graph.h
-index 33a1ad466..598ca8c20 100644
+index efbc3e4..e9239b6 100644
 --- a/src/llama-graph.h
 +++ b/src/llama-graph.h
-@@ -147,6 +147,14 @@ public:
+@@ -148,6 +148,14 @@ public:
      ggml_tensor * scale_rows   = nullptr; // F32 [1, n_batch], per-row scale: scale_tok for token rows, 1 for embd rows
      ggml_tensor * embd_rows    = nullptr; // I32 [n_batch], embd row path: rows of ctx_other's layer input device buffer
  
@@ -2777,7 +2778,7 @@ index 33a1ad466..598ca8c20 100644
      float scale_tok = 1.0f;
  
      const int64_t n_embd = 0;
-@@ -1274,7 +1282,10 @@ struct llm_graph_context {
+@@ -1309,7 +1317,10 @@ struct llm_graph_context {
               ggml_tensor * gate_up_exps = nullptr,
               ggml_tensor * selected_experts_in = nullptr,
               ggml_tensor * post_exp_norm = nullptr,
@@ -2789,7 +2790,7 @@ index 33a1ad466..598ca8c20 100644
  
      ggml_tensor * build_moe_ffn(
               ggml_tensor * cur,
-@@ -1299,7 +1310,10 @@ struct llm_graph_context {
+@@ -1334,7 +1345,10 @@ struct llm_graph_context {
               ggml_tensor * gate_up_exps_b = nullptr,
               ggml_tensor * selected_experts_in = nullptr,
               ggml_tensor * post_exp_norm = nullptr,
@@ -2802,7 +2803,7 @@ index 33a1ad466..598ca8c20 100644
      //
      // inputs
 diff --git a/src/llama-memory-hybrid-idx.cpp b/src/llama-memory-hybrid-idx.cpp
-index 0199c734e..d4d9eeb04 100644
+index 3866d59..54e4f90 100644
 --- a/src/llama-memory-hybrid-idx.cpp
 +++ b/src/llama-memory-hybrid-idx.cpp
 @@ -8,7 +8,9 @@
@@ -2815,8 +2816,8 @@ index 0199c734e..d4d9eeb04 100644
  #include <stdexcept>
  #include <type_traits>
  
-@@ -47,28 +49,91 @@ llama_memory_hybrid_idx::llama_memory_hybrid_idx(
-         n_seq_max, n_rs_seq, offload, unified,
+@@ -48,28 +50,93 @@ llama_memory_hybrid_idx::llama_memory_hybrid_idx(
+         n_seq_max, n_rs_seq, rs_replay, offload, unified,
          filter_attn, filter_recr),
      hparams_idx(model.hparams),
 +    compact_kpool([&] {
@@ -2837,11 +2838,11 @@ index 0199c734e..d4d9eeb04 100644
 -        // a k-pool indexer caches its per-token rows and the pooled key side by side
 -        // (glm5-next: key | gate | pooled, qwen4exp: key | pooled)
          hparams_idx.n_embd_head_k_full = model.hparams.indexer_head_size * (model.hparams.indexer_kpool > 0 ? model.hparams.indexer_kpool_row : 1);
--
+ 
 -        // the cached indexer keys are raw, rotation happens after pooling at read time, so a
 -        // K-shift must not rotate them while the stream copies in the same update still apply
          hparams_idx.rope_type = LLAMA_ROPE_TYPE_NONE;
--
+ 
 -        // fool llama_kv_cache into thinking this is a MLA cache, so it won't cache V tensors
          hparams_idx.n_embd_head_k_mla_impl = model.hparams.indexer_head_size;
          hparams_idx.n_embd_head_v_mla_impl = model.hparams.indexer_head_size;
@@ -2918,7 +2919,7 @@ index 0199c734e..d4d9eeb04 100644
  
  llama_memory_context_ptr llama_memory_hybrid_idx::init_batch(llama_batch_allocr & balloc, uint32_t n_ubatch, bool embd_all) {
      // note: repeats llama_memory_hybrid::init_batch, as the indexer needs the attention slot infos that the base context hides
-@@ -150,6 +215,13 @@ void llama_memory_hybrid_idx::clear(bool data) {
+@@ -151,6 +218,13 @@ void llama_memory_hybrid_idx::clear(bool data) {
          mem_idx->clear(data);
          mem_idx_stale_set(-1, 0);
      }
@@ -2932,7 +2933,7 @@ index 0199c734e..d4d9eeb04 100644
  }
  
  // A pooled key is only valid while the grouping that produced it holds. Grouping is sequence relative,
-@@ -180,6 +252,17 @@ llama_pos llama_memory_hybrid_idx::mem_idx_stale_pos(llama_seq_id seq_id, llama_
+@@ -181,6 +255,17 @@ llama_pos llama_memory_hybrid_idx::mem_idx_stale_pos(llama_seq_id seq_id, llama_
  }
  
  bool llama_memory_hybrid_idx::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos p1) {
@@ -2950,7 +2951,7 @@ index 0199c734e..d4d9eeb04 100644
      // same order as llama_memory_hybrid::seq_rm: the recurrent cache can refuse, so try it first
      if (!get_mem_recr()->seq_rm(seq_id, p0, p1)) {
          return false;
-@@ -241,7 +324,11 @@ void llama_memory_hybrid_idx::seq_div(llama_seq_id seq_id, llama_pos p0, llama_p
+@@ -242,7 +327,11 @@ void llama_memory_hybrid_idx::seq_div(llama_seq_id seq_id, llama_pos p0, llama_p
  std::map<ggml_backend_buffer_type_t, size_t> llama_memory_hybrid_idx::memory_breakdown() const {
      std::map<ggml_backend_buffer_type_t, size_t> mb = llama_memory_hybrid::memory_breakdown();
  
@@ -2963,7 +2964,7 @@ index 0199c734e..d4d9eeb04 100644
          for (const auto & buft_size : mem_idx->memory_breakdown()) {
              mb[buft_size.first] += buft_size.second;
          }
-@@ -250,6 +337,16 @@ std::map<ggml_backend_buffer_type_t, size_t> llama_memory_hybrid_idx::memory_bre
+@@ -251,6 +340,16 @@ std::map<ggml_backend_buffer_type_t, size_t> llama_memory_hybrid_idx::memory_bre
      return mb;
  }
  
@@ -2980,7 +2981,7 @@ index 0199c734e..d4d9eeb04 100644
  void llama_memory_hybrid_idx::state_write(llama_io_write_i & io, llama_seq_id seq_id, llama_state_seq_flags flags) const {
      llama_memory_hybrid::state_write(io, seq_id, flags);
  
-@@ -336,6 +433,7 @@ struct llama_memory_hybrid_idx::kpool_layout {
+@@ -337,6 +436,7 @@ struct llama_memory_hybrid_idx::kpool_layout {
          uint32_t  strm    = 0; // Stream holding this sequence's cells
          std::vector<std::pair<llama_pos, uint32_t>> cells; // Position and stream local cell pairs, sorted by position.
          std::vector<uint32_t> pools;
@@ -2988,7 +2989,7 @@ index 0199c734e..d4d9eeb04 100644
  
          // Where the pool scan stopped, so an append resumes instead of starting over.
          size_t j_next = 0;
-@@ -344,6 +442,22 @@ struct llama_memory_hybrid_idx::kpool_layout {
+@@ -345,6 +445,22 @@ struct llama_memory_hybrid_idx::kpool_layout {
      std::array<seq, LLAMA_MAX_SEQ> seqs;
  
      uint32_t n_pool_real = 0;
@@ -3011,7 +3012,7 @@ index 0199c734e..d4d9eeb04 100644
  };
  
  // Which pools of the layout the current ubatch must re-pool, in the layout's pool order.
-@@ -394,16 +508,57 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
+@@ -395,16 +511,57 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
      auto & lay = *kpool_lay;
  
      const uint32_t kpool       = get_kpool();
@@ -3070,7 +3071,7 @@ index 0199c734e..d4d9eeb04 100644
              sq = kpool_layout::seq();
              continue;
          }
-@@ -413,17 +568,22 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
+@@ -414,17 +571,22 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
  
          sq.strm = unified ? 0 : mem_idx->get_stream(s);
  
@@ -3095,7 +3096,7 @@ index 0199c734e..d4d9eeb04 100644
                  sq.j_next = sq.pools.empty() ? 0 : sq.pools.back() + kpool;
              }
              auto it = stale == POS_CLEAN ? sp.upper_bound(sq.cells.back()) : sp.lower_bound(std::make_pair(stale, uint32_t(0)));
-@@ -433,20 +593,26 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
+@@ -434,20 +596,26 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
              keep = sq.cells.size() == sp.size();
          }
  
@@ -3125,7 +3126,7 @@ index 0199c734e..d4d9eeb04 100644
              }
          } else {
              while (j + kpool <= sq.cells.size()) {
-@@ -464,6 +630,10 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
+@@ -465,6 +633,10 @@ const llama_memory_hybrid_idx::kpool_layout & llama_memory_hybrid_idx::kpool_lay
                  }
                  if (ok) {
                      sq.pools.push_back((uint32_t) j);
@@ -3136,7 +3137,7 @@ index 0199c734e..d4d9eeb04 100644
                      j += kpool;
                  } else {
                      ++j;
-@@ -498,7 +668,9 @@ llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(llama_memory_hy
+@@ -499,7 +671,9 @@ llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(llama_memory_hy
          GGML_ASSERT(n_pool_max <= UINT32_MAX - 64);
          st.n_pool_real = std::max(st.n_pool_real, uint32_t(n_pool_max));
          st.n_pool_ub   = st.n_pool_real;
@@ -3147,7 +3148,7 @@ index 0199c734e..d4d9eeb04 100644
          st.n_new_g = std::max(st.n_new, 1u);
          kpool_st = std::make_unique<kpool_state>(std::move(st));
          i_kpool  = 0;
-@@ -512,7 +684,7 @@ llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(
+@@ -513,7 +687,7 @@ llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(
      llama_memory_hybrid_context(mem, lctx, optimize),
      mem(mem),
      // update() applies a pending cross-stream seq_cp, else the copy keeps stale indexer keys
@@ -3156,7 +3157,7 @@ index 0199c734e..d4d9eeb04 100644
          mem->get_mem_idx()->init_update(lctx, optimize)) {}
  
  llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(
-@@ -584,18 +756,21 @@ uint32_t llama_memory_hybrid_idx_context::get_n_stream() const {
+@@ -585,18 +759,21 @@ uint32_t llama_memory_hybrid_idx_context::get_n_stream() const {
  }
  
  llama_memory_hybrid_idx_context::kpool_access::kpool_access(ggml_context * ctx, ggml_tensor * k, int64_t n_embd) : ctx(ctx) {
@@ -3183,7 +3184,7 @@ index 0199c734e..d4d9eeb04 100644
  ggml_tensor * llama_memory_hybrid_idx_context::kpool_access::gather_key_gate(ggml_tensor * idxs) const {
      return ggml_get_rows(ctx, key_gate, idxs);
  }
-@@ -605,6 +780,9 @@ ggml_tensor * llama_memory_hybrid_idx_context::kpool_access::scatter_pooled(ggml
+@@ -606,6 +783,9 @@ ggml_tensor * llama_memory_hybrid_idx_context::kpool_access::scatter_pooled(ggml
  }
  
  ggml_tensor * llama_memory_hybrid_idx_context::kpool_access::gather_pooled(ggml_tensor * idxs) const {
@@ -3193,7 +3194,7 @@ index 0199c734e..d4d9eeb04 100644
      return ggml_get_rows(ctx, pooled, idxs);
  }
  
-@@ -612,6 +790,31 @@ llama_memory_hybrid_idx_context::kpool_access llama_memory_hybrid_idx_context::g
+@@ -613,6 +793,31 @@ llama_memory_hybrid_idx_context::kpool_access llama_memory_hybrid_idx_context::g
          ggml_context * ctx, int32_t il, int64_t n_embd) const {
      GGML_ASSERT(mem != nullptr && mem->get_mem_idx() != nullptr);
  
@@ -3225,7 +3226,7 @@ index 0199c734e..d4d9eeb04 100644
      return kpool_access(ctx, mem->get_mem_idx()->get_k_storage(il), n_embd);
  }
  
-@@ -750,7 +953,8 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+@@ -751,7 +956,8 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
          ggml_tensor * sel_mask, ggml_tensor * new_pool_idxs, ggml_tensor * new_pool_rep,
          const llama_ubatch * ubatch, ggml_tensor * new_pool_pos) const {
      GGML_ASSERT(mem != nullptr && mem->get_mem_idx() != nullptr);
@@ -3235,7 +3236,7 @@ index 0199c734e..d4d9eeb04 100644
      GGML_ASSERT(ggml_backend_buffer_is_host(pool_idxs->buffer));
      GGML_ASSERT(ggml_backend_buffer_is_host(pool_mask->buffer));
      GGML_ASSERT(ggml_backend_buffer_is_host(tail_idxs->buffer));
-@@ -799,9 +1003,12 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+@@ -800,9 +1006,12 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
          }
      }
  
@@ -3251,7 +3252,7 @@ index 0199c734e..d4d9eeb04 100644
          const llama_seq_id s = ubatch->seq_id[0][0];
          const auto & sq = lay.seqs[s];
          auto it = std::lower_bound(sq.cells.begin(), sq.cells.end(), std::make_pair(ubatch->pos[0], 0u));
-@@ -809,7 +1016,6 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+@@ -810,7 +1019,6 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
          dummy_cell = gcell(sq, it->second);
      }
  
@@ -3259,7 +3260,7 @@ index 0199c734e..d4d9eeb04 100644
      std::vector<int64_t> rank;
      if (by_order) {
          const auto &   sinfo = sinfos_kpool[i_cur];
-@@ -822,149 +1028,231 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+@@ -823,149 +1031,231 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
          }
      }
  
@@ -3396,9 +3397,7 @@ index 0199c734e..d4d9eeb04 100644
 +                if (!is_rep.empty()) {
 +                    is_rep[gcell(sq, rep)] = 1;
 +                }
- 
--        for (size_t pi = 0; pi < sq.pools.size(); ++pi, ++ip_all) {
--            const uint32_t j = sq.pools[pi];
++
 +                if (st.is_new[ip_all] == st.generation) {
 +                    GGML_ASSERT(i_new < n_new);
 +                    for (uint32_t k = 0; k < kpool; ++k) {
@@ -3417,20 +3416,22 @@ index 0199c734e..d4d9eeb04 100644
 +                    ++i_new;
 +                }
  
+-        for (size_t pi = 0; pi < sq.pools.size(); ++pi, ++ip_all) {
+-            const uint32_t j = sq.pools[pi];
++                if (!seq_in_ub[s]) {
++                    continue;
++                }
+ 
 -            // The pooled key lives in the last member's row.
 -            const uint32_t rep = sq.cells[j + kpool - 1].second;
 -            if (!is_rep.empty()) {
 -                is_rep[gcell(sq, rep)] = 1;
 -            }
-+                if (!seq_in_ub[s]) {
-+                    continue;
-+                }
++                const uint32_t ip = (uint32_t) pool_end.size();
++                GGML_ASSERT(ip + 1 < n_pool);
  
 -            if (st.is_new[ip_all] == st.generation) {
 -                GGML_ASSERT(i_new < n_new);
-+                const uint32_t ip = (uint32_t) pool_end.size();
-+                GGML_ASSERT(ip + 1 < n_pool);
-+
 +                if (pcell != nullptr) { pcell[ip] = compact ? sq.pool_slots[pi] : (int32_t) gcell(sq, rep); }
                  for (uint32_t k = 0; k < kpool; ++k) {
 -                    nidx[(size_t) i_new*kpool + k] = (int32_t) gcell(sq, sq.cells[j + k].second);
@@ -3600,10 +3601,10 @@ index 0199c734e..d4d9eeb04 100644
  
      int32_t * tidx = (int32_t *) tail_idxs->data;
 diff --git a/src/llama-memory-hybrid-idx.h b/src/llama-memory-hybrid-idx.h
-index 85a2a91ec..48d890c08 100644
+index ebd082a..bce26d7 100644
 --- a/src/llama-memory-hybrid-idx.h
 +++ b/src/llama-memory-hybrid-idx.h
-@@ -84,6 +84,14 @@ public:
+@@ -85,6 +85,14 @@ public:
      // Whether pools are kpool consecutive cells in sequence order (qwen4exp) instead of kpool consecutive positions.
      bool get_kpool_by_order() const { return hparams_idx.indexer_kpool_by_order; }
  
@@ -3618,7 +3619,7 @@ index 85a2a91ec..48d890c08 100644
      // Which cells of a sequence make up which pool of kpool consecutive positions (or cells, in order mode).
      // It is kept here because it outlives the batch: pools are fixed by the positions relative to the
      // sequence's first one, so a ubatch only ever appends to it. A sequence edit drops it from the stale
-@@ -117,8 +125,15 @@ private:
+@@ -118,8 +126,15 @@ private:
      // llama_kv_cache keeps a reference to what it is given
      llama_hparams hparams_idx;
  
@@ -3634,7 +3635,7 @@ index 85a2a91ec..48d890c08 100644
      // unique_ptr because kpool_layout is incomplete here
      std::unique_ptr<kpool_layout> kpool_lay;
  
-@@ -135,21 +150,27 @@ class llama_memory_hybrid_idx_context : public llama_memory_hybrid_context {
+@@ -136,21 +151,27 @@ class llama_memory_hybrid_idx_context : public llama_memory_hybrid_context {
  public:
      class kpool_access {
      public:
@@ -3664,7 +3665,7 @@ index 85a2a91ec..48d890c08 100644
      // used for errors
      explicit llama_memory_hybrid_idx_context(llama_memory_status status);
 diff --git a/src/llama-model-loader.cpp b/src/llama-model-loader.cpp
-index 9b5433fd9..1ab72e115 100644
+index cdf2d6e..4dc75e9 100644
 --- a/src/llama-model-loader.cpp
 +++ b/src/llama-model-loader.cpp
 @@ -8,13 +8,20 @@
@@ -3754,7 +3755,7 @@ index 9b5433fd9..1ab72e115 100644
                      }
                  }
              }
-@@ -1476,7 +1485,11 @@ struct ggml_tensor * llama_model_loader::create_tensor(
+@@ -1539,7 +1548,11 @@ struct ggml_tensor * llama_model_loader::create_tensor(
          return NULL;
      }
  
@@ -3767,7 +3768,7 @@ index 9b5433fd9..1ab72e115 100644
          is_stream_rows = true;
      } else if (flags & TENSOR_READ_LAZY) {
          // the decision must not depend on the load mode, or the memory-fit pass (no_alloc, no mmap)
-@@ -1551,6 +1564,168 @@ struct ggml_tensor * llama_model_loader::create_tensor(
+@@ -1614,6 +1627,168 @@ struct ggml_tensor * llama_model_loader::create_tensor(
      return tensor;
  }
  
@@ -3934,9 +3935,9 @@ index 9b5433fd9..1ab72e115 100644
 +}
 +
  void llama_model_loader::done_getting_tensors(bool partial) const {
-     if (n_created > n_tensors) {
-         throw std::runtime_error(format("%s: too many tensors created; expected %d, got %d", __func__, n_tensors, n_created));
-@@ -1845,7 +2020,13 @@ bool llama_model_loader::load_all_data(
+     std::unordered_set<std::string> created;
+     for (const auto & it : ctx_map) {
+@@ -1931,7 +2106,13 @@ bool llama_model_loader::load_all_data(
      // staging buffer for non-host buffers without async uploads, reused because a fresh allocation per tensor page faults on every load
      // allocated from the CPU buffer type, which uses vm_allocate on Apple platforms, so freeing it returns its pages to the OS right away
      ggml_backend_buffer_ptr read_buf;
@@ -3950,7 +3951,7 @@ index 9b5433fd9..1ab72e115 100644
          const auto * weight = get_weight(ggml_get_name(cur));
          if (weight == nullptr) {
              // this can happen with split experts models
-@@ -1997,6 +2178,148 @@ bool llama_model_loader::load_all_data(
+@@ -2083,6 +2264,148 @@ bool llama_model_loader::load_all_data(
          size_done += n_size;
      }
  
@@ -4099,7 +4100,7 @@ index 9b5433fd9..1ab72e115 100644
      // free temporary resources used for async uploads
      for (auto * event : events) {
          ggml_backend_event_synchronize(event);
-@@ -2006,6 +2329,11 @@ bool llama_model_loader::load_all_data(
+@@ -2092,6 +2415,11 @@ bool llama_model_loader::load_all_data(
          ggml_backend_buffer_free(buf);
      }
      ggml_backend_free(upload_backend);
@@ -4112,10 +4113,10 @@ index 9b5433fd9..1ab72e115 100644
      // check validation results
      bool validation_failed = false;
 diff --git a/src/llama-model-loader.h b/src/llama-model-loader.h
-index 6a393525f..4cbf47840 100644
+index e30d0bb..d0e64c6 100644
 --- a/src/llama-model-loader.h
 +++ b/src/llama-model-loader.h
-@@ -179,6 +179,15 @@ struct llama_model_loader {
+@@ -180,6 +180,15 @@ struct llama_model_loader {
  
      std::map<ctx_key, ggml_context_ptr, ctx_key_comparator> ctx_map;
  
@@ -4128,10 +4129,10 @@ index 6a393525f..4cbf47840 100644
 +    std::vector<synth_tensor_op> synth_ops;
 +    std::unordered_map<const struct ggml_tensor *, size_t> synth_ops_by_dst;
 +
-     // track tensors that had to be moved for debugging:
-     size_t n_tensors_moved = 0;
-     std::string first_tensor_moved_name;
-@@ -253,6 +262,13 @@ struct llama_model_loader {
+     // buffer types of the matmul weights, their scales are placed with them
+     std::unordered_map<std::string, ggml_backend_buffer_type_t> matmul_weight_bufts;
+ 
+@@ -257,6 +266,13 @@ struct llama_model_loader {
          const llama_hparams & hparams, const buft_list_t * buft_list_cpu, const buft_list_t * buft_list_input, const buft_list_t * buft_list_output,
          const buft_list_t * buft_list_layer, const LLM_TN_IMPL & tn, const std::initializer_list<int64_t> & ne, int flags);
  
@@ -4146,7 +4147,7 @@ index 6a393525f..4cbf47840 100644
  
      void init_mappings(bool prefetch = true, llama_mlocks * mlock_mmaps = nullptr);
 diff --git a/src/llama-model.cpp b/src/llama-model.cpp
-index 61beb9e5e..53e51c2c1 100644
+index 3357528..720b089 100644
 --- a/src/llama-model.cpp
 +++ b/src/llama-model.cpp
 @@ -26,6 +26,10 @@
@@ -4160,7 +4161,7 @@ index 61beb9e5e..53e51c2c1 100644
  #include <cassert>
  #include <cfloat>
  #include <cstdint>
-@@ -1370,6 +1374,12 @@ static buft_list_t make_gpu_buft_list(ggml_backend_dev_t dev, llama_split_mode s
+@@ -1448,6 +1452,12 @@ static buft_list_t make_gpu_buft_list(ggml_backend_dev_t dev, llama_split_mode s
  #if defined(__PROSPERO__)
  #include <mutex>
  #include <sys/mman.h>
@@ -4173,7 +4174,7 @@ index 61beb9e5e..53e51c2c1 100644
  
  extern "C" {
  struct ps5_ampr_cb {
-@@ -1401,11 +1411,15 @@ int      sceAmprAprCommandBufferReadFile(ps5_ampr_cb * cb, uint64_t * map, uint6
+@@ -1479,11 +1489,15 @@ int      sceAmprAprCommandBufferReadFile(ps5_ampr_cb * cb, uint64_t * map, uint6
                                           uint32_t id, void * dst, uint64_t size, uint64_t off);
  }
  
@@ -4190,7 +4191,7 @@ index 61beb9e5e..53e51c2c1 100644
      static constexpr uint64_t MAX_SINGLE_READ = 4 * 1024 * 1024;
      static constexpr uint32_t INVALID_ID      = 0xffffffffu;
  
-@@ -1495,26 +1509,288 @@ struct ps5_apr_engine {
+@@ -1573,26 +1587,288 @@ struct ps5_apr_engine {
          size_t   item_end;
      };
  
@@ -4490,7 +4491,7 @@ index 61beb9e5e..53e51c2c1 100644
  
      bool     warned_err     = false;
      uint64_t pf_hit_ranges  = 0;
-@@ -1526,6 +1802,7 @@ struct ps5_apr_engine {
+@@ -1604,6 +1880,7 @@ struct ps5_apr_engine {
      uint64_t pf_submits     = 0;
      uint64_t pf_skip_waits  = 0;
      uint64_t apr_sync_us    = 0;
@@ -4498,7 +4499,7 @@ index 61beb9e5e..53e51c2c1 100644
  
      static std::string normalize_path(const char * raw) {
          std::string out;
-@@ -1583,24 +1860,45 @@ struct ps5_apr_engine {
+@@ -1661,24 +1938,45 @@ struct ps5_apr_engine {
              merge_gap = (uint64_t) std::max(0, std::min(1024, std::atoi(emg))) * 1024ull;
          }
  
@@ -4550,7 +4551,7 @@ index 61beb9e5e..53e51c2c1 100644
          }
  
          file_ids.assign(files.size(), INVALID_ID);
-@@ -1644,13 +1942,24 @@ struct ps5_apr_engine {
+@@ -1722,13 +2020,24 @@ struct ps5_apr_engine {
              return;
          }
  
@@ -4582,7 +4583,7 @@ index 61beb9e5e..53e51c2c1 100644
              } else {
                  pf_banks[b].mem_va   = nullptr;
                  pf_banks[b].mem_size = 0;
-@@ -1660,16 +1969,19 @@ struct ps5_apr_engine {
+@@ -1738,16 +2047,19 @@ struct ps5_apr_engine {
              pf_banks[b].cmd_id  = INVALID_ID;
              pf_banks[b].slots.clear();
          }
@@ -4605,7 +4606,7 @@ index 61beb9e5e..53e51c2c1 100644
              if (pf_banks[b].pending) {
                  sceKernelAprWaitCommandBuffer(pf_banks[b].cmd_id);
                  pf_banks[b].pending = false;
-@@ -1679,6 +1991,9 @@ struct ps5_apr_engine {
+@@ -1757,6 +2069,9 @@ struct ps5_apr_engine {
              pf_banks[b].mem_va   = nullptr;
              pf_banks[b].mem_size = 0;
          }
@@ -4615,7 +4616,7 @@ index 61beb9e5e..53e51c2c1 100644
          active = false;
          cmd_mem.release();
          sync_mem.release();
-@@ -1691,12 +2006,16 @@ struct ps5_apr_engine {
+@@ -1769,12 +2084,16 @@ struct ps5_apr_engine {
  
      void prefetch_ranges(const llama_read_req * reqs, size_t n) {
          std::lock_guard<std::mutex> lock(mtx);
@@ -4634,7 +4635,7 @@ index 61beb9e5e..53e51c2c1 100644
          pf_bank & bk = pf_banks[next];
          if (bk.pending) {
              const int64_t t0 = ggml_time_us();
-@@ -1707,8 +2026,11 @@ struct ps5_apr_engine {
+@@ -1785,8 +2104,11 @@ struct ps5_apr_engine {
          bk.valid = false;
          bk.slots.clear();
  
@@ -4646,7 +4647,7 @@ index 61beb9e5e..53e51c2c1 100644
          for (size_t i = 0; i < n; ++i) {
              const llama_read_req & r = reqs[i];
              if (r.size == 0 || r.file >= file_ids.size() || file_ids[r.file] == INVALID_ID) {
-@@ -1719,6 +2041,11 @@ struct ps5_apr_engine {
+@@ -1797,6 +2119,11 @@ struct ps5_apr_engine {
              if (a_end > file_sizes[r.file]) {
                  continue;
              }
@@ -4658,7 +4659,7 @@ index 61beb9e5e..53e51c2c1 100644
              pf_ranges_tmp.push_back({ r.file, a_off, a_end });
          }
          if (pf_ranges_tmp.empty()) {
-@@ -1768,18 +2095,124 @@ struct ps5_apr_engine {
+@@ -1846,18 +2173,124 @@ struct ps5_apr_engine {
          }
      }
  
@@ -4705,7 +4706,9 @@ index 61beb9e5e..53e51c2c1 100644
 +                bank_ok[b] = false;
 +            }
 +        }
-+
+ 
+-        // 1. Metadata-only hit scan BEFORE waiting on any in-flight prefetch.
+-        //    If 0 ranges match, we never stall on pf_cmd_id and leave banks intact (e.g. for table_reqs).
 +        copy_jobs_tmp.clear();
 +        size_t pf_copy_bytes = 0;
 +        for (const pf_match & m : pf_matches_tmp) {
@@ -4728,9 +4731,7 @@ index 61beb9e5e..53e51c2c1 100644
 +        }
 +        pf_matches_tmp.clear();
 +    }
- 
--        // 1. Metadata-only hit scan BEFORE waiting on any in-flight prefetch.
--        //    If 0 ranges match, we never stall on pf_cmd_id and leave banks intact (e.g. for table_reqs).
++
 +    void finish_wave_copy_locked(size_t wi, int bank, int rc, const llama_files & files) {
 +        const wave_span & w = waves_tmp[wi];
 +        if (rc == 0) {
@@ -4790,7 +4791,7 @@ index 61beb9e5e..53e51c2c1 100644
  
          for (size_t i = 0; i < n; ++i) {
              const llama_read_req & r = reqs[i];
-@@ -1791,7 +2224,7 @@ struct ps5_apr_engine {
+@@ -1869,7 +2302,7 @@ struct ps5_apr_engine {
              }
  
              bool matched = false;
@@ -4799,7 +4800,7 @@ index 61beb9e5e..53e51c2c1 100644
                  const int b = b_order[bi];
                  const pf_bank & bk = pf_banks[b];
                  if (!bk.valid) {
-@@ -1817,152 +2250,199 @@ struct ps5_apr_engine {
+@@ -1895,152 +2328,199 @@ struct ps5_apr_engine {
              const uint64_t a_off = r.offs & ~(uint64_t) (PAGE_ALIGN - 1);
              const uint64_t a_end = (r.offs + r.size + PAGE_ALIGN - 1) & ~(uint64_t) (PAGE_ALIGN - 1);
              if (!active || r.file >= file_ids.size() || file_ids[r.file] == INVALID_ID ||
@@ -4926,15 +4927,6 @@ index 61beb9e5e..53e51c2c1 100644
 +            waves_tmp.push_back({ w_beg, w_end });
 +            w_beg = w_end;
 +        }
-+
-+        // 4. Submit initial wave(s) to APR hardware immediately.
-+        if (!waves_tmp.empty()) {
-+            pending_w_rcs[0] = submit_wave_locked(0, 0, pending_w_ids[0]);
-+            if (pipeline && waves_tmp.size() > 1) {
-+                pending_w_rcs[1] = submit_wave_locked(1, 1, pending_w_ids[1]);
-+            }
-+        }
-+    }
  
 -            sceAmprCommandBufferReset(&cb_sync);
 -            bool ok = true;
@@ -4944,18 +4936,14 @@ index 61beb9e5e..53e51c2c1 100644
 -                    ok = false;
 -                    break;
 -                }
-+    bool finish_waves_locked(const llama_read_req * reqs, const llama_files & files,
-+                             const llama_read_req * pf1_reqs, size_t pf1_n,
-+                             const llama_read_req * pf2_reqs, size_t pf2_n,
-+                             llama_model::llama_apr_pf_cb post_wait_cb = nullptr, void * post_wait_ud = nullptr) {
-+        auto submit_pfs = [&]() {
-+            if (pf1_reqs != nullptr && pf1_n > 0) {
-+                prefetch_ranges_locked(pf1_reqs, pf1_n);
-+            }
-+            if (pf2_reqs != nullptr && pf2_n > 0) {
-+                prefetch_ranges_locked(pf2_reqs, pf2_n);
++        // 4. Submit initial wave(s) to APR hardware immediately.
++        if (!waves_tmp.empty()) {
++            pending_w_rcs[0] = submit_wave_locked(0, 0, pending_w_ids[0]);
++            if (pipeline && waves_tmp.size() > 1) {
++                pending_w_rcs[1] = submit_wave_locked(1, 1, pending_w_ids[1]);
              }
-+        };
++        }
++    }
  
 -            int rc = -1;
 -            if (ok) {
@@ -4972,6 +4960,19 @@ index 61beb9e5e..53e51c2c1 100644
 -                apr_sync_us += (uint64_t) std::max<int64_t>(0, ggml_time_us() - t0);
 -            } else if (!pf_done) {
 -                complete_pf_hits();
++    bool finish_waves_locked(const llama_read_req * reqs, const llama_files & files,
++                             const llama_read_req * pf1_reqs, size_t pf1_n,
++                             const llama_read_req * pf2_reqs, size_t pf2_n,
++                             llama_model::llama_apr_pf_cb post_wait_cb = nullptr, void * post_wait_ud = nullptr) {
++        auto submit_pfs = [&]() {
++            if (pf1_reqs != nullptr && pf1_n > 0) {
++                prefetch_ranges_locked(pf1_reqs, pf1_n);
++            }
++            if (pf2_reqs != nullptr && pf2_n > 0) {
++                prefetch_ranges_locked(pf2_reqs, pf2_n);
++            }
++        };
++
 +        bool pf_done = pf_matches_tmp.empty();
 +        bool pf_submitted = false;
 +        bool cb_ran = false;
@@ -5055,7 +5056,7 @@ index 61beb9e5e..53e51c2c1 100644
 +        }
 +        if (!pf_submitted) {
 +            submit_pfs();
-         }
++        }
 +        return cb_ran;
 +    }
 +
@@ -5086,7 +5087,7 @@ index 61beb9e5e..53e51c2c1 100644
 +                prefetch_ranges_locked(pf2_reqs, pf2_n);
 +            }
 +            return false;
-+        }
+         }
 +        const bool cb_ran = finish_waves_locked(pending_reqs_tmp.data(), files, pf1_reqs, pf1_n, pf2_reqs, pf2_n,
 +                                                post_wait_cb, post_wait_ud);
 +        pending_reqs_tmp.clear();
@@ -5095,7 +5096,7 @@ index 61beb9e5e..53e51c2c1 100644
      }
  };
  #endif
-@@ -1990,6 +2470,7 @@ struct llama_model::impl {
+@@ -2068,6 +2548,7 @@ struct llama_model::impl {
      std::unordered_map<const ggml_tensor *, llama_model_loader::stream_src> stream_srcs;
      std::unordered_set<const ggml_context *> stream_ctxs; // their tensors have no data
      size_t stream_bytes = 0;
@@ -5103,7 +5104,7 @@ index 61beb9e5e..53e51c2c1 100644
  
      // objects representing data potentially being locked in memory
      llama_mlocks mlock_bufs;
-@@ -2860,6 +3341,7 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
+@@ -2773,6 +3254,7 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
      }
  
      pimpl->stream_srcs = ml.stream_srcs;
@@ -5111,8 +5112,8 @@ index 61beb9e5e..53e51c2c1 100644
  
      if (ml.no_alloc) {
          return true;
-@@ -3246,6 +3728,18 @@ ggml_tensor * llama_model_base::create_tensor(llama_model_loader & ml, const LLM
-         tn, ne, flags);
+@@ -3214,6 +3696,18 @@ ggml_tensor * llama_model_base::create_tensor(llama_model_loader & ml, const LLM
+     return t;
  }
  
 +ggml_tensor * llama_model_base::create_tensor_synth(llama_model_loader & ml, const LLM_TN_IMPL & dst_tn,
@@ -5130,7 +5131,7 @@ index 61beb9e5e..53e51c2c1 100644
  std::string llama_model::arch_name() const {
      return llm_arch_name(arch);
  }
-@@ -3319,7 +3813,7 @@ std::map<ggml_backend_buffer_type_t, size_t> llama_model::memory_breakdown() con
+@@ -3282,7 +3776,7 @@ std::map<ggml_backend_buffer_type_t, size_t> llama_model::memory_breakdown() con
  }
  
  bool llama_model::has_stream() const {
@@ -5139,7 +5140,7 @@ index 61beb9e5e..53e51c2c1 100644
  }
  
  bool llama_model::stream_src(const ggml_tensor * t, uint16_t & file, uint64_t & offs) const {
-@@ -3332,10 +3826,133 @@ bool llama_model::stream_src(const ggml_tensor * t, uint16_t & file, uint64_t &
+@@ -3295,10 +3789,133 @@ bool llama_model::stream_src(const ggml_tensor * t, uint16_t & file, uint64_t &
      return true;
  }
  
@@ -5275,7 +5276,7 @@ index 61beb9e5e..53e51c2c1 100644
          return;
      }
  #endif
-@@ -3348,6 +3965,30 @@ void llama_model::read_ranges(const llama_read_req * reqs, size_t n) const {
+@@ -3311,6 +3928,30 @@ void llama_model::read_ranges(const llama_read_req * reqs, size_t n) const {
      }
  }
  
@@ -5306,7 +5307,7 @@ index 61beb9e5e..53e51c2c1 100644
  void llama_model::prefetch_ranges(const llama_read_req * reqs, size_t n) const {
  #if defined(__PROSPERO__)
      if (pimpl->apr && pimpl->apr->active) {
-@@ -3370,7 +4011,7 @@ void llama_model::apr_stats(uint64_t & pf_hit_ranges, uint64_t & pf_miss_ranges,
+@@ -3333,7 +3974,7 @@ void llama_model::apr_stats(uint64_t & pf_hit_ranges, uint64_t & pf_miss_ranges,
                              uint64_t & pf_hit_bytes,  uint64_t & pf_miss_bytes,
                              uint64_t & pf_wait_us,    uint64_t & apr_sync_us,
                              uint64_t * pf_submits,    uint64_t * pf_drain_us,
@@ -5315,7 +5316,7 @@ index 61beb9e5e..53e51c2c1 100644
  #if defined(__PROSPERO__)
      if (pimpl->apr) {
          std::lock_guard<std::mutex> lock(pimpl->apr->mtx);
-@@ -3383,6 +4024,7 @@ void llama_model::apr_stats(uint64_t & pf_hit_ranges, uint64_t & pf_miss_ranges,
+@@ -3346,6 +3987,7 @@ void llama_model::apr_stats(uint64_t & pf_hit_ranges, uint64_t & pf_miss_ranges,
          if (pf_submits)    *pf_submits    = pimpl->apr->pf_submits;
          if (pf_drain_us)   *pf_drain_us   = pimpl->apr->pf_drain_us;
          if (pf_skip_waits) *pf_skip_waits = pimpl->apr->pf_skip_waits;
@@ -5323,7 +5324,7 @@ index 61beb9e5e..53e51c2c1 100644
          return;
      }
  #endif
-@@ -3390,6 +4032,7 @@ void llama_model::apr_stats(uint64_t & pf_hit_ranges, uint64_t & pf_miss_ranges,
+@@ -3353,6 +3995,7 @@ void llama_model::apr_stats(uint64_t & pf_hit_ranges, uint64_t & pf_miss_ranges,
      if (pf_submits)    *pf_submits    = 0;
      if (pf_drain_us)   *pf_drain_us   = 0;
      if (pf_skip_waits) *pf_skip_waits = 0;
@@ -5332,10 +5333,10 @@ index 61beb9e5e..53e51c2c1 100644
  
  uint64_t llama_model::n_elements() const {
 diff --git a/src/llama-model.h b/src/llama-model.h
-index 5955694d4..59a9811a4 100644
+index 5304f70..99277e3 100644
 --- a/src/llama-model.h
 +++ b/src/llama-model.h
-@@ -404,6 +404,8 @@ struct llama_layer {
+@@ -399,6 +399,8 @@ struct llama_layer {
      struct ggml_tensor * ffn_gate_shexp     = nullptr;
      struct ggml_tensor * ffn_down_shexp     = nullptr;
      struct ggml_tensor * ffn_up_shexp       = nullptr;
@@ -5344,7 +5345,7 @@ index 5955694d4..59a9811a4 100644
  
      // ff adjugate experts (chexps)
      struct ggml_tensor * ffn_gate_chexps     = nullptr;
-@@ -656,6 +658,8 @@ struct llama_layer {
+@@ -624,6 +626,8 @@ struct llama_layer {
      struct ggml_tensor * hc_ffn_inject  = nullptr;
      struct ggml_tensor * hc_attn_down_inject = nullptr; // [hc_attn_down | hc_attn_inject] in one weight
      struct ggml_tensor * hc_ffn_down_inject  = nullptr; // [hc_ffn_down | hc_ffn_inject] in one weight
@@ -5353,7 +5354,7 @@ index 5955694d4..59a9811a4 100644
      struct ggml_tensor * wqkv_z              = nullptr; // [wqkv | wqkv_gate] in one weight
      struct ggml_tensor * ssm_beta_alpha_cat  = nullptr; // [ssm_beta | ssm_alpha] in one weight, unlike the grouped ssm_beta_alpha
  
-@@ -1051,7 +1055,19 @@ struct llama_model {
+@@ -1046,7 +1050,19 @@ struct llama_model {
  
      // read n byte ranges of the model files, the only way the data left on disk is read
      // returns when all ranges are read, throws if one cannot be read in full
@@ -5374,7 +5375,7 @@ index 5955694d4..59a9811a4 100644
  
      // asynchronous prefetch hint for upcoming read_ranges() calls (no-op if unsupported)
      void prefetch_ranges(const llama_read_req * reqs, size_t n) const;
-@@ -1064,7 +1080,7 @@ struct llama_model {
+@@ -1059,7 +1075,7 @@ struct llama_model {
                     uint64_t & pf_hit_bytes,  uint64_t & pf_miss_bytes,
                     uint64_t & pf_wait_us,    uint64_t & apr_sync_us,
                     uint64_t * pf_submits = nullptr, uint64_t * pf_drain_us = nullptr,
@@ -5395,10 +5396,10 @@ index 5955694d4..59a9811a4 100644
      void create_tensor_gate_up_exps(llama_layer & layer, int bid, int64_t n_embd_,
                  int64_t n_ff_, int64_t n_expert_, int flags);
 diff --git a/src/llama-moe-cache.cpp b/src/llama-moe-cache.cpp
-index 03c3a140c..1be10083f 100644
+index 3129d37..7346b34 100644
 --- a/src/llama-moe-cache.cpp
 +++ b/src/llama-moe-cache.cpp
-@@ -44,6 +44,9 @@ struct moe_cache_lru {
+@@ -45,6 +45,9 @@ struct moe_cache_lru {
      int32_t tail[n_class];
      std::vector<int8_t>  list_of; // [n_slots] class list of the slot
      int32_t n_filled = 0;         // slots that hold an expert
@@ -5408,7 +5409,7 @@ index 03c3a140c..1be10083f 100644
  
      std::vector<float>   crf;      // [n_layer*n_expert]
      std::vector<int64_t> last_use; // [n_layer*n_expert] layer clock at the last use, -1 if not used
-@@ -59,6 +62,12 @@ struct moe_cache_lru {
+@@ -60,6 +63,12 @@ struct moe_cache_lru {
          if (const char * hl = getenv("LLAMA_MOE_CRF_HALF_LIFE"); hl != nullptr && *hl != '\0') {
              crf_half_life = std::clamp((float) atof(hl), 8.0f, 2048.0f);
          }
@@ -5421,7 +5422,7 @@ index 03c3a140c..1be10083f 100644
          GGML_ASSERT(n_class >= (int) std::log2(1.0f/(1.0f - std::exp2(-1.0f/crf_half_life))) + 1);
          this->n_expert = n_expert;
          this->n_slots  = n_slots;
-@@ -78,6 +87,7 @@ struct moe_cache_lru {
+@@ -79,6 +88,7 @@ struct moe_cache_lru {
          head[0] = 0;
          tail[0] = n_slots - 1;
          list_of.assign(n_slots, 0);
@@ -5429,7 +5430,7 @@ index 03c3a140c..1be10083f 100644
          crf.assign((size_t) n_layer*n_expert, 0.0f);
          last_use.assign((size_t) n_layer*n_expert, -1);
          clock.assign(n_layer, 0);
-@@ -112,6 +122,34 @@ struct moe_cache_lru {
+@@ -113,6 +123,34 @@ struct moe_cache_lru {
          list_of[s] = c;
      }
  
@@ -5464,7 +5465,7 @@ index 03c3a140c..1be10083f 100644
      // key = index of an expert of a layer in crf and last_use
      int32_t make_key(int32_t il, int32_t e) const { return il*n_expert + e; }
      int32_t key_layer (int32_t key) const { return key / n_expert; }
-@@ -166,6 +204,9 @@ struct moe_cache_lru {
+@@ -167,6 +205,9 @@ struct moe_cache_lru {
              if (key < 0) {
                  return s; // unused slot
              }
@@ -5474,7 +5475,7 @@ index 03c3a140c..1be10083f 100644
              const int64_t age   = clock[key_layer(key)] - last_use[key];
              const double  score = std::ldexp((double) age, -c); // age/2^class
              if (score > res_score) {
-@@ -213,13 +254,22 @@ struct moe_cache_lru {
+@@ -214,13 +255,22 @@ struct moe_cache_lru {
  
          int32_t * slots = slot_map[il];
  
@@ -5499,7 +5500,7 @@ index 03c3a140c..1be10083f 100644
                  n_hit++;
              } else {
                  misses.push_back(e);
-@@ -283,10 +333,18 @@ struct moe_cache_lru {
+@@ -284,10 +334,18 @@ struct moe_cache_lru {
              const int32_t key = make_key(il, e);
              key_of[s] = key;
              slots[e]  = s;
@@ -5520,7 +5521,7 @@ index 03c3a140c..1be10083f 100644
          return true;
      }
  };
-@@ -339,6 +397,7 @@ struct llama_moe_cache::impl {
+@@ -345,6 +403,7 @@ struct llama_moe_cache::impl {
          ggml_backend_buffer_type_t staging_buft = nullptr;
          ggml_backend_buffer_ptr staging;
          size_t staging_size = 0;
@@ -5528,15 +5529,15 @@ index 03c3a140c..1be10083f 100644
      };
  
      // layers of the same device with the same expert tensor layout share the banks and the LRU of a group
-@@ -347,6 +406,7 @@ struct llama_moe_cache::impl {
+@@ -353,6 +412,7 @@ struct llama_moe_cache::impl {
          std::vector<ggml_tensor *> ref;   // expert tensors of the first layer
          std::vector<int32_t> layers;
          std::vector<ggml_tensor *> banks; // device storage of all slots, one per expert tensor
 +        std::vector<uint8_t *> bank_host_ptrs; // host-coherent pointers when direct_vram is active
-         size_t host_bytes = 0;
-         int32_t n_slots = 0;
-         moe_cache_lru lru;
-@@ -369,8 +429,14 @@ struct llama_moe_cache::impl {
+         std::vector<std::array<int64_t, LLAMA_MOE_CACHE_SCALE_COUNT>> scale_rows;
+         std::vector<llama_moe_cache_scales> scale_banks;
+         size_t n_scalar = 0; // per-tensor scales of all layers
+@@ -378,8 +438,14 @@ struct llama_moe_cache::impl {
      struct layer {
          int32_t ig = -1;                    // -1 if the layer is not cached
          ggml_tensor * slot_map = nullptr;   // I32 [1, n_expert] in host memory
@@ -5550,8 +5551,8 @@ index 03c3a140c..1be10083f 100644
 +        ggml_tensor * shadow_logits_2 = nullptr; // F32 [n_expert, 1] predicted il+2 raw logits (computed in Split A)
          std::vector<int32_t> cpu_experts;   // experts set in cpu_map
          uint32_t cpu_acc = 0;               // fraction of a miss carried over to the next plan, in 1/65536
-         std::vector<ggml_tensor *> experts; // host expert tensors, in the order of the banks
-@@ -416,12 +482,31 @@ struct llama_moe_cache::impl {
+         int32_t n_used = 0;                 // experts selected per token by the graph, set by build_lookup
+@@ -428,12 +494,31 @@ struct llama_moe_cache::impl {
  
      // moe_stream: the model has experts left on disk, the cache reads its misses from the model file
      bool stream = false;
@@ -5583,7 +5584,7 @@ index 03c3a140c..1be10083f 100644
      int32_t pf_n_expert    = 0;
      int32_t pf_mode        = 0;     // 0=noisy-OR, 1=max P(e|p), 2=sum P(e|p)
      int32_t pf_min_visits  = 2;
-@@ -432,8 +517,43 @@ struct llama_moe_cache::impl {
+@@ -444,8 +529,43 @@ struct llama_moe_cache::impl {
      std::vector<int32_t>  pf_next_layer; // [n_layer] next streamed layer, -1 if none
      std::vector<int32_t>  pf_layer_idx;  // [n_layer] dense index in pf_cooc, -1 if none
      std::vector<uint8_t>  pf_cooc;       // [n_stream_layers * n_expert * n_expert]
@@ -5629,7 +5630,7 @@ index 03c3a140c..1be10083f 100644
  
      double split_sum = 0.0; // of the budget shares of the devices
  
-@@ -441,7 +561,12 @@ struct llama_moe_cache::impl {
+@@ -453,7 +573,12 @@ struct llama_moe_cache::impl {
      std::vector<group> groups;
      std::vector<layer> layers;
      std::unordered_map<const ggml_tensor *, binding> bindings; // host experts -> cached experts
@@ -5643,7 +5644,7 @@ index 03c3a140c..1be10083f 100644
  
      std::vector<int32_t> ids;
      std::vector<moe_cache_lru::fill> fills;
-@@ -462,9 +587,9 @@ struct llama_moe_cache::impl {
+@@ -474,9 +599,9 @@ struct llama_moe_cache::impl {
      // views used by copy_experts
      ggml_context_ptr ctx_views;
  
@@ -5656,7 +5657,7 @@ index 03c3a140c..1be10083f 100644
          if (stream && cpu_share > 0.0f) {
              LLAMA_LOG_WARN("%s: the experts are left on disk (--moe-stream), the CPU cannot compute a miss: --moe-cache-cpu-share is ignored\n", __func__);
              cpu_share       = 0.0f;
-@@ -489,7 +614,12 @@ struct llama_moe_cache::impl {
+@@ -501,7 +626,12 @@ struct llama_moe_cache::impl {
          }
  
          // only cache layers that keep all of their experts in host memory, on the device the layer is assigned to
@@ -5666,10 +5667,10 @@ index 03c3a140c..1be10083f 100644
 +            if (only_mtp != is_mtp_layer) {
 +                continue;
 +            }
-             auto experts = llama_moe_cache_layer_experts(model.layers[il]);
+             std::vector<llama_moe_cache_scales> scales;
+             auto experts = llama_moe_cache_layer_experts(model.layers[il], &model.w_scales, &scales);
              // moe_stream: a layer with experts left on disk has no other way to compute them, so it must be cached
-             const bool on_disk = std::any_of(experts.begin(), experts.end(), [&](const ggml_tensor * t) { return get_stream_src(t, nullptr); });
-@@ -523,7 +653,7 @@ struct llama_moe_cache::impl {
+@@ -556,7 +686,7 @@ struct llama_moe_cache::impl {
              }
          }
          if (groups.empty()) {
@@ -5678,7 +5679,7 @@ index 03c3a140c..1be10083f 100644
                  throw std::runtime_error("the model has experts left on disk (--moe-stream), but no layer that the MoE cache can serve: offload all the MoE layers (-ngl) or drop --moe-stream");
              }
              LLAMA_LOG_WARN("%s: no layer has all of its experts in host memory, MoE cache is disabled\n", __func__);
-@@ -617,7 +747,7 @@ struct llama_moe_cache::impl {
+@@ -653,7 +783,7 @@ struct llama_moe_cache::impl {
                  devices[id].ctx = init_ctx(n_tensors[id]);
              }
          }
@@ -5686,8 +5687,8 @@ index 03c3a140c..1be10083f 100644
 +        ctx_host  = init_ctx(n_tensors_host * 3);
          ctx_views = init_ctx(2);
  
-         ggml_backend_buffer_type_t buft_host = ggml_backend_cpu_buffer_type();
-@@ -654,12 +784,24 @@ struct llama_moe_cache::impl {
+         std::vector<std::pair<ggml_tensor *, const ggml_tensor *>> scalar_scales; // device copy, model tensor
+@@ -724,12 +854,24 @@ struct llama_moe_cache::impl {
                  }
                  l.slot_map = ggml_new_tensor_2d(ctx_host.get(), GGML_TYPE_I32, 1, g.ref[0]->ne[2]);
                  ggml_format_name(l.slot_map, "moe_cache.slot_map-%d", il);
@@ -5714,7 +5715,7 @@ index 03c3a140c..1be10083f 100644
                      buf_host_size += GGML_PAD(ggml_nbytes(l.slot_map_cpu), alignment_host);
                      l.cpu_map = ggml_new_tensor_2d(ctx_host.get(), GGML_TYPE_I32, 1, g.ref[0]->ne[2]);
                      ggml_format_name(l.cpu_map, "moe_cache.cpu_map-%d", il);
-@@ -681,6 +823,14 @@ struct llama_moe_cache::impl {
+@@ -751,6 +893,14 @@ struct llama_moe_cache::impl {
              }
          }
  
@@ -5729,7 +5730,7 @@ index 03c3a140c..1be10083f 100644
          // moe_stream: a staging buffer per device, in the host memory of the device (pinned) if it has such a buffer type
          // a device reads the buffer until its next synchronize, so the devices do not share one
          for (size_t id = 0; stream && id < devices.size(); ++id) {
-@@ -688,6 +838,38 @@ struct llama_moe_cache::impl {
+@@ -758,6 +908,38 @@ struct llama_moe_cache::impl {
              if (!d.ctx) {
                  continue;
              }
@@ -5768,7 +5769,7 @@ index 03c3a140c..1be10083f 100644
              d.staging_size = staging_size_default;
              if (const char * kib = getenv("LLAMA_MOE_STREAM_STAGING_KIB"); kib != nullptr && *kib != '\0') {
                  d.staging_size = (size_t) std::max(1ll, atoll(kib))*1024;
-@@ -756,8 +938,58 @@ struct llama_moe_cache::impl {
+@@ -842,8 +1024,58 @@ struct llama_moe_cache::impl {
                  }
              }
              if (stream) {
@@ -5829,7 +5830,7 @@ index 03c3a140c..1be10083f 100644
              }
          }
  
-@@ -770,14 +1002,20 @@ struct llama_moe_cache::impl {
+@@ -856,14 +1088,20 @@ struct llama_moe_cache::impl {
              if (const char * pt = getenv("LLAMA_APR_PF_THRESH"); pt != nullptr && *pt != '\0') {
                  pf_thresh = std::clamp((float) atof(pt), 0.0f, 10.0f);
              }
@@ -5851,7 +5852,7 @@ index 03c3a140c..1be10083f 100644
                  pf_next_layer.assign(layers.size(), -1);
                  pf_layer_idx.assign(layers.size(), -1);
                  std::vector<int32_t> slayers;
-@@ -791,17 +1029,25 @@ struct llama_moe_cache::impl {
+@@ -877,17 +1115,25 @@ struct llama_moe_cache::impl {
                      for (size_t i = 0; i < slayers.size(); ++i) {
                          pf_next_layer[slayers[i]] = slayers[(i + 1) % slayers.size()];
                      }
@@ -5882,7 +5883,7 @@ index 03c3a140c..1be10083f 100644
              }
          }
      }
-@@ -844,6 +1090,207 @@ struct llama_moe_cache::impl {
+@@ -936,6 +1182,207 @@ struct llama_moe_cache::impl {
      }
  
      // moe_stream: the experts left on disk are computed from the cache only, so it must hold the experts of any ubatch
@@ -6090,7 +6091,7 @@ index 03c3a140c..1be10083f 100644
      void check_stream(int64_t n_ubatch) const {
          for (const group & g : groups) {
              if (!get_stream_src(g.ref[0], nullptr)) {
-@@ -992,26 +1439,27 @@ struct llama_moe_cache::impl {
+@@ -1089,26 +1536,27 @@ struct llama_moe_cache::impl {
          int64_t n = 0, t_copy = 0, t_ids = 0, t_gap = 0, t_last_end = 0, t_scan = 0, t_plan = 0, t_map = 0, t_read = 0, t_up = 0, fills = 0;
      } prof;
      struct prof_scope {
@@ -6124,7 +6125,7 @@ index 03c3a140c..1be10083f 100644
                  }
                  p.t_copy = p.t_ids = p.t_gap = p.t_scan = p.t_plan = p.t_map = p.t_read = p.t_up = p.fills = 0;
              }
-@@ -1024,13 +1472,106 @@ struct llama_moe_cache::impl {
+@@ -1121,13 +1569,106 @@ struct llama_moe_cache::impl {
          if (it == layer_of.end()) {
              return false;
          }
@@ -6233,7 +6234,7 @@ index 03c3a140c..1be10083f 100644
          const int64_t t_scan0 = ggml_time_us();
          // the get_rows that looks up the slots of the selected experts
          const int n_nodes = ggml_graph_n_nodes(graph);
-@@ -1060,8 +1601,14 @@ struct llama_moe_cache::impl {
+@@ -1160,8 +1701,14 @@ struct llama_moe_cache::impl {
          ids.resize(ggml_nelements(sel));
          const int64_t t_ids0 = ggml_time_us();
          prof.t_scan += t_ids0 - t_scan0;
@@ -6250,7 +6251,7 @@ index 03c3a140c..1be10083f 100644
          prof.t_ids += ggml_time_us() - t_ids0;
  
          if (trace != nullptr) {
-@@ -1093,10 +1640,298 @@ struct llama_moe_cache::impl {
+@@ -1193,10 +1740,298 @@ struct llama_moe_cache::impl {
              }
          }
  
@@ -6551,7 +6552,7 @@ index 03c3a140c..1be10083f 100644
          for (size_t ip = 0; !on_disk && ip < l.experts.size(); ++ip) {
              const ggml_tensor * w    = l.experts[ip];
              ggml_tensor       * bank = g.banks[ip];
-@@ -1123,14 +1958,84 @@ struct llama_moe_cache::impl {
+@@ -1231,14 +2066,84 @@ struct llama_moe_cache::impl {
  
          // the next copy synchronizes the backend before it changes the slot map again
          const int64_t t_map0 = ggml_time_us();
@@ -6639,7 +6640,7 @@ index 03c3a140c..1be10083f 100644
                  // 1. Update L-1 -> L conditional transition counts (works on both prompt eval and decode ubatches)
                  if (pf_prev_il >= 0 && pf_next_layer[pf_prev_il] == il && pf_prev_ntok == n_tok &&
                      pf_prev_ids.size() == ids.size()) {
-@@ -1268,11 +2173,50 @@ struct llama_moe_cache::impl {
+@@ -1376,11 +2281,50 @@ struct llama_moe_cache::impl {
      // the experts go through the staging buffer of the device, one chunk that fits it at a time:
      // a chunk is read with one call, then its uploads are issued, and they are done before the buffer is filled again
      // the uploads of the last chunk can be pending on return, the next copy to this device synchronizes it before it reads again
@@ -6691,7 +6692,7 @@ index 03c3a140c..1be10083f 100644
          uint8_t * staging = (uint8_t *) ggml_backend_buffer_get_base(d.staging.get());
          GGML_ASSERT(staging != nullptr);
  
-@@ -1357,6 +2301,20 @@ struct llama_moe_cache::impl {
+@@ -1465,6 +2409,20 @@ struct llama_moe_cache::impl {
          if (stats_copy.hits > 0) {
              LLAMA_LOG_INFO("llama_moe_cache: large batches: %zu experts copied from the cache, %.2f MiB\n", stats_copy.hits, stats_copy.bytes/1024.0/1024.0);
          }
@@ -6712,7 +6713,7 @@ index 03c3a140c..1be10083f 100644
          if (stream) {
              LLAMA_LOG_INFO("llama_moe_cache: read from file: %zu calls, %zu ranges, %.2f MiB in %.2f ms (%.2f MiB/s)\n",
                  stats_file.calls, stats_file.ranges, stats_file.bytes/1024.0/1024.0, stats_file.t_us/1000.0,
-@@ -1403,8 +2361,8 @@ struct llama_moe_cache::impl {
+@@ -1511,8 +2469,8 @@ struct llama_moe_cache::impl {
      }
  };
  
@@ -6723,7 +6724,7 @@ index 03c3a140c..1be10083f 100644
  }
  
  llama_moe_cache::~llama_moe_cache() = default;
-@@ -1428,6 +2386,15 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
+@@ -1536,6 +2494,15 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
      if (slot_map == nullptr) {
          return {};
      }
@@ -6739,7 +6740,7 @@ index 03c3a140c..1be10083f 100644
      for (ggml_tensor * w : { layer.up_exps, layer.gate_exps, layer.down_exps, layer.gate_up_exps }) {
          if (w == nullptr) {
              continue;
-@@ -1468,7 +2435,18 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
+@@ -1580,7 +2547,18 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
          cpu_ids = ggml_reshape_2d(ctx0, cpu_ids, selected_experts->ne[0], selected_experts->ne[1]);
      }
  
@@ -6759,7 +6760,7 @@ index 03c3a140c..1be10083f 100644
  }
  
  ggml_tensor * llama_moe_cache::build_experts(const llm_graph_context & g, const llama_moe_cache_lookup & lookup,
-@@ -1487,6 +2465,26 @@ ggml_tensor * llama_moe_cache::build_experts(const llm_graph_context & g, const
+@@ -1599,6 +2577,26 @@ ggml_tensor * llama_moe_cache::build_experts(const llm_graph_context & g, const
      return experts;
  }
  
@@ -6783,11 +6784,11 @@ index 03c3a140c..1be10083f 100644
 +    return pimpl->apr_overlap_gpu;
 +}
 +
- bool llama_moe_cache::copy(ggml_backend_t backend, const ggml_tensor * src, ggml_tensor * dst, ggml_cgraph * graph) {
-     return pimpl->copy(backend, src, dst, graph);
+ ggml_tensor * llama_moe_cache::get_scales(const ggml_tensor * w, llama_moe_cache_scale kind) const {
+     return pimpl->get_scales(w, kind);
  }
 diff --git a/src/llama-moe-cache.h b/src/llama-moe-cache.h
-index 003b6786d..769c3cb2c 100644
+index d295966..18b3115 100644
 --- a/src/llama-moe-cache.h
 +++ b/src/llama-moe-cache.h
 @@ -18,13 +18,16 @@ struct llama_moe_cache_layer {
@@ -6810,7 +6811,7 @@ index 003b6786d..769c3cb2c 100644
  };
  
  // builds the experts selected by mm_ids up to the down projection, from the MoE cache if cached: [n_embd, n_expert_used, n_tokens]
-@@ -36,11 +39,11 @@ using llama_moe_cache_build_experts_t = ggml_tensor * (*)(ggml_tensor * cur, ggm
+@@ -42,11 +45,11 @@ enum llama_moe_cache_scale {
  class llama_moe_cache {
  public:
      // larger ubatches do not read the cache
@@ -6824,7 +6825,7 @@ index 003b6786d..769c3cb2c 100644
      ~llama_moe_cache();
  
      // the experts of w in the cache, nullptr if w is not cached
-@@ -52,11 +55,21 @@ public:
+@@ -58,11 +61,21 @@ public:
      //    returns no slots if the layer does not read its experts from the cache for this ubatch
      llama_moe_cache_lookup build_lookup(const llm_graph_context & g, const llama_moe_cache_layer & layer, ggml_tensor * selected_experts) const;
  
@@ -6843,11 +6844,11 @@ index 003b6786d..769c3cb2c 100644
 +    void set_shadow_logits_2(int32_t il, ggml_tensor * shadow_logits_2) const;
 +    bool overlap_enabled() const;
 +
-     // ggml_backend_sched copy callback, returns false if src is not a slot map
-     bool copy(ggml_backend_t backend, const ggml_tensor * src, ggml_tensor * dst, ggml_cgraph * graph);
+     // weight or input scales of w on the cache device: in cache-slot order, or a copy of the per-tensor scale
+     ggml_tensor * get_scales(const ggml_tensor * w, llama_moe_cache_scale kind) const;
  
 diff --git a/src/models/deepseek41.cpp b/src/models/deepseek41.cpp
-index e481cbd1d..e0645c5e8 100644
+index 419a852..dfa8e5b 100644
 --- a/src/models/deepseek41.cpp
 +++ b/src/models/deepseek41.cpp
 @@ -2,6 +2,7 @@
@@ -6947,7 +6948,7 @@ index e481cbd1d..e0645c5e8 100644
              }
          }
      }
-@@ -788,20 +834,34 @@ llama_model_deepseek41::graph::graph(const llm_graph_params & params) :
+@@ -802,20 +848,34 @@ llama_model_deepseek41::graph::graph(const llm_graph_params & params) :
      // embedding input has no token ids: it skips Engram, like the reference's masked (image) positions
      // the gathers go right after the token embeddings, so they share the first graph split (the table stays on the host)
      std::vector<ggml_tensor *> engram_rows;
@@ -6995,7 +6996,7 @@ index e481cbd1d..e0645c5e8 100644
      }
      ggml_tensor * engram_keep = nullptr;
      if (hparams.ple_n_heads > 0 && ubatch.token && ubatch.embd) {
-@@ -885,7 +945,39 @@ llama_model_deepseek41::graph::graph(const llm_graph_params & params) :
+@@ -899,7 +959,39 @@ llama_model_deepseek41::graph::graph(const llm_graph_params & params) :
              exp_probs_b = layer.ffn_exp_probs_b_vl;
          }
  
@@ -7005,9 +7006,9 @@ index e481cbd1d..e0645c5e8 100644
 +        }();
 +        auto build_shexp_fn = [&]() -> ggml_tensor * {
 +            ggml_tensor * ffn_shexp = build_ffn(cur,
-+                    layer.ffn_up_shexp, nullptr, nullptr,
-+                    layer.ffn_gate_shexp, nullptr, nullptr,
-+                    layer.ffn_down_shexp, nullptr, nullptr,
++                    layer.ffn_up_shexp, nullptr,
++                    layer.ffn_gate_shexp, nullptr,
++                    layer.ffn_down_shexp, nullptr,
 +                    nullptr, LLM_FFN_SILU, LLM_FFN_PAR, il);
 +            cb(ffn_shexp, "ffn_shexp", il);
 +            if (moe_cache != nullptr && moe_cache->overlap_enabled() && ds41_shadow_k2_cfg > 0 && n_tokens == 1 &&
@@ -7035,7 +7036,7 @@ index e481cbd1d..e0645c5e8 100644
          ggml_tensor * moe_out = build_moe_ffn(cur,
                  layer.ffn_gate_inp,
                  layer.ffn_up_exps,
-@@ -896,17 +988,18 @@ llama_model_deepseek41::graph::graph(const llm_graph_params & params) :
+@@ -910,17 +1002,18 @@ llama_model_deepseek41::graph::graph(const llm_graph_params & params) :
                  LLM_FFN_SILU, hparams.expert_weights_norm && hparams.n_expert_used() > 1,
                  hparams.expert_weights_scale,
                  (llama_expert_gating_func_type) hparams.expert_gating_func,
@@ -7047,9 +7048,9 @@ index e481cbd1d..e0645c5e8 100644
          cb(moe_out, "ffn_moe_out", il);
  
 -        ggml_tensor * ffn_shexp = build_ffn(cur,
--                layer.ffn_up_shexp, nullptr, nullptr,
--                layer.ffn_gate_shexp, nullptr, nullptr,
--                layer.ffn_down_shexp, nullptr, nullptr,
+-                layer.ffn_up_shexp, nullptr,
+-                layer.ffn_gate_shexp, nullptr,
+-                layer.ffn_down_shexp, nullptr,
 -                nullptr, LLM_FFN_SILU, LLM_FFN_PAR, il);
 -        cb(ffn_shexp, "ffn_shexp", il);
 -
@@ -7064,10 +7065,10 @@ index e481cbd1d..e0645c5e8 100644
  
          inpL = build_hc_post(cur, residual, ffn_mix.post, ffn_mix.comb, il);
 diff --git a/src/models/models.h b/src/models/models.h
-index b12642fb9..238a150a9 100644
+index ebb1f21..c5eb075 100644
 --- a/src/models/models.h
 +++ b/src/models/models.h
-@@ -2966,7 +2966,8 @@ struct llama_model_qwen4exp : public llama_model_base {
+@@ -3168,7 +3168,8 @@ struct llama_model_qwen4exp : public llama_model_base {
                      ggml_tensor * w_up,
                      ggml_tensor * w_inject,
                      ggml_tensor * w_down_inject, // [w_down | w_inject] in one weight, can be null
@@ -7078,7 +7079,7 @@ index b12642fb9..238a150a9 100644
          ggml_tensor * build_hc_combine(
                      ggml_tensor * residual,
 diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
-index d15c28ca1..80fb4166c 100644
+index 1a7465e..578ba9c 100644
 --- a/src/models/qwen4exp.cpp
 +++ b/src/models/qwen4exp.cpp
 @@ -1,4 +1,5 @@
@@ -7087,7 +7088,7 @@ index d15c28ca1..80fb4166c 100644
  #include "llama-impl.h"
  #include "llama-memory-hybrid-idx.h"
  #include "llama-memory-recurrent.h"
-@@ -182,15 +183,84 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
+@@ -183,15 +184,84 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
      const int trunk_flags = nf.trunk;
      const int mtp_flags   = nf.mtp;
  
@@ -7176,7 +7177,7 @@ index d15c28ca1..80fb4166c 100644
      if (output == NULL) {
          output = create_tensor(tn(LLM_TENSOR_TOKEN_EMBD, "weight"), { n_embd, n_vocab }, TENSOR_DUPLICATED);
      }
-@@ -236,9 +306,10 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
+@@ -237,9 +307,10 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
          const int64_t value_dim  = head_v_dim * n_v_heads;
          const int64_t conv_dim   = key_dim * 2 + value_dim;
  
@@ -7189,7 +7190,7 @@ index d15c28ca1..80fb4166c 100644
              if (flags & TENSOR_SKIP) {
                  const int skip = TENSOR_NOT_REQUIRED | TENSOR_SKIP;
                  create_tensor(tn(t_merged, "weight", il), { n_in, n_a + n_b }, skip | TENSOR_SKIP_IF_VIRTUAL);
-@@ -246,22 +317,57 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
+@@ -247,22 +318,57 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
                  create_tensor(tn(t_b,      "weight", il), { n_in, n_b },       skip);
                  return;
              }
@@ -7252,8 +7253,8 @@ index d15c28ca1..80fb4166c 100644
  
          if (!hparams.is_recr(il)) {
              // full attention: wq holds [q|gate] interleaved per head
-@@ -297,14 +403,39 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
-             layer.ple_conv1d     = create_tensor(tn(LLM_TENSOR_PLE_CONV1D,     "weight", il), { hparams.ple_conv_kernel, hc_dim }, flags);
+@@ -305,14 +411,39 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
+             return;
          }
  
 -        layer.ffn_gate_inp  = create_tensor(tn(LLM_TENSOR_FFN_GATE_INP,  "weight", il), { n_embd, n_expert }, flags);
@@ -7297,7 +7298,7 @@ index d15c28ca1..80fb4166c 100644
      };
  
      for (int il = 0; il < n_layer; ++il) {
-@@ -357,7 +488,8 @@ llama_model_qwen4exp::graph::build_hc_mix(
+@@ -365,7 +496,8 @@ llama_model_qwen4exp::graph::build_hc_mix(
          ggml_tensor *  w_up,
          ggml_tensor *  w_inject,
          ggml_tensor *  w_down_inject,
@@ -7307,7 +7308,7 @@ index d15c28ca1..80fb4166c 100644
      const int64_t hc     = hparams.dsv4_hc_mult;
      const int64_t hc_dim = hc * n_embd;
      const int64_t nt     = x->ne[2];
-@@ -374,8 +506,10 @@ llama_model_qwen4exp::graph::build_hc_mix(
+@@ -382,8 +514,10 @@ llama_model_qwen4exp::graph::build_hc_mix(
          // one matmul for both: the hc_down rows, then the hc_inject rows
          const int64_t n_lo = w_down_inject->ne[1] - hc;
          ggml_tensor * lo_inject = build_lora_mm(w_down_inject, xn);
@@ -7320,7 +7321,7 @@ index d15c28ca1..80fb4166c 100644
          lo     = ggml_view_2d(ctx0, lo_inject, n_lo, nt, lo_inject->nb[1], 0);
          inject = ggml_view_2d(ctx0, lo_inject, hc, nt, lo_inject->nb[1], ggml_row_size(lo_inject->type, n_lo));
          cb(inject, "hc_inject", il);
-@@ -513,7 +647,8 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+@@ -521,7 +655,8 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
                  model.layers[il].hc_attn_up,
                  model.layers[il].hc_attn_inject,
                  model.layers[il].hc_attn_down_inject,
@@ -7330,7 +7331,7 @@ index d15c28ca1..80fb4166c 100644
          ggml_tensor * cur = attn_mix.cur;
  
          ggml_build_forward_expand(gf, cur);
-@@ -542,7 +677,8 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+@@ -550,7 +685,8 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
                  model.layers[il].hc_ffn_up,
                  model.layers[il].hc_ffn_inject,
                  model.layers[il].hc_ffn_down_inject,
@@ -7340,7 +7341,7 @@ index d15c28ca1..80fb4166c 100644
          cur = ffn_mix.cur;
  
          cur = build_layer_ffn(cur, il);
-@@ -641,12 +777,12 @@ llama_model_qwen4exp::graph_mtp::graph_mtp(const llm_graph_params & params) :
+@@ -649,12 +785,12 @@ llama_model_qwen4exp::graph_mtp::graph_mtp(const llm_graph_params & params) :
      ggml_tensor * res_hc = build_lora_mm(layer.nextn.eh_proj, ggml_concat(ctx0, e_norm, h_norm, 0)); // [n_embd, hc, n_tokens]
      cb(res_hc, "mtp_eh_proj", il);
  
@@ -7355,7 +7356,7 @@ index d15c28ca1..80fb4166c 100644
      cur    = ffn_mix.cur;
      cur    = build_layer_ffn(cur, il);
      res_hc = build_hc_combine(res_hc, cur, ffn_mix.inject, il);
-@@ -723,6 +859,13 @@ public:
+@@ -731,6 +867,13 @@ public:
  
      void set_input(const llama_ubatch * ubatch) override {
          mctx->get_idx()->set_input_k_idxs(k_idxs, ubatch);
@@ -7369,7 +7370,7 @@ index d15c28ca1..80fb4166c 100644
          mctx->set_input_kpool(pool_cells, pool_idxs, pool_mask, tail_idxs, nullptr, new_pool_idxs, new_pool_rep,
                                ubatch, new_pool_pos);
      }
-@@ -830,13 +973,17 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_sel(
+@@ -838,13 +981,17 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_sel(
      ggml_tensor * k_raw = build_lora_mm(model.layers[il].index_k_proj, cur);
      cb(k_raw, "indexer_k_raw", il);
  
@@ -7391,10 +7392,24 @@ index d15c28ca1..80fb4166c 100644
      // pool only the blocks this ubatch completes or regroups
      ggml_tensor * rows = kpool_cache.gather_key_gate(inp_kpool->new_pool_flat);
      rows = ggml_reshape_3d(ctx0, rows, idx_dim, kpool, n_new);
-@@ -1218,34 +1365,97 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_attn_linear(
+@@ -1236,33 +1383,98 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
+         return cur;
+     }
  
- ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, const int il) {
-     GGML_ASSERT(model.layers[il].ffn_gate_inp != nullptr);
+-    ggml_tensor * moe_out =
+-        build_moe_ffn(cur,
+-            model.layers[il].ffn_gate_inp,
+-            model.layers[il].ffn_up_exps,
+-            model.layers[il].ffn_gate_exps,
+-            model.layers[il].ffn_down_exps,
+-            nullptr,
+-            n_expert, n_expert_used,
+-            LLM_FFN_SILU, true,
+-            hparams.expert_weights_scale,
+-            LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX, il,
+-            nullptr, model.layers[il].ffn_gate_up_exps);
+-    cb(moe_out, "ffn_moe_out", il);
++    GGML_ASSERT(model.layers[il].ffn_gate_inp != nullptr);
 +    const auto & layer = model.layers[il];
 +    const int64_t nt = cur->ne[1];
 +
@@ -7429,19 +7444,15 @@ index d15c28ca1..80fb4166c 100644
 +            moe_cache->set_shadow_logits(il, nullptr);
 +        }
  
--    ggml_tensor * moe_out =
--        build_moe_ffn(cur,
--            model.layers[il].ffn_gate_inp,
--            model.layers[il].ffn_up_exps,
--            model.layers[il].ffn_gate_exps,
--            model.layers[il].ffn_down_exps,
--            nullptr,
--            n_expert, n_expert_used,
--            LLM_FFN_SILU, true,
--            hparams.expert_weights_scale,
--            LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX, il,
--            nullptr, model.layers[il].ffn_gate_up_exps);
--    cb(moe_out, "ffn_moe_out", il);
+-    // shared experts, as in the Qwen3Next reference
+-    if (model.layers[il].ffn_up_shexp != nullptr) {
+-        ggml_tensor * ffn_shexp =
+-            build_ffn(cur,
+-                model.layers[il].ffn_up_shexp, NULL,
+-                model.layers[il].ffn_gate_shexp, NULL,
+-                model.layers[il].ffn_down_shexp, NULL,
+-                NULL,
+-                LLM_FFN_SILU, LLM_FFN_PAR, il);
 +        moe_cache->set_shadow_ids_2(il, nullptr);
 +        if (want_shadow2 && !shadow2_in_split_a) {
 +            const auto & next2_l = model.layers[il + 2];
@@ -7471,16 +7482,7 @@ index d15c28ca1..80fb4166c 100644
 +            shared_gate_pre = ggml_cont(ctx0, shared_gate_pre);
 +        }
 +    }
- 
--    // shared experts, as in the Qwen3Next reference
--    if (model.layers[il].ffn_up_shexp != nullptr) {
--        ggml_tensor * ffn_shexp =
--            build_ffn(cur,
--                model.layers[il].ffn_up_shexp, NULL, model.layers[il].ffn_up_shexp_s,
--                model.layers[il].ffn_gate_shexp, NULL, model.layers[il].ffn_gate_shexp_s,
--                model.layers[il].ffn_down_shexp, NULL, model.layers[il].ffn_down_shexp_s,
--                NULL,
--                LLM_FFN_SILU, LLM_FFN_PAR, il);
++
 +    const bool has_shexp = (layer.ffn_gate_up_shexp != nullptr || layer.ffn_up_shexp != nullptr);
 +    auto build_shexp_fn = [&]() -> ggml_tensor * {
 +        ggml_tensor * ffn_shexp = nullptr;
@@ -7494,13 +7496,13 @@ index d15c28ca1..80fb4166c 100644
 +                up   = ggml_cont(ctx0, up);
 +            }
 +            ggml_tensor * act = ggml_swiglu_split(ctx0, gate, up);
-+            ffn_shexp = build_lora_mm(layer.ffn_down_shexp, act, layer.ffn_down_shexp_s);
++            ffn_shexp = build_lora_mm(layer.ffn_down_shexp, act);
 +        } else {
 +            ffn_shexp =
 +                build_ffn(cur,
-+                    layer.ffn_up_shexp, NULL, layer.ffn_up_shexp_s,
-+                    layer.ffn_gate_shexp, NULL, layer.ffn_gate_shexp_s,
-+                    layer.ffn_down_shexp, NULL, layer.ffn_down_shexp_s,
++                    layer.ffn_up_shexp, NULL,
++                    layer.ffn_gate_shexp, NULL,
++                    layer.ffn_down_shexp, NULL,
 +                    NULL,
 +                    LLM_FFN_SILU, LLM_FFN_PAR, il);
 +        }
@@ -7512,7 +7514,7 @@ index d15c28ca1..80fb4166c 100644
          cb(shared_gate, "shared_expert_gate", il);
  
          shared_gate = ggml_sigmoid(ctx0, shared_gate);
-@@ -1253,11 +1463,60 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
+@@ -1270,11 +1482,60 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
  
          ffn_shexp = ggml_mul(ctx0, ffn_shexp, shared_gate);
          cb(ffn_shexp, "ffn_shexp_gated", il);
@@ -7573,7 +7575,7 @@ index d15c28ca1..80fb4166c 100644
      }
  
      return cur;
-@@ -1377,16 +1636,53 @@ void llm_graph_input_qwen4exp_ple::set_input(const llama_ubatch * ubatch) {
+@@ -1394,16 +1655,53 @@ void llm_graph_input_qwen4exp_ple::set_input(const llama_ubatch * ubatch) {
          const size_t row_size = ple->nb[1];
          GGML_ASSERT(ggml_nbytes(table_rows) == idx.size()*row_size);
          table_data.resize(idx.size()*row_size);
