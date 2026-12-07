@@ -7,6 +7,35 @@ v0.1.x are the upstream payload releases by cobanov.
 
 ## [Unreleased]
 
+## [0.11.0-zh.9] - 2026-12-07
+
+这一版把 fork 对齐到上游 dc46c959（2026-12-06，15 个提交）。`contentVersion`
+仍是 `01.011.000`。llama.cpp 钉版仍是 017c3a78，不变。
+
+### Changed
+- **对齐上游 dc46c959**：零拷贝状态恢复（#131）、RDNA2 matvec 行数（#138）、
+  IQ mul_mat_vec_id 批量≤64（#141）、IQ2/IQ3 Q8_1 着色器（#142）、causal-attn
+  调度器重留（#143，修 0012）、惰性 host 输出缓冲（#144）、批量 argmax（#139）、
+  Qwen4 预分词器注册（#140）、分片 GGUF 回退（#145）、自适应 -ub / Fleet -ub 256
+  （#132）、灵活内存 title 堆（#130）、APR MoE 流式（0040）+ 预取（0041）+
+  turbo（0042）、PS5 Pro +1.19 GiB（#146）、seq_rm 全重处理回退（#149）。
+- **补丁 0032/0033 重锚、0040/0042 重新生成**：上游补丁是按 d2bceda3d 写的，
+  在 017c3a78 上贴不上——0032 的返回行多了 F8_E4M3、0033 的 GLSL 改了结构；
+  0040 有 14 处、0042 有 19 处要手改重锚。0042 的改动还包括把整条 fusion
+  if/else 链改写成 switch，以及跟上 017c3a78 已删掉的 shexp scale 成员和
+  14 参数 build_ffn 改 11 参数。0037 是空操作（qwen4 预分词器注册钉版里
+  已经有），文件留着不动。
+- **主机验证**：构建 198/198（5 个目标全在），check-zh 177 文件 0 问题，
+  --rpc 套件 15 项全部通过（ctest 1 项 + 14 个 Python 测试，含 keep-alive
+  流式），unittest 159 个里 2 个已知失败（Fleet 标题汉化断言与
+  worker-runtime 无 Vulkan，和 zh.8 一样，不修）。
+
+### Notes
+- 上游 README 新增一行，称 Qwen4-35B-A3B 能在 PS5 Slim 上跑 83–86 tok/s（APR
+  流式 PLE）。这和之前“Qwen4 装不进 11.4 GiB 池子”的结论直接冲突；APR 补丁
+  虽已合入，但真机效果没人验过。这一版不改推荐模型列表，冲突点记在发版报告
+  里，待定夺。
+
 ## [0.11.0-zh.8] - 2026-12-04
 
 这一版把 vendored 的 llama.cpp 钉版从 d2bceda3d（2026-11-22）bump 到
