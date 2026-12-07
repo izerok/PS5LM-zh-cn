@@ -72,6 +72,7 @@ PS5LM 是给已破解 PS5 用户的一个家用私有模型服务。它把一个
 | Qwen 3.5 0.8B, Q4_K_M | 0.5 GB | 207 token/秒 |
 | Qwen 3.5 9B, Q4_K_M | 5.3 GB | 55 token/秒 |
 | Qwen 3.8 27B, UD-Q2_K_XL | 9.2 GB | 约 20 token/秒，64k 上下文 |
+| Qwen 4 35B-A3B, UD-IQ2_XXS | 23.4 GB（流式 PLE） | 83–86 token/秒（MTP2），代码编辑最高 200–216；262k 上下文经 [APR 流式](docs/APR-TURBO.md) 34–37 token/秒 |
 | d1 Omni 600M（决策模型） | 1.1 GB | 0.3 秒答 3 个问题；720p 图片 + 7 个问题 2.9 秒 |
 
 ### 三值 Bonsai 2
@@ -184,7 +185,7 @@ python3 scripts/ps5lm-introspect.py --host <主机> --prompt "Once upon a time" 
 C++ 界面用 [ps5-homebrew-ui](https://github.com/blackbearreloaded/ps5-homebrew-ui)，llama.cpp 走
 [PS5_Vulkan](https://github.com/mihawk-99/PS5_Vulkan) 的 RADV 上的 ggml-vulkan，在 Linux 上构建。
 
-[构建](docs/BUILDING.md) · [主机备忘](docs/CONSOLE.md) · [移植](docs/PORTING.md) ·
+[构建](docs/BUILDING.md) · [主机备忘](docs/CONSOLE.md) · [APR Turbo](docs/APR-TURBO.md) · [移植](docs/PORTING.md) ·
 [研究](docs/RESEARCH.md) · [放得下的模型](docs/MODELS.md) · [路线图](docs/ROADMAP.md) ·
 [更新日志](CHANGELOG.md) · [原来的 payload](docs/PAYLOAD.md)
 
