@@ -7,6 +7,30 @@ v0.1.x are the upstream payload releases by cobanov.
 
 ## [Unreleased]
 
+## [0.11.0-zh.10] - 2026-12-16
+
+这一版把 fork 对齐到上游 96efdab0b（2026-12-15，14 个提交）。
+`contentVersion` 仍是 `01.011.000`。llama.cpp 钉版仍是 017c3a78，不变。
+
+### Changed
+- **对齐上游 96efdab0b**：投影器按宽度匹配（#114）、SSD 提示缓存溢出
+  0020（#101）、USB 键鼠/HDMI-CEC 输入（#118）、Disk Cache v2 快速
+  流式 I/O 0043（#134）、增量磁盘缓存 0044（#135）、Tier-1 RAM 缓存
+  与空闲预存 0045（#136）、QSA indexer 状态序列化 0094（#157）。
+  设置页新增磁盘缓存两行（已汉化），dashboard 提示走上游 ActionHint
+  结构、文案保持中文。
+- **补丁 0020/0043/0044/0045 重锚**：上游补丁按 d2bceda3d 写，在
+  017c3a78 上有 10 处要手改——0020 的 load 磁盘分支适配 find_better
+  拆分，0044 的 load 重试循环经 find_better 新增参数实现，0045 的
+  presave 声明与日志串落到适配后的位置。0094 干净贴上。全序重放
+  （0001–0094，0037 空操作，fleet 0001–0009）与 scratch 树 diff 为 0。
+- **主机验证**：构建 206/206（5 个目标全在），check-zh 188 文件
+  0 问题，test-fleet --rpc 全套通过（含 disk_cache_v2、增量与
+  presave E2E、keep-alive 流式），unittest 171 个里 2 个已知失败
+  （Fleet 标题汉化断言，同 zh.9），worker-runtime "no Vulkan" 同为
+  已知汉化断言失败。真机未验。
+
+
 ## [0.11.0-zh.9] - 2026-12-07
 
 这一版把 fork 对齐到上游 dc46c959（2026-12-06，15 个提交）。`contentVersion`
