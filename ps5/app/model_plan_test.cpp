@@ -333,7 +333,7 @@ int main(int argc, char ** argv) {
         const ps5lm::Plan p_on = ps5lm::plan_model(c, budget, 65536, nullptr, ps5lm::kPromptUbatch, "on", 8192, "/data/PS5LM/cache/prompts");
         assert(has_args(p_on, "--cache-disk", "/data/PS5LM/cache/prompts"));
         assert(has_args(p_on, "--cache-disk-mib", "8192"));
-        assert(p_on.why.find(" + disk") != std::string::npos);
+        assert(p_on.why.find(" + 磁盘") != std::string::npos);
 
         const ps5lm::Plan p_zero = ps5lm::plan_model(c, budget, 65536, nullptr, ps5lm::kPromptUbatch, "on", 0, "/data/PS5LM/cache/prompts");
         assert(std::find(p_zero.args.begin(), p_zero.args.end(), "--cache-disk") == p_zero.args.end());
