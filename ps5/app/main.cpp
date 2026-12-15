@@ -65,6 +65,7 @@
 #include "storage.hpp"
 #include "stats.hpp"
 #include "suggested.hpp"
+#include "usb_input.hpp"
 #include "version.hpp"
 
 #include "heap_info.hpp"
@@ -131,7 +132,26 @@ struct Files {
           switch_request(root + "/switch-request.txt") {}  // web UI switch: model.txt names the new model
 };
 Files g_files(kFullRoot);
-constexpr const char * kFleetWorker = "/data/PS5LM/fleet-worker.txt";  // fleet needs full storage
+constexpr const char * kFleetWorker    = "/data/PS5LM/fleet-worker.txt";  // fleet needs full storage
+std::string prompt_cache_dir() { return ps5lm::data_path("cache/prompts"); }
+
+void clear_prompt_cache_dir() {
+    std::error_code ec;
+    size_t          removed = 0;
+    for (const auto & e : std::filesystem::directory_iterator(prompt_cache_dir(), ec)) {
+        const std::string name = e.path().filename().string();
+        if (name.rfind("ps5lm_ckpt_", 0) == 0) {
+            std::error_code rm_ec;
+            if (std::filesystem::remove(e.path(), rm_ec)) {
+                ++removed;
+            }
+        }
+    }
+    if (removed > 0) {
+        ps5lm::log_line("prompt-cache: cleared %zu cached file%s (disk cache off)\n", removed,
+                        removed == 1 ? "" : "s");
+    }
+}
 // The file tools only: a title cannot start processes (no shell command).
 constexpr const char * kTools       = "read_file,write_file,edit_file,file_glob_search,grep_search,get_info";
 constexpr const char * kAssets      = "/app0/assets";
@@ -786,7 +806,8 @@ struct Models {
                 rows.push_back(row);
                 continue;
             }
-            const Plan p = plan_model(m, budget_gib, settings.ctx_cap, kv);
+            const Plan p = plan_model(m, budget_gib, settings.ctx_cap, kv, kPromptUbatchAuto,
+                                      settings.disk_cache.c_str(), settings.disk_cache_mib, prompt_cache_dir().c_str());
             const Preset * pre = find_preset(m);
             row.arch = m.arch;
             row.plan = p.why;
@@ -812,7 +833,8 @@ struct Models {
     // The arguments for a model: the planner's, or app-args.txt's verbatim.
     std::vector<std::string> args_for(const std::string & path, Live & model_part) {
         const ModelInfo m = read_model_info(path);
-        const Plan p = plan_model(m, budget_gib, settings.ctx_cap, kv_force());
+        const Plan p = plan_model(m, budget_gib, settings.ctx_cap, kv_force(), kPromptUbatchAuto,
+                                  settings.disk_cache.c_str(), settings.disk_cache_mib, prompt_cache_dir().c_str());
         const Preset * pre = find_preset(m);
         model_part.model_label = base_name(path);
         model_part.model_file  = path;
@@ -1212,6 +1234,9 @@ int main(int, char **) {
     set_activity_sink(&stats);  // llama-server's request hooks (patches/0007) report here
     Models models;
     models.settings = load_settings(g_files.settings.c_str());
+    if (models.settings.disk_cache == "off") {
+        clear_prompt_cache_dir();
+    }
     // Without full storage, downloads go where the app can write.
     if (app_storage() && models.settings.download_dir.rfind(kFullRoot, 0) == 0) {
         models.settings.download_dir = g_files.models;
@@ -1360,11 +1385,16 @@ int main(int, char **) {
     }
     pthread_join(booting, nullptr);
 
-    // Sound, as ps5-homebrew-ui's own app does.
+    // Input and sound, as ps5-homebrew-ui's own app does.
+    hui::ps5::Pad pad;
+    pad.open();
+    hui::InputTracker tracker;
+    UsbInput usb_input;
     hui::audio::Mixer mixer;
     hui::ps5::AudioOut audio_out;
     hui::audio::SoundBank sounds;
-    if (ui_ok) {  // without a screen, no dashboard to make sounds
+    if (ui_ok) {  // without a screen, no dashboard to make sounds or steer with USB/CEC input
+        usb_input.open();
         audio_out.start(mixer);
         sounds.load(sandbox_path(kAssets) + "/audio/sfx");
     }
@@ -1403,7 +1433,11 @@ int main(int, char **) {
         last = now;
 
         const size_t count = pad.read(samples);
-        const hui::InputFrame input = tracker.update(std::span<const hui::PadSample>(samples, count), (uint64_t) now);
+        const hui::InputFrame pad_in = tracker.update(std::span<const hui::PadSample>(samples, count), (uint64_t) now);
+        const bool pad_active = pad_in.pressed != 0 || pad_in.nav != hui::Direction::none ||
+                                pad_in.stick_x != 0.0f || pad_in.stick_y != 0.0f;
+        const UsbFrame usb = ui_ok ? usb_input.poll((uint64_t) now, dash.wants_text_input(), pad_active) : UsbFrame{};
+        const hui::InputFrame input = merge_input(pad_in, usb.actions);
         Live live = stats.snapshot();
         if (g_server_rc >= 0 && live.state != ServerState::failed && live.state != ServerState::no_model) {
             stats.set_state(ServerState::failed);
@@ -1512,7 +1546,9 @@ int main(int, char **) {
         // nobody sees could load or unload a model. The PC's request files
         // below still work.
         if (ui_ok) {
-            dash.update(in, dt, feedback);
+            const InputActivity activity{ pad_in.connected, pad_active, usb.keyboard_connected || usb.mouse_connected,
+                                          usb.keyboard_activity || usb.mouse_activity };
+            dash.update(in, dt, feedback, usb.text, usb.pointer, activity);
         }
         for (const auto & cue : feedback.cues) {
             if (!models.settings.sounds) {
@@ -1586,7 +1622,11 @@ int main(int, char **) {
             const Settings was = models.settings;
             models.settings = dash.settings();
             save_settings(g_files.settings.c_str(), models.settings);
-            if (was.ctx_cap != models.settings.ctx_cap || was.kv_type != models.settings.kv_type) {
+            if (models.settings.disk_cache == "off" && models.running.empty()) {
+                clear_prompt_cache_dir();
+            }
+            if (was.ctx_cap != models.settings.ctx_cap || was.kv_type != models.settings.kv_type ||
+                was.disk_cache != models.settings.disk_cache || was.disk_cache_mib != models.settings.disk_cache_mib) {
                 models.rescan(stats);
             }
             ps5lm::log_line("settings saved\n");
