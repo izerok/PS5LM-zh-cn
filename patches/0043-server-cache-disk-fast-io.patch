@@ -1,5 +1,5 @@
 diff --git a/ggml/include/ggml-backend.h b/ggml/include/ggml-backend.h
-index 1454165ee..5153c262e 100644
+index 3f3ef2b..55328f2 100644
 --- a/ggml/include/ggml-backend.h
 +++ b/ggml/include/ggml-backend.h
 @@ -101,6 +101,8 @@ extern "C" {
@@ -12,10 +12,10 @@ index 1454165ee..5153c262e 100644
  
      GGML_API void ggml_backend_synchronize(ggml_backend_t backend);
 diff --git a/ggml/src/ggml-backend-impl.h b/ggml/src/ggml-backend-impl.h
-index 96903e68d..ccc9bb3b5 100644
+index 9d16f33..e0c4b36 100644
 --- a/ggml/src/ggml-backend-impl.h
 +++ b/ggml/src/ggml-backend-impl.h
-@@ -78,6 +78,10 @@ extern "C" {
+@@ -79,6 +79,10 @@ extern "C" {
          bool         (*cpy_tensor_n) (ggml_backend_buffer_t buffer, const struct ggml_tensor * const * srcs, struct ggml_tensor * const * dsts, size_t n_tensors);
          // (optional) host-coherent pointer to a tensor's storage for zero-staging CPU writes
          void *       (*get_host_ptr) (ggml_backend_buffer_t buffer, const struct ggml_tensor * tensor);
@@ -27,10 +27,10 @@ index 96903e68d..ccc9bb3b5 100644
  
      struct ggml_backend_buffer {
 diff --git a/ggml/src/ggml-backend-meta.cpp b/ggml/src/ggml-backend-meta.cpp
-index 54d85b597..23c3e8e97 100644
+index 815488f..3e1848c 100644
 --- a/ggml/src/ggml-backend-meta.cpp
 +++ b/ggml/src/ggml-backend-meta.cpp
-@@ -1761,6 +1761,9 @@ static const ggml_backend_buffer_i ggml_backend_meta_buffer_iface = {
+@@ -1892,6 +1892,9 @@ static const ggml_backend_buffer_i ggml_backend_meta_buffer_iface = {
      /* .set_tensor_n    = */ NULL,
      /* .get_tensor_n    = */ NULL,
      /* .cpy_tensor_n    = */ NULL,
@@ -41,10 +41,10 @@ index 54d85b597..23c3e8e97 100644
  
  bool ggml_backend_buffer_is_meta(ggml_backend_buffer_t buf) {
 diff --git a/ggml/src/ggml-backend.cpp b/ggml/src/ggml-backend.cpp
-index fd29e2c44..38702230f 100644
+index 83bc076..c718562 100644
 --- a/ggml/src/ggml-backend.cpp
 +++ b/ggml/src/ggml-backend.cpp
-@@ -529,14 +529,53 @@ void ggml_backend_tensor_get_2d_async(ggml_backend_t backend, const struct ggml_
+@@ -530,14 +530,53 @@ void ggml_backend_tensor_get_2d_async(ggml_backend_t backend, const struct ggml_
  }
  
  void * ggml_backend_tensor_host_ptr(const struct ggml_tensor * tensor) {
@@ -101,7 +101,7 @@ index fd29e2c44..38702230f 100644
  }
  
  void ggml_backend_set_skip_next_prefix(ggml_backend_t backend, bool enable) {
-@@ -1130,6 +1169,9 @@ static const struct ggml_backend_buffer_i ggml_backend_multi_buffer_i = {
+@@ -1141,6 +1180,9 @@ static const struct ggml_backend_buffer_i ggml_backend_multi_buffer_i = {
      /* .set_tensor_n    = */ NULL,
      /* .get_tensor_n    = */ NULL,
      /* .cpy_tensor_n    = */ NULL,
@@ -111,7 +111,7 @@ index fd29e2c44..38702230f 100644
  };
  
  ggml_backend_buffer_t ggml_backend_multi_buffer_alloc_buffer(ggml_backend_buffer_t * buffers, size_t n_buffers) {
-@@ -2934,6 +2976,9 @@ static const struct ggml_backend_buffer_i ggml_backend_cpu_buffer_i = {
+@@ -3013,6 +3055,9 @@ static const struct ggml_backend_buffer_i ggml_backend_cpu_buffer_i = {
      /* .set_tensor_n    = */ NULL,
      /* .get_tensor_n    = */ NULL,
      /* .cpy_tensor_n    = */ NULL,
@@ -121,7 +121,7 @@ index fd29e2c44..38702230f 100644
  };
  
  static const struct ggml_backend_buffer_i ggml_backend_cpu_buffer_from_ptr_i = {
-@@ -2951,6 +2996,9 @@ static const struct ggml_backend_buffer_i ggml_backend_cpu_buffer_from_ptr_i = {
+@@ -3030,6 +3075,9 @@ static const struct ggml_backend_buffer_i ggml_backend_cpu_buffer_from_ptr_i = {
      /* .set_tensor_n    = */ NULL,
      /* .get_tensor_n    = */ NULL,
      /* .cpy_tensor_n    = */ NULL,
@@ -132,10 +132,10 @@ index fd29e2c44..38702230f 100644
  
  // CPU backend buffer type
 diff --git a/ggml/src/ggml-rpc/ggml-rpc.cpp b/ggml/src/ggml-rpc/ggml-rpc.cpp
-index e4a84cb0c..8464c0572 100644
+index fe1a602..c8663a9 100644
 --- a/ggml/src/ggml-rpc/ggml-rpc.cpp
 +++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
-@@ -994,6 +994,9 @@ static ggml_backend_buffer_i ggml_backend_rpc_buffer_interface = {
+@@ -1117,6 +1117,9 @@ static ggml_backend_buffer_i ggml_backend_rpc_buffer_interface = {
      /* .set_tensor_n    = */ NULL,
      /* .get_tensor_n    = */ NULL,
      /* .cpy_tensor_n    = */ NULL,
@@ -146,7 +146,7 @@ index e4a84cb0c..8464c0572 100644
  
  static const char * ggml_backend_rpc_buffer_type_name(ggml_backend_buffer_type_t buft) {
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan-buffers.cpp b/ggml/src/ggml-vulkan/ggml-vulkan-buffers.cpp
-index 8bc04c745..e25bb57bf 100644
+index 8bc04c7..e25bb57 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan-buffers.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan-buffers.cpp
 @@ -404,13 +404,13 @@ void ggml_vk_ensure_sync_staging_buffer(ggml_backend_vk_context * ctx, size_t si
@@ -244,7 +244,7 @@ index 8bc04c745..e25bb57bf 100644
  
  vk_buffer ggml_vk_buffer_from_host_ptr(vk_device & device, void * ptr, size_t size) {
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan-common.h b/ggml/src/ggml-vulkan/ggml-vulkan-common.h
-index ff9b22e55..c072466ad 100644
+index 9c1f60a..2246601 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan-common.h
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan-common.h
 @@ -75,7 +75,7 @@ uint32_t get_misalign_bytes(const ggml_backend_vk_context * ctx, const ggml_tens
@@ -276,10 +276,10 @@ index ff9b22e55..c072466ad 100644
  const char * ggml_backend_vk_buffer_type_name(ggml_backend_buffer_type_t buft);
  ggml_backend_buffer_t ggml_backend_vk_buffer_type_alloc_buffer(ggml_backend_buffer_type_t buft, size_t size);
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan-types.h b/ggml/src/ggml-vulkan/ggml-vulkan-types.h
-index fe3ec5a9e..3b8ccd3fc 100644
+index efa77f6..91af21f 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan-types.h
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan-types.h
-@@ -381,6 +381,8 @@ struct vk_queue {
+@@ -388,6 +388,8 @@ struct vk_queue {
      vk::PipelineStageFlags stage_flags;
  
      bool transfer_only;
@@ -288,7 +288,7 @@ index fe3ec5a9e..3b8ccd3fc 100644
  };
  
  static constexpr uint32_t mul_mat_vec_max_cols = 8;
-@@ -1080,6 +1082,8 @@ struct vk_device_struct {
+@@ -1118,6 +1120,8 @@ struct vk_device_struct {
      bool disable_graph_optimize;
      bool xe_fa_support {};
      bool disable_narrow_mul_mat;
@@ -299,7 +299,7 @@ index fe3ec5a9e..3b8ccd3fc 100644
  
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan-uma.h b/ggml/src/ggml-vulkan/ggml-vulkan-uma.h
 new file mode 100644
-index 000000000..cc8a86a39
+index 0000000..cc8a86a
 --- /dev/null
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan-uma.h
 @@ -0,0 +1,32 @@
@@ -336,7 +336,7 @@ index 000000000..cc8a86a39
 +    return gib_per_s >= 1.0;
 +}
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index dd46f1a96..34be7d648 100644
+index 5e6785c..51c1fdd 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 @@ -1,4 +1,7 @@
@@ -345,9 +345,9 @@ index dd46f1a96..34be7d648 100644
 +#include <atomic>
 +#include <chrono>
  
- static vk_device_architecture get_device_architecture(const vk::PhysicalDevice& device) {
-     vk::PhysicalDeviceProperties props = device.getProperties();
-@@ -1015,7 +1018,7 @@ static vk_command_buffer* ggml_vk_create_cmd_buffer(vk_device& device, vk_comman
+ #define GGML_COMMON_DECL_CPP
+ #define GGML_COMMON_IMPL_CPP
+@@ -1073,7 +1076,7 @@ static vk_command_buffer* ggml_vk_create_cmd_buffer(vk_device& device, vk_comman
      return &p.cmd_buffers[p.cmd_buffers.size()-1];
  }
  
@@ -356,7 +356,7 @@ index dd46f1a96..34be7d648 100644
      if (ctx->seqs.empty()) {
          if (fence) {
              ctx->p->q->handle->submit({}, fence);
-@@ -1098,6 +1101,13 @@ void ggml_vk_submit(vk_context& ctx, vk::Fence fence) {
+@@ -1156,6 +1159,13 @@ void ggml_vk_submit(vk_context& ctx, vk::Fence fence) {
          g_vk_cpu_prof.cyc_submit += vk_rdtsc() - _st0;
          g_vk_cpu_prof.submits++;
      }
@@ -370,7 +370,7 @@ index dd46f1a96..34be7d648 100644
  
      ctx->seqs.clear();
  }
-@@ -1153,8 +1163,10 @@ std::unique_ptr<vk_queue> ggml_vk_create_queue(vk_device& device, uint32_t queue
+@@ -1211,8 +1221,10 @@ std::unique_ptr<vk_queue> ggml_vk_create_queue(vk_device& device, uint32_t queue
      std::lock_guard<std::recursive_mutex> guard(device->mutex);
  
      auto q = std::make_unique<vk_queue>();
@@ -383,7 +383,7 @@ index dd46f1a96..34be7d648 100644
  
      std::shared_ptr<vk_queue_handle> h;
      vk::DeviceQueueInfo2 queue_info2{};
-@@ -1187,8 +1199,10 @@ std::unique_ptr<vk_queue> ggml_vk_create_aliased_queue(vk_device& device, const
+@@ -1245,8 +1257,10 @@ std::unique_ptr<vk_queue> ggml_vk_create_aliased_queue(vk_device& device, const
      auto q = std::make_unique<vk_queue>();
      q->handle = source->handle;
      q->queue_family_index = source->queue_family_index;
@@ -396,7 +396,7 @@ index dd46f1a96..34be7d648 100644
      q->cmd_pool.init(device, q.get());
      return q;
  }
-@@ -4738,6 +4752,161 @@ static bool ggml_vk_has_rebar(const vk::PhysicalDevice & physical_device) {
+@@ -5041,6 +5055,161 @@ static bool ggml_vk_has_rebar(const vk::PhysicalDevice & physical_device) {
  
  static void ggml_vk_device_start_keepalive(vk_device& device);
  
@@ -558,7 +558,7 @@ index dd46f1a96..34be7d648 100644
  vk_device ggml_vk_get_device(size_t idx) {
      VK_LOG_DEBUG("ggml_vk_get_device(" << idx << ")");
  
-@@ -5779,6 +5948,8 @@ vk_device ggml_vk_get_device(size_t idx) {
+@@ -6107,6 +6276,8 @@ vk_device ggml_vk_get_device(size_t idx) {
              device->mmvq_mode = 1;
          }
  
@@ -567,7 +567,7 @@ index dd46f1a96..34be7d648 100644
          // publish the device only when it is fully built
          vk_instance.devices[idx] = device;
  
-@@ -14583,6 +14754,25 @@ bool ggml_backend_vk_buffer_cpy_tensor_n(ggml_backend_buffer_t buffer, const ggm
+@@ -15505,6 +15676,25 @@ bool ggml_backend_vk_buffer_cpy_tensor_n(ggml_backend_buffer_t buffer, const ggm
      UNUSED(buffer);
  }
  
@@ -594,10 +594,10 @@ index dd46f1a96..34be7d648 100644
      ggml_backend_vk_buffer_context * ctx = (ggml_backend_vk_buffer_context *)buffer->context;
  
 diff --git a/include/llama.h b/include/llama.h
-index 0f713c5ad..d1cf6d020 100644
+index bb137bf..e153e0d 100644
 --- a/include/llama.h
 +++ b/include/llama.h
-@@ -919,6 +919,9 @@ extern "C" {
+@@ -928,6 +928,9 @@ extern "C" {
      typedef bool (*llama_state_write_cb)(const void * data, size_t size, void * user_data);
      typedef bool (*llama_state_read_cb)(void * data, size_t size, void * user_data);
  
@@ -607,7 +607,7 @@ index 0f713c5ad..d1cf6d020 100644
      LLAMA_API size_t llama_state_seq_save_stream(
              struct llama_context * ctx,
                      llama_seq_id   seq_id,
-@@ -927,6 +930,16 @@ extern "C" {
+@@ -936,6 +939,16 @@ extern "C" {
              llama_state_write_cb   write_cb,
                            void *   user_data);
  
@@ -625,10 +625,10 @@ index 0f713c5ad..d1cf6d020 100644
              struct llama_context * ctx,
                      llama_seq_id   dest_seq_id,
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index aeec72c01..1ae3335b7 100644
+index 29b9d3a..2aa1a73 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
-@@ -3669,7 +3669,12 @@ private:
+@@ -3740,7 +3740,12 @@ private:
  
  class llama_io_write_stream : public llama_io_write_i {
  public:
@@ -642,7 +642,7 @@ index aeec72c01..1ae3335b7 100644
  
      void write(const void * src, size_t size) override {
          if (size > 0 && !write_cb(src, size, user_data)) {
-@@ -3679,9 +3684,45 @@ public:
+@@ -3750,9 +3755,45 @@ public:
      }
  
      void write_tensor(ggml_tensor * tensor, size_t offset, size_t size) override {
@@ -690,7 +690,7 @@ index aeec72c01..1ae3335b7 100644
          while (done < size) {
              const size_t n = std::min(kChunk, size - done);
              ggml_backend_tensor_get(tensor, temp_buffer.data(), offset + done, n);
-@@ -3690,17 +3731,105 @@ public:
+@@ -3761,17 +3802,105 @@ public:
          }
      }
  
@@ -800,7 +800,7 @@ index aeec72c01..1ae3335b7 100644
  class llama_io_read_stream : public llama_io_read_i {
  public:
      llama_io_read_stream(llama_state_read_cb cb, void * ud) : read_cb(cb), user_data(ud) {}
-@@ -3713,8 +3842,22 @@ public:
+@@ -3784,8 +3913,22 @@ public:
      }
  
      void read_tensor(ggml_tensor * tensor, size_t offset, size_t size) override {
@@ -825,7 +825,7 @@ index aeec72c01..1ae3335b7 100644
          size_t done = 0;
          while (done < size) {
              const size_t n = std::min(kChunk, size - done);
-@@ -4497,10 +4640,21 @@ size_t llama_context::state_seq_load_stream(llama_seq_id seq_id, llama_token * t
+@@ -4568,10 +4711,21 @@ size_t llama_context::state_seq_load_stream(llama_seq_id seq_id, llama_token * t
  }
  
  size_t llama_context::state_seq_save_stream(llama_seq_id seq_id, const llama_token * tokens, size_t n_token_count, llama_state_write_cb write_cb, void * user_data) {
@@ -848,7 +848,7 @@ index aeec72c01..1ae3335b7 100644
  
      const uint32_t magic   = LLAMA_STATE_SEQ_MAGIC;
      const uint32_t version = LLAMA_STATE_SEQ_VERSION;
-@@ -5590,6 +5744,25 @@ size_t llama_state_seq_save_stream(llama_context * ctx, llama_seq_id seq_id, con
+@@ -5667,6 +5821,25 @@ size_t llama_state_seq_save_stream(llama_context * ctx, llama_seq_id seq_id, con
      }
  }
  
@@ -875,10 +875,10 @@ index aeec72c01..1ae3335b7 100644
      ctx->synchronize();
  
 diff --git a/src/llama-context.h b/src/llama-context.h
-index e69209665..c1f06b485 100644
+index 4862738..560453d 100644
 --- a/src/llama-context.h
 +++ b/src/llama-context.h
-@@ -227,6 +227,15 @@ struct llama_context {
+@@ -228,6 +228,15 @@ struct llama_context {
      llama_state_write_cb   write_cb,
                    void *   user_data);
  
@@ -895,7 +895,7 @@ index e69209665..c1f06b485 100644
      // perf
      //
 diff --git a/src/llama-io.h b/src/llama-io.h
-index 0aca73310..29444b1e4 100644
+index 0aca733..29444b1 100644
 --- a/src/llama-io.h
 +++ b/src/llama-io.h
 @@ -2,10 +2,15 @@
@@ -940,10 +940,10 @@ index 0aca73310..29444b1e4 100644
  public:
      llama_io_read_i() = default;
 diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
-index f2d8e6192..89fb3c9fd 100644
+index c7e6a3e..df50c88 100644
 --- a/src/llama-kv-cache.cpp
 +++ b/src/llama-kv-cache.cpp
-@@ -2593,16 +2593,27 @@ void llama_kv_cache::state_write_data(llama_io_write_i & io, const cell_ranges_t
+@@ -2728,16 +2728,27 @@ void llama_kv_cache::state_write_data(llama_io_write_i & io, const cell_ranges_t
              // Write GQA embedding size
              io.write(&n_embd_v_gqa, sizeof(n_embd_v_gqa));
  
@@ -976,7 +976,7 @@ index f2d8e6192..89fb3c9fd 100644
  }
 diff --git a/tools/server/server-disk-io.h b/tools/server/server-disk-io.h
 new file mode 100644
-index 000000000..c22e06d09
+index 0000000..c22e06d
 --- /dev/null
 +++ b/tools/server/server-disk-io.h
 @@ -0,0 +1,1736 @@
@@ -2717,7 +2717,7 @@ index 000000000..c22e06d09
 +    disk_fast_hasher                 hash_;
 +};
 diff --git a/tools/server/server-slot-sched.cpp b/tools/server/server-slot-sched.cpp
-index a7ffd9f46..f47fa8104 100644
+index 6519b77..7d99a7c 100644
 --- a/tools/server/server-slot-sched.cpp
 +++ b/tools/server/server-slot-sched.cpp
 @@ -5,23 +5,24 @@
@@ -3681,7 +3681,7 @@ index a7ffd9f46..f47fa8104 100644
      return true;
  }
  
-@@ -1189,90 +1023,135 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
+@@ -1209,90 +1043,135 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
          if (it_best->on_disk()) {
              const auto t_load_start = std::chrono::steady_clock::now();
              bool ok = false;
@@ -3889,7 +3889,7 @@ index a7ffd9f46..f47fa8104 100644
                      ckpts_restored = true;
                  } else {
                      if (ckpt_oom) {
-@@ -1283,16 +1162,21 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
+@@ -1303,16 +1182,21 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
                                  it_best->disk_ckpt_path.c_str());
                      }
                      loaded_ckpts.clear();
@@ -3912,7 +3912,7 @@ index a7ffd9f46..f47fa8104 100644
                  if (auto * mem_tgt = llama_get_memory(ctx_tgt)) {
                      llama_memory_seq_rm(mem_tgt, id_slot, -1, -1);
                  }
-@@ -1302,6 +1186,7 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
+@@ -1322,6 +1206,7 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
                      }
                  }
                  states.erase(it_best);
@@ -3920,7 +3920,7 @@ index a7ffd9f46..f47fa8104 100644
                  return false;
              }
              const double load_s    = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_load_start).count();
-@@ -1310,6 +1195,10 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
+@@ -1330,6 +1215,10 @@ bool server_prompt_cache::load(server_prompt & prompt, const server_tokens & tok
              const double mbps      = load_s > 0.0 ? (loaded_disk_bytes / 1e6) / load_s : 0.0;
              SRV_INF("prompt-cache: loaded %.1f MiB (+ %.1f MiB chk) from disk in %.2f s (%.0f MB/s, hash=%016" PRIx64 " ok)\n",
                      state_mib, ckpt_mib, load_s, mbps, restored_hash);
@@ -3932,7 +3932,7 @@ index a7ffd9f46..f47fa8104 100644
              {
                  auto & data = it_best->data.main;
 diff --git a/tools/server/server-slot-sched.h b/tools/server/server-slot-sched.h
-index 0e527e99d..021e76e32 100644
+index 72a6c92..52680a4 100644
 --- a/tools/server/server-slot-sched.h
 +++ b/tools/server/server-slot-sched.h
 @@ -1,8 +1,10 @@
@@ -3946,7 +3946,7 @@ index 0e527e99d..021e76e32 100644
  #include <list>
  #include <memory>
  #include <vector>
-@@ -137,6 +139,7 @@ struct server_prompt_cache {
+@@ -144,6 +146,7 @@ struct server_prompt_cache {
      bool load(server_prompt & prompt, const server_tokens & tokens_new, const std::vector<common_adapter_lora_info> & lora_new, llama_context * ctx_tgt, llama_context * ctx_dft, int32_t id_slot);
  
      void update();
@@ -3954,7 +3954,7 @@ index 0e527e99d..021e76e32 100644
  
    private:
      bool spill_state_to_disk(server_prompt_cache_state & state);
-@@ -144,21 +147,29 @@ struct server_prompt_cache {
+@@ -151,21 +154,29 @@ struct server_prompt_cache {
                                  const uint8_t * tgt, size_t tgt_size,
                                  const uint8_t * dft, size_t dft_size,
                                  size_t * out_header_bytes,
