@@ -1385,10 +1385,8 @@ int main(int, char **) {
     }
     pthread_join(booting, nullptr);
 
-    // Input and sound, as ps5-homebrew-ui's own app does.
-    hui::ps5::Pad pad;
-    pad.open();
-    hui::InputTracker tracker;
+    // Input and sound, as ps5-homebrew-ui's own app does. The pad and tracker
+    // were opened before the boot work above; only USB/CEC input starts here.
     UsbInput usb_input;
     hui::audio::Mixer mixer;
     hui::ps5::AudioOut audio_out;
