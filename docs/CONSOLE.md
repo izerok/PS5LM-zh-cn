@@ -131,6 +131,23 @@ What a title has to do differently from a payload, each found by a crash:
 - **No `HOME`**: llama.cpp throws looking for its cache directory without one.
 - C++ exceptions and RTTI are off by default for the PS5 target and must be turned on for llama.cpp.
 
+### Built-in MTP speculative decoding (`--spec-type draft-mtp`)
+
+When a chat model's GGUF carries verified NextN/MTP tensors (checked in the tensor directory,
+including the final shard of split GGUFs) on a supported architecture, and the single-layer MTP
+draft context fits inside the remaining headroom without shrinking context length or KV precision,
+the planner automatically adds `--spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-backend-sampling`.
+With `#149` (`0029-server-seqrm-fallback.patch`) on `main`, multi-turn hybrid chats that cannot
+rewind recurrent state fall back cleanly instead of aborting.
+
+Measured on PS5 Slim (`Qwen3.8-27B UD-Q2_K_XL`, 64k `q4_0` KV, `-ub 256`, `--backend-sampling`):
+
+| Workload | No MTP | Auto `draft-mtp` (`n_max=2`) | Delta |
+|---|---|---|---|
+| Stochastic preset (`temp=0.6`, `top_p=0.95`, `top_k=20`) | 21.16 tok/s | 22.85 tok/s (`65/118` accept) | +8.0% |
+| Strict JSON schema grammar | 20.61 tok/s | 26.22 tok/s (`20/26` accept) | +27.2% |
+| Multi-turn chat (Turn 2, prefix cached) | 21.12 tok/s | 23.61 tok/s (`34/58` accept) | +11.8% |
+
 ### Prompt batch
 
 llama-server's `-ub` is how many prompt tokens go through the GPU at once. The planner first picks the
@@ -161,6 +178,24 @@ splits (`fleet/planner.py`) and single-console replicas (`fleet/devices.py`, whi
 PS5 reserve) default to `-ub 256` (see `docs/FLEET.md`), with `replica_args(..., ubatch=...)` available
 when a tighter context needs a smaller batch. `scripts/bench-ubatch.py` measures speed and memory on
 the console, size by size.
+
+### On-device sampling (`--backend-sampling`)
+
+The model planner passes `--backend-sampling` by default for chat models (omitted for decision
+models, which read raw logits off a single forward pass). With patches `0018`, `0035`, and `0036`,
+sampling stays on the GPU across default stochastic presets, strict JSON grammars, lazy tool-call
+grammars, and reasoning budgets, while automatically falling back to host logits for `logprobs`,
+penalties, and `/v1/introspect` (`0009`).
+
+Measured on PS5 Slim (`Ornith-1.5-9B Q4_K_M`, 16k `q8_0` KV, `-ub 256`):
+
+| Workload | Host sampling | `--backend-sampling` | Delta |
+|---|---|---|---|
+| Stochastic preset (`temp=0.6`, `top_p=0.95`, `top_k=20`) | 53.35 tok/s | 54.24 tok/s | +1.7% |
+| Strict JSON schema grammar | 47.11 tok/s | 49.45 tok/s | +5.0% |
+| Tool call (lazy grammar) | 52.70 tok/s | 53.93 tok/s | +2.3% |
+| Reasoning budget (`48` tokens) | 53.24 tok/s | 54.21 tok/s | +1.8% |
+| `logprobs` + `repeat_penalty` (host fallback) | 41.91 tok/s | 41.85 tok/s | 0.0% |
 
 ### Probes
 

@@ -847,6 +847,14 @@ struct Models {
         model_part.ctx         = p.ctx;
         model_part.kv_type     = p.kv_type;
         model_part.kv_gib      = p.kv_gib;
+        if (p.fits && p.stream_rows) {
+            // Respect any explicit overrides in env.txt (overwrite = 0).
+            setenv("LLAMA_STREAM_ROWS", "1", 0);
+            setenv("LLAMA_STREAM_TOK_EMBD", "1", 0);
+        }
+        if (p.fits && p.moe_stream) {
+            setenv("GGML_VK_PRERECORD", "1", 0);
+        }
         return p.fits ? p.args : std::vector<std::string>{};
     }
 
@@ -1399,7 +1407,7 @@ int main(int, char **) {
 
     dash.set_busy("");
     Market    market;
-    market.start(models.budget_gib);
+    market.start(models.budget_gib, models.settings, prompt_cache_dir());
     int  saved_seen = 0;  // downloads finished, as last seen
     dash.set_settings(models.settings);
     dash.set_storage(!app_storage(), app_storage_size() / 1073741824.0, app_storage() && storage_choice().empty());
@@ -1626,6 +1634,7 @@ int main(int, char **) {
             if (was.ctx_cap != models.settings.ctx_cap || was.kv_type != models.settings.kv_type ||
                 was.disk_cache != models.settings.disk_cache || was.disk_cache_mib != models.settings.disk_cache_mib) {
                 models.rescan(stats);
+                market.replan(models.settings);
             }
             ps5lm::log_line("settings saved\n");
             // The server reads LLAMA_INTROSPECT only when it starts: restart with the
@@ -1645,9 +1654,9 @@ int main(int, char **) {
             case Dashboard::Request::market_open: market.open_repo(req.repo); break;
             case Dashboard::Request::market_plan: market.plan_file(req.repo, req.file); break;
             case Dashboard::Request::market_download: {
-                MarketJob job;
-                if (market.job(req.repo, req.file, req.path.empty() ? models.settings.download_dir : req.path, &job) &&
-                    !market.enqueue(job, free_gib(job.dir))) {
+                std::vector<MarketJob> jobs;
+                const std::string dir = req.path.empty() ? models.settings.download_dir : req.path;
+                if (market.jobs(req.repo, req.file, dir, &jobs) && !market.enqueue(jobs, free_gib(dir))) {
                     notify(("PS5LM：" + market.snapshot().note).c_str());
                 }
                 break;
@@ -1673,11 +1682,11 @@ int main(int, char **) {
             case Dashboard::Request::market_download_unload: {
                 // Unload by restarting (as the library does); the queue,
                 // saved to disk, starts the download in the new process.
-                MarketJob job;
-                if (market.job(req.repo, req.file, req.path.empty() ? models.settings.download_dir : req.path, &job) &&
-                    market.enqueue(job, free_gib(job.dir))) {
+                std::vector<MarketJob> jobs;
+                const std::string dir = req.path.empty() ? models.settings.download_dir : req.path;
+                if (market.jobs(req.repo, req.file, dir, &jobs) && market.enqueue(jobs, free_gib(dir))) {
                     std::ofstream(g_files.choice) << "none\n";
-                    ps5lm::log_line("restarting to download %s/%s without a model\n", job.repo.c_str(), job.file.c_str());
+                    ps5lm::log_line("restarting to download %s/%s without a model\n", jobs[0].repo.c_str(), jobs[0].file.c_str());
                     dash.set_busy("正在卸载 " + base_name(models.running), "app 将不带它重启，然后开始下载");
                     restart_at = n + 3;
                 }

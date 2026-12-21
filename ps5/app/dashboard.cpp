@@ -104,7 +104,7 @@ constexpr SettingCategory kCategories[] = {
     { "模型",
       { { Setting::ctx_cap, "最长上下文", "能放下的最长值，上限在此；下次加载生效" },
         { Setting::kv_type, "上下文缓存", "自动挑能放下的最佳；固定类型用长度换质量" },
-        { Setting::disk_cache, "磁盘缓存溢出", "把提示缓存存到 SSD，切换聊天不用占内存也快" },
+        { Setting::disk_cache, "磁盘缓存溢出", "把提示缓存溢出到 SSD，显存紧时还能扩上下文" },
         { Setting::disk_cache_mib, "磁盘缓存上限", "为提示缓存文件预留的 SSD 空间（2 GB - 32 GB）" } },
       4 },
     { "聊天",
@@ -130,8 +130,8 @@ constexpr SettingCategory kCategories[] = {
 constexpr int kCategoryCount = 7;
 constexpr int kDiagnostics = 6;
 
-constexpr uint32_t     kCtxSteps[] = { 4096, 8192, 16384, 32768, 65536, 131072, 196608, 262144 };
-constexpr const char * kKvSteps[] = { "auto", "f16", "q8_0", "q4_0" };
+constexpr uint32_t     kCtxSteps[] = { 4096, 8192, 12288, 16384, 24576, 32768, 49152, 65536, 98304, 131072, 196608, 262144 };
+constexpr const char * kKvSteps[] = { "auto", "f16", "q8_0", "q8_0/q4_0", "q4_0" };
 constexpr const char * kDiskCacheSteps[] = { "off", "auto", "on" };
 constexpr uint32_t     kDiskCacheMibSteps[] = { 2048, 4096, 8192, 16384, 32768 };
 constexpr uint32_t     kScratchSteps[] = { 1, 2, 5, 10, 20 };
@@ -612,22 +612,27 @@ std::vector<Choice> choices_of(const Settings & s, Setting id, const std::vector
             }
             break;
         case Setting::kv_type: {
-            const char * notes[] = { "能放下的最佳值", "完整精度，占内存最多", "接近完整精度，内存减半",
-                                     "四分之一内存" };
-            for (int i = 0; i < 4; ++i) {
+            const char * notes[] = {
+                "能放下的最佳值",
+                "完整精度，占内存最多",
+                "接近完整精度，内存减半",
+                "键 Q8、值 Q4",
+                "最小，四分之一内存",
+            };
+            for (size_t i = 0; i < std::size(kKvSteps); ++i) {
                 const std::string t = kKvSteps[i];
                 add(i == 0 ? "自动" : t, notes[i], s.kv_type == t, [&](Settings & v) { v.kv_type = t; });
             }
             break;
         }
         case Setting::disk_cache: {
-            const char * labels[] = { "Off", "自动（接近满时）", "常开" };
+            const char * labels[] = { "关", "自动（接近满时）", "常开" };
             const char * notes[] = {
-                "RAM only; disables prompt cache spillover to SSD",
-                "Enable --cache-disk when headroom is under 0.75 GB",
-                "Always keep --cache-disk enabled on SSD"
+                "只用内存，不溢出",
+                "余量低时溢出到 SSD",
+                "始终用 SSD 缓存",
             };
-            for (int i = 0; i < 3; ++i) {
+            for (size_t i = 0; i < std::size(kDiskCacheSteps); ++i) {
                 const std::string mode = kDiskCacheSteps[i];
                 add(labels[i], notes[i], s.disk_cache == mode, [mode](Settings & v) { v.disk_cache = mode; });
             }
@@ -1062,7 +1067,7 @@ void Dashboard::update_market(const hui::InputFrame & input, ui::Feedback & feed
             feedback.play(Cue::select);
         } else if (market_files_ && open && cursor < files) {
             const MarketFile & f = open->files[(size_t) cursor];
-            const double need = f.bytes / 1073741824.0 + 1.0;  // and 1 GiB spare, as Market::download wants
+            const double need = (f.total_bytes ? f.total_bytes : f.bytes) / 1073741824.0 + 1.0;  // and 1 GiB spare, as Market::download wants
             const Drive * to = nullptr;
             const Drive * other = nullptr;  // the roomiest other drive it fits on
             for (const auto & d : live_.drives) {
@@ -1918,9 +1923,10 @@ void Dashboard::draw_market(gfx::DrawList & l, const Rect & a) const {
                                                        ? "按 X 键或中键检查能否放下"
                                                        : "□ 键检查能否放下")
                                                 : m.plan;
-        put(l, f.regular, f.regular.font->fit(format("%.1f GB", m.bytes / 1073741824.0) + "    " + gb_text(plan), 20, a.w - 300), a.x + 28, y + 66,
+        put(l, f.regular, f.regular.font->fit(format("%.1f GB", (m.total_bytes ? m.total_bytes : m.bytes) / 1073741824.0) + "    " + gb_text(plan), 20, a.w - 300), a.x + 28, y + 66,
              20, kInk3);
-        put(l, f.semibold, m.fits == 1 ? "可放入" : m.fits == 0 ? "太大" : "", a.x + a.w - 28, y + 50, 22,
+        const bool incomplete = m.split_parts_total > 0 && m.split_parts_found < m.split_parts_total;
+        put(l, f.semibold, m.fits == 1 ? "可放入" : m.fits == 0 ? (incomplete ? "分片不全" : "太大") : "", a.x + a.w - 28, y + 50, 22,
              m.fits == 1 ? kInk2 : kInk3, gfx::Align::right);
     }
 }
