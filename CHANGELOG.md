@@ -7,6 +7,35 @@ v0.1.x are the upstream payload releases by cobanov.
 
 ## [Unreleased]
 
+## [0.12.0-zh.11] - 2026-12-21
+
+这一版把 fork 对齐到上游 cb9c7e3b8（2026-12-21，21 个提交，含上游
+v0.12.0 发版）。`contentVersion` 仍是 `01.011.000`。llama.cpp 钉版仍是
+017c3a78，不变。上游 v0.12.0 作者明示未在物理 PS5 测试，本版同样真机未验。
+
+### Changed
+- **对齐上游 cb9c7e3b8**：ftpsrv STOR 合并写入与双缓冲、PS5W 持久流
+  （#133，patches/ftpsrv 0002–0004）、系统/工具前缀缓存跨对话与重启
+  （#159，补丁 0095–0107，无 0100）、planner 修 #102 回归 + 非对称
+  q8_0/q4_0 KV + 精确架构记账 + Market 重规划（#163）、Qwen-VL 视觉
+  编码器按图像 token 上限预热（#111，补丁 0021）、backend-sampling
+  默认开（#150）、分片 GGUF 求和 + qwen4 preset + 超限 MoE 自动
+  moe-stream（#151）、NextN 张量装得下时自动 draft-mtp（#152）。
+  新增 UI 文案已汉化（kv 五档说明、磁盘缓存说明、分片不全标签、
+  model_plan why 串、market note 串）；qwen4 只是 preset，不进
+  Suggested，推荐判定不变（不推荐·未验证）。
+- **补丁 0101/0102/0103 重锚**：各 1 处 hunk 在 017c3a78 上贴不上，
+  手工落到对应位置后重新生成补丁文件；0021、0095–0099、0104–0107
+  与 ftpsrv 0002–0004 干净贴上。全序重放（0001–0107，0037 空操作，
+  fleet 0001–0009）与 scratch 树 diff 为 0。
+- **主机验证**：构建 206/206，check-zh 192 文件 0 问题，宿主单测
+  （ftp_writer/report/model_plan/settings/market/app_http/fan_control/
+  usb_input/activity/log_sink/prompt_cache_writer/ftpsrv_stor）全过，
+  test-fleet --rpc 全套通过（含 vision warmup、disk_cache_v2、增量与
+  presave E2E），unittest 159 个里 2 个已知失败（Fleet 标题汉化断言，
+  同 zh.9/zh.10），worker-runtime "no Vulkan" 同为已知汉化断言失败。
+  真机未验。
+
 ## [0.11.0-zh.10] - 2026-12-16
 
 这一版把 fork 对齐到上游 96efdab0b（2026-12-15，14 个提交）。
