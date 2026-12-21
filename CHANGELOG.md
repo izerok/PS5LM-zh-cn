@@ -10,7 +10,7 @@ v0.1.x are the upstream payload releases by cobanov.
 ## [0.12.0-zh.11] - 2026-12-21
 
 这一版把 fork 对齐到上游 cb9c7e3b8（2026-12-21，21 个提交，含上游
-v0.12.0 发版）。`contentVersion` 仍是 `01.011.000`。llama.cpp 钉版仍是
+v0.12.0 发版）。`contentVersion` 随版本升到 `01.012.000`。llama.cpp 钉版仍是
 017c3a78，不变。上游 v0.12.0 作者明示未在物理 PS5 测试，本版同样真机未验。
 
 ### Changed
